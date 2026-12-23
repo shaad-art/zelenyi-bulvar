@@ -1,4 +1,6 @@
 // будинки, паркани й дерева в об’ємі
+// Один малюнок для карти й для 3D. У src/map3d.html GEO замінює екранні координати справжніми
+// й прибирає суто мальоване (риски черепиці, листя, паркани): їх 3D-сцена робить сама. На карті GEO = null.
 function isoView(flat) {
   // під час повороту малюємо лише те, що в кадрі
   const [vw, vh] = size(),
@@ -10,7 +12,7 @@ function isoView(flat) {
     },
     tiny = () => spinning && view.k < 1.3;
   // земля: той самий план, покладений у площину
-  const Q = (x, y, z) => `${(M[0] * x + M[2] * y).toFixed(1)},${(M[1] * x + M[3] * y - (iso ? z : 0)).toFixed(1)}`,
+  const Q = GEO ? GEO.q : (x, y, z) => `${(M[0] * x + M[2] * y).toFixed(1)},${(M[1] * x + M[3] * y - (iso ? z : 0)).toFixed(1)}`,
     SY = iso ? -0.8 : 0.8,
     flatP = p => {
       let a = 0;
@@ -30,7 +32,7 @@ function isoView(flat) {
         )
         .join(''),
     rows = (A, B, C, D, n) => {
-      if (spinning) return '';
+      if (GEO || spinning) return '';
       const m = (a, b, k) => [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * k);
       let d = '';
       for (let i = 1; i < n; i++) d += `M${Q(...m(A, D, i / n))}L${Q(...m(B, C, i / n))}`;
@@ -402,7 +404,7 @@ function isoView(flat) {
             see = vis(L / 2, k * D),
             z0 = p ? 0 : h - 0.4;
           if (bal && !see) q = balcony(X, dp, m, w, y, bal, c) + q;
-          if (!see && p)
+          if (!GEO && !see && p)
             for (const i of [-1, 1])
               if (dp(m + i * w, y(0)) > dp(m, y(0)) + 0.01)
                 q += poly(
@@ -489,7 +491,8 @@ function isoView(flat) {
     const near = dp(L / 2, D) > dp(L / 2, 0) ? 1 : 0;
     s = slope(1 - near) + s;
     // торцеві стіни мають бути поверх дальнього схилу, ближній схил поверх усього
-    s += slope(near) + ln(X(-e, D / 2, H), X(L + e, D / 2, H), SE == 'z' ? '#ffffff' : tone(ro[0], 1.45), 0.2);
+    s += slope(near);
+    if (!GEO) s += ln(X(-e, D / 2, H), X(L + e, D / 2, H), SE == 'z' ? '#ffffff' : tone(ro[0], 1.45), 0.2);
     for (const [a, b] of o.ch || []) {
       const m = a * L,
         x = b * D,
@@ -658,7 +661,7 @@ function isoView(flat) {
         g2 = deep(a) - deep(b),
         k = (x * 0.8 + (iso ? -0.25 : 0.6) * g2) / (Math.hypot(x, g2) || 1);
       s +=
-        poly(tone(SE == 'z' ? '#dbe4eb' : '#5b6871', 1 - (SE == 'z' ? 0.1 : 0.26) * k), ...f) +
+        poly(GEO ? (w.l ? '#4a555d' : '#66737c') : tone(SE == 'z' ? '#dbe4eb' : '#5b6871', 1 - (SE == 'z' ? 0.1 : 0.26) * k), ...f) +
         rows(f[0], f[1], f[2], f[3] || f[2], Math.max(4, Math.round(m1(r) / 1.3)));
     });
     if (o2.ch) {
@@ -1367,7 +1370,7 @@ function isoView(flat) {
     );
   };
   for (const h of hedges)
-    if (tiny() || spinning) strip(...h, 2.3, ['#4b8547', '#3c6f3e', '#68a457']);
+    if (GEO || tiny() || spinning) strip(...h, 2.3, ['#4b8547', '#3c6f3e', '#68a457']);
     else {
       const [u, v, w, d] = h,
         n = Math.ceil(Math.max(w, d) / 0.8);
@@ -1421,14 +1424,14 @@ function isoView(flat) {
     for (let i = 0; i <= n; i++) s += `M${X(i / n, 0.25)}L${X(i / n, 1.5)}`;
     return `<path d="M${X(0, 0.25)}L${X(1, 0.25)}M${X(0, 1.5)}L${X(1, 1.5)}${s}" stroke="#3a444b" stroke-width=".17" fill="none"/>`;
   };
-  if (!tiny())
+  if (!GEO && !tiny())
     for (const f of FENCE)
       if (!far(f.a))
         kf(
           f,
           f.st ? wall(f.a, f.b, 1.7, ['#434d54', '#363f45'], '#66727a', 0.45) : wall(f.a, f.b, 1.6, ['#aaa79e', '#8e8b83'], '#77746c', 2)
         );
-  if (!tiny())
+  if (!GEO && !tiny())
     for (const f of GATES) {
       const {g, s} = f;
       if (!far(g[0]))
@@ -1584,7 +1587,7 @@ function isoView(flat) {
         wire([62.3, 350.7], 8, [64.4, 350.7], 8, '#6f6d66', 0.25)
     );
   }
-  if (!tiny() && !spinning) {
+  if (!GEO && !tiny() && !spinning) {
     for (let u = 494.4; u < 682; u += 0.85) {
       const c = [u, axis(u) + 4.5];
       if (!far(c)) bush(c, 0.5);
@@ -1762,6 +1765,7 @@ function isoView(flat) {
       );
     }
   });
+  GEO?.grab(ob);
   ob.sort((a, b) => a[0] - b[0]);
   const tiles = (() => {
     let s = '';

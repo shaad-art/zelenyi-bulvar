@@ -9,10 +9,12 @@ function draw() {
   lean = iso ? (tall ? 0.33 : 0.44) : 0;
   const sq = tall ? 0.76 : 0.7;
   M = !iso ? [1, 0, 0, 1] : [Math.cos(lean), sq * Math.sin(lean), -Math.sin(lean), sq * Math.cos(lean)];
-  J = (c, z = 0) => {
-    const [x, y] = P(c);
-    return [M[0] * x + M[2] * y, M[1] * x + M[3] * y - (iso ? z : 0)];
-  };
+  J = GEO
+    ? GEO.j
+    : (c, z = 0) => {
+        const [x, y] = P(c);
+        return [M[0] * x + M[2] * y, M[1] * x + M[3] * y - (iso ? z : 0)];
+      };
   const cs = (
       iso || !home
         ? [
@@ -224,7 +226,7 @@ function draw() {
       ''
     )}${pools.map(p => `<polygon points="${pts(p.o)}" fill="#fff" stroke="#8fb3bd" stroke-width=".3"/><polygon points="${pts(p.i)}" fill="#35b4dc"/>`).join('')}</g>`;
 
-  svg.innerHTML = eve(sea(isoView(h + poolArt))) + '<g id="mk"></g>';
+  svg.innerHTML = tint(isoView(h + poolArt)) + '<g id="mk"></g>';
   mark();
   putMarks();
 }

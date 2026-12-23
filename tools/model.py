@@ -15,7 +15,7 @@ def col(c):
     if len(c)==3:c=''.join(x*2 for x in c)
     return int(c,16)
 Hx=lambda s:int(s,16)
-REM={Hx('d9ecb4'):Hx('9fcb68'),Hx('cfdcb4'):Hx('b0cc7e'),Hx('c3dff1'):Hx('9ac884'),Hx('f6d5a8'):Hx('d9c98a'),Hx('ecd8a6'):Hx('d9c98a'),Hx('8b979a'):Hx('767d88'),Hx('bcb7ac'):Hx('d6c9b2'),Hx('8fc06c'):Hx('86c255'),Hx('b4d88a'):Hx('8fcb5c'),Hx('e9f2cf'):Hx('bcdc8e'),Hx('fbfcf4'):Hx('e9deb0'),Hx('d8d3c6'):Hx('d6c9b2'),Hx('d6127e'):Hx('bcdc8e'),Hx('d2ccbf'):Hx('dccfb8'),Hx('a6cf7a'):Hx('7fbd50')}
+REM={Hx('d9ecb4'):Hx('9fcb68'),Hx('cfdcb4'):Hx('b0cc7e'),Hx('c3dff1'):Hx('9ac884'),Hx('f6d5a8'):Hx('d9c98a'),Hx('ecd8a6'):Hx('d9c98a'),Hx('8d8e8a'):Hx('767d88'),Hx('d5c8b0'):Hx('d6c9b2'),Hx('a3c078'):Hx('86c255'),Hx('a9c57c'):Hx('8fcb5c'),Hx('e9f2cf'):Hx('bcdc8e'),Hx('fbfcf4'):Hx('e9deb0'),Hx('d8d3c6'):Hx('d6c9b2'),Hx('d6127e'):Hx('bcdc8e'),Hx('d2ccbf'):Hx('dccfb8'),Hx('9dbb72'):Hx('7fbd50'),Hx('9cba74'):Hx('93b56c'),Hx('eadfc4'):Hx('f1ead8'),Hx('e0d5bf'):Hx('d8d2c5')}
 # ---- земля
 T=[];TC=[]
 def tri(poly,c):
