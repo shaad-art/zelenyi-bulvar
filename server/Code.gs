@@ -1,0 +1,134 @@
+/**
+ * Зелений бульвар: спільні дані карти.
+ * Таблиця зберігає позначки проблем, святкові будинки й правки від сусідів.
+ * Термінові позначки йдуть у Телеграм.
+ *
+ * Налаштування (один раз):
+ * 1. Налаштування проєкту → Властивості скрипта → додати TG_TOKEN (токен бота від @BotFather).
+ * 2. Написати боту /start у Телеграмі.
+ * 3. Запустити функцію setup. Вона запам'ятає чат і надішле пробне повідомлення.
+ * 4. Розгорнути → Нове розгортання → Вебзастосунок, доступ: «Усі».
+ */
+const SITE = 'https://shaad-art.github.io/zelenyi-bulvar/';
+const TZ = 'Europe/Kiev';
+const NAMES = {fire: 'Пожежа', gas: 'Запах газу', item: 'Підозрілий предмет', help: 'Потрібна допомога', flood: 'Затоплення', water: 'Немає води', power: 'Немає світла', wires: 'Обірваний дріт', sewer: 'Каналізація', net: 'Немає інтернету', lamp: 'Не світить ліхтар', road: 'Яма на дорозі', ice: 'Ожеледь, сніг', tree: 'Повалене дерево', gate: 'Ворота, шлагбаум', car: 'Заважає авто', trash: 'Сміття', work: 'Ремонтні роботи', dog: 'Собака без нагляду', lost: 'Загубилась тварина', found: 'Знахідка', other: 'Інше'};
+// скільки днів позначка живе на карті
+const DAYS = {fire: 1, gas: 1, item: 2, help: 1, flood: 5, water: 3, power: 3, wires: 3, sewer: 7, net: 3, lamp: 21, road: 30, ice: 4, tree: 7, gate: 7, car: 1, trash: 7, work: 14, dog: 2, lost: 14, found: 14, other: 7};
+// про що пишемо в Телеграм і що радимо
+const URGENT = {fire: 'Телефонуйте 101 або 112.', gas: 'Вийдіть надвір, не вмикайте світло, телефонуйте 104 або 112.', wires: 'Не підходьте ближче ніж на 8 метрів, телефонуйте 112.', item: 'Не торкайтеся, відійдіть, телефонуйте 101, 102 або 112.', help: 'Якщо є загроза життю, телефонуйте 103 або 112.'};
+const EVENTS = ['helovin', 'mykolai', 'rizdvo'];
+const STREETS = ['вул. Зелений бульвар', 'вул. Приозерна', 'пров. Приозерний', 'вул. Подільська', 'інша вулиця'];
+const PROJS = ['Ф’южн', 'Люкс', 'Прага', 'Варшава', 'Мюнхен', 'Барселона', 'Женева', 'Кембридж', 'Мілан', 'Монако', 'Амстердам', 'Лісабон', 'Престиж', 'Тріумф', 'Елегант', 'Релакс', 'Брайт', 'Оскар', 'Індивідуальний проєкт', 'Мала Прага', 'Марсель', 'Сонячний', 'Форвард', 'Ніцца', 'Лакі', 'Грецький', 'Спарк', 'Котедж 90', 'Котедж 116', 'Котедж 120', 'Котедж 160', 'Котедж 200'];
+const KEY = /^[abc]\d{1,3}$/;
+const HEAD = {
+  'Позначки': ['Коли', 'Що', 'u', 'v', 'Стан', 'Де', 'Назва'],
+  'Свята': ['Коли', 'Свято', 'Ділянка'],
+  'Будинки': ['Коли', 'Ділянка', 'Де', 'Вулиця', 'Номер', 'Проєкт', 'st', 'pr']
+};
+
+function sheet_(name) {
+  const ss = SpreadsheetApp.getActive();
+  let s = ss.getSheetByName(name);
+  if (!s) { s = ss.insertSheet(name); s.appendRow(HEAD[name]); s.setFrozenRows(1); }
+  return s;
+}
+function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function num_(x, a, b) { return typeof x == 'number' && isFinite(x) && x >= a && x <= b; }
+function plot_(key, near) { return (near ? 'біля ділянки № ' : 'ділянка № ') + key.slice(1) + {a: '', b: ', 5-та черга', c: ', 6-та черга'}[key[0]]; }
+// не більше max дій за sec секунд на всіх разом: захист від спаму
+function limit_(name, max, sec) {
+  const c = CacheService.getScriptCache(), n = Number(c.get(name) || 0);
+  if (n >= max) return false;
+  c.put(name, String(n + 1), sec);
+  return true;
+}
+
+function list_() {
+  const c = CacheService.getScriptCache(), hit = c.get('list');
+  if (hit) return JSON.parse(hit);
+  const now = Date.now(), p = [], h = {};
+  const M = sheet_('Позначки').getDataRange().getValues();
+  for (let i = 1; i < M.length; i++) {
+    const k = M[i][1], t = new Date(M[i][0]).getTime();
+    if (M[i][4] || !DAYS[k] || !(now - t < DAYS[k] * 864e5)) continue;
+    p.push({k: k, u: Number(M[i][2]), v: Number(M[i][3]), at: t});
+  }
+  const P = sheet_('Свята').getDataRange().getValues();
+  for (let i = 1; i < P.length; i++) {
+    const ev = P[i][1], key = String(P[i][2]);
+    if (EVENTS.indexOf(ev) >= 0 && KEY.test(key)) (h[ev] = h[ev] || []).push(key);
+  }
+  const o = {ok: 1, p: p.slice(-200), h: h};
+  c.put('list', JSON.stringify(o), 20);
+  return o;
+}
+
+function doGet() { return out_(list_()); }
+
+function doPost(e) {
+  let d;
+  try { d = JSON.parse(e.postData.contents); } catch (x) { return out_({ok: 0}); }
+  if (!d || typeof d != 'object' || !limit_('writes', 40, 600)) return out_({ok: 0});
+  const lock = LockService.getScriptLock();
+  try { lock.waitLock(8000); } catch (x) { return out_({ok: 0}); }
+  try {
+    const cache = CacheService.getScriptCache();
+    if (d.a == 'mark' && DAYS[d.k] && num_(d.u, -100, 1300) && num_(d.v, -100, 600)) {
+      const u = Math.round(d.u), v = Math.round(d.v), key = KEY.test(d.key) ? d.key : '';
+      const place = key ? plot_(key, !d.in) : 'за межами ділянок';
+      sheet_('Позначки').appendRow([new Date(), d.k, u, v, '', place, NAMES[d.k]]);
+      cache.remove('list');
+      const tg = URGENT[d.k] && limit_('telegram', 6, 3600) ? tell_(d.k, u, v, place) : false;
+      return out_({ok: 1, tg: tg});
+    }
+    if (d.a == 'solve' && DAYS[d.k] && num_(d.u, -100, 1300) && num_(d.v, -100, 600)) {
+      const s = sheet_('Позначки'), M = s.getDataRange().getValues();
+      let n = 0;
+      for (let i = 1; i < M.length; i++) {
+        if (!M[i][4] && M[i][1] == d.k && Math.hypot(M[i][2] - d.u, M[i][3] - d.v) < 4) { s.getRange(i + 1, 5).setValue('вирішено'); n++; }
+      }
+      cache.remove('list');
+      return out_({ok: 1, n: n});
+    }
+    if (d.a == 'party' && EVENTS.indexOf(d.ev) >= 0 && KEY.test(d.key)) {
+      const s = sheet_('Свята'), P = s.getDataRange().getValues();
+      for (let i = P.length - 1; i >= 1; i--) if (P[i][1] == d.ev && P[i][2] == d.key) s.deleteRow(i + 1);
+      if (d.on) s.appendRow([new Date(), d.ev, d.key]);
+      cache.remove('list');
+      return out_({ok: 1});
+    }
+    if (d.a == 'home' && KEY.test(d.key)) {
+      const st = [0, 1, 2, 3, 4].indexOf(d.st) >= 0 ? d.st : 0;
+      const no = typeof d.no == 'string' && /^\d{1,3}[АБВГДЕ]?$/.test(d.no) ? d.no : '';
+      const pr = typeof d.pr == 'number' && PROJS[d.pr] ? d.pr : '';
+      if (!no && pr === '') return out_({ok: 0});
+      sheet_('Будинки').appendRow([new Date(), d.key, plot_(d.key), no ? STREETS[st] : '', no, pr === '' ? '' : PROJS[pr], no ? st : '', pr]);
+      return out_({ok: 1});
+    }
+  } finally { lock.releaseLock(); }
+  return out_({ok: 0});
+}
+
+function tell_(k, u, v, place) {
+  const P = PropertiesService.getScriptProperties(), token = P.getProperty('TG_TOKEN'), chat = P.getProperty('TG_CHAT');
+  if (!token || !chat) return false;
+  const link = SITE + '#p-' + k + '-' + (u + 100) + '-' + (v + 100) + '-' + Utilities.formatDate(new Date(), TZ, 'MMddHHmm');
+  const text = '🚨 ' + NAMES[k] + ': ' + place + '\n' + URGENT[k] + '\nПозначку поставили на карті, її ніхто не перевіряв.\n' + link;
+  try {
+    const r = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendMessage', {method: 'post', payload: {chat_id: chat, text: text}, muteHttpExceptions: true});
+    return r.getResponseCode() == 200;
+  } catch (x) { return false; }
+}
+
+/** Запустіть один раз після того, як написали боту /start. Щоб перемкнути на груповий чат: додайте туди бота, напишіть у чаті будь-що й запустіть setup знову. */
+function setup() {
+  const P = PropertiesService.getScriptProperties(), token = P.getProperty('TG_TOKEN');
+  if (!token) throw new Error('Спершу додайте TG_TOKEN у властивості скрипта.');
+  for (const n in HEAD) sheet_(n);
+  const r = JSON.parse(UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/getUpdates', {muteHttpExceptions: true}).getContentText());
+  const m = (r.result || []).map(function (x) { return x.message || x.channel_post || x.my_chat_member; }).filter(Boolean).pop();
+  if (!m) throw new Error('Напишіть боту /start у Телеграмі й запустіть setup ще раз.');
+  P.setProperty('TG_CHAT', String(m.chat.id));
+  UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendMessage', {method: 'post', payload: {chat_id: String(m.chat.id), text: 'Карта «Зелений бульвар» підключена. Сюди приходитимуть термінові позначки: пожежа, газ, обірваний дріт, підозрілий предмет, потрібна допомога.'}, muteHttpExceptions: true});
+  Logger.log('Готово. Чат: ' + (m.chat.title || m.chat.first_name || m.chat.id));
+}

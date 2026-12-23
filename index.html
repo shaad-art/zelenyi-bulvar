@@ -1109,16 +1109,33 @@ function layout(first){const[w,h]=size(),t=h>w*.95;if(t!==tall){tall=t;rot=base=
 // поштові адреси з табличок на вулиці Зелений бульвар; кілька адрес = одна табличка на спільних воротах
 const ADDR={'13·14':['10'],15:['8','8А'],16:['8','8А'],9:['12','12А','14','14А'],10:['12','12А','14','14А'],11:['12','12А','14','14А'],12:['12','12А','14','14А'],8:['16'],7:['16А'],5:['18'],6:['18А'],25:['15'],26:['17'],27:['19'],28:['21'],169:['50']};
 const PROJ={43:'Оскар',46:'Оскар',64:'Оскар',138:'Оскар',169:'Кембридж',211:'Кембридж',19:'Престиж',22:'Престиж',23:'Престиж',139:'Престиж',24:'Тріумф',25:'Елегант',26:'Релакс',27:'Брайт',28:'Елегант'};
-const addr=l=>l.ph=='a'&&ADDR[l.n]||[];
+let HS={};const STREETS=['вул. Зелений бульвар','вул. Приозерна','пров. Приозерний','вул. Подільська',''],hs=l=>l&&l.n&&!l.t&&HS[keyOf(l)]||null,addr=l=>{const h=hs(l);return h&&h.no?[String(h.no)]:l.ph=='a'&&ADDR[l.n]||[]};
+fetch('houses.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{if(d&&typeof d=='object'){HS=d;if(sel>=0&&!$('card').hidden&&$('af').hidden)show(sel)}}).catch(()=>{});
 function show(i){sel=i;mk=null;mark();putMarks();const l=lots[i],s=l.n.split('·').length;
   $('t').textContent=l.t?l.t:!l.n?'Ділянка без номера':(s>1?'Ділянки № ':'Ділянка № ')+l.n.replaceAll('·',', ')+(l.ph!='a'?` · ${l.ph=='5'?'5-та':'6-та'} черга`:'');
-  $('d').textContent=(addr(l).length?(addr(l).length>1?'Адреси на воротах: ':'Адреса: ')+'вул. Зелений бульвар, '+addr(l).join(', ')+'. ':'')+(l.a?`${l.a} м² за генпланом. `:'')+(s>1?'Об’єднані одним парканом. ':'')+(l.ph=='6'?(l.m2?`Готовий будинок ${l.m2} м², ${l.m2>=120?'2 поверхи':'1 поверх'}. Місце на ділянці умовне. `:l.h?'Номер із генплану. Будинок уже збудовано, його контур на карті умовний. ':'Номер із генплану, на супутнику ще не збудовано. '):'')+(l.b?'На супутнику ще будується. ':'')+(l.ph=='5'&&l.n=='29'?'Готовий будинок «Прага», місце на ділянці умовне. ':l.ph=='5'&&l.n=='32'?'Готовий будинок «Варшава», місце на ділянці умовне. ':'')+(l.ph=='a'&&pools.some(p=>p.n==l.n)?'Є басейн. ':'')+(l.ph=='a'&&LUX[l.n]?'Дуплекс, проєкт «Ф’южн», 138 м². ':'')+(l.ph=='a'&&l.n=='225'?'Одноповерховий будинок. ':'')+(l.ph=='a'&&(l.n=='88'||+l.n>=146&&+l.n<=158)?'Одноповерховий, схожий на проєкт «Прага». ':l.ph=='a'&&(PROJ[l.n]||DR[l.n]?.P)?`Схожий на проєкт «${PROJ[l.n]||DR[l.n].P}». `:'')+(l.t?l.e||'Спільна територія біля бульвару.':l.ph=='6'?'':why[l.k]);
+  $('d').textContent=(addr(l).length?(addr(l).length>1?'Адреси на воротах: ':'Адреса: ')+(hs(l)&&hs(l).no?STREETS[hs(l).st]||'':'вул. Зелений бульвар').replace(/(.)$/,'$1, ')+addr(l).join(', ')+'. ':'')+(l.a?`${l.a} м² за генпланом. `:'')+(s>1?'Об’єднані одним парканом. ':'')+(l.ph=='6'?(l.m2?`Готовий будинок ${l.m2} м², ${l.m2>=120?'2 поверхи':'1 поверх'}. Місце на ділянці умовне. `:l.h?'Номер із генплану. Будинок уже збудовано, його контур на карті умовний. ':'Номер із генплану, на супутнику ще не збудовано. '):'')+(l.b?'На супутнику ще будується. ':'')+(l.ph=='5'&&l.n=='29'?'Готовий будинок «Прага», місце на ділянці умовне. ':l.ph=='5'&&l.n=='32'?'Готовий будинок «Варшава», місце на ділянці умовне. ':'')+(l.ph=='a'&&pools.some(p=>p.n==l.n)?'Є басейн. ':'')+(l.ph=='a'&&LUX[l.n]?'Дуплекс, проєкт «Ф’южн», 138 м². ':'')+(l.ph=='a'&&l.n=='225'?'Одноповерховий будинок. ':'')+(l.ph=='a'&&(l.n=='88'||+l.n>=146&&+l.n<=158)?'Одноповерховий, схожий на проєкт «Прага». ':l.ph=='a'&&(PROJ[l.n]||DR[l.n]?.P)?`Схожий на проєкт «${PROJ[l.n]||DR[l.n].P}». `:'')+(l.t?l.e||'Спільна територія біля бульвару.':l.ph=='6'?'':why[l.k]);
+  {const h=hs(l);if(h&&PROJS[h.pr])$('d').textContent=$('d').textContent.replace(/(Одноповерховий, с|С)хожий на проєкт «[^»]+»\. /,'')+' '+prName(h.pr).replace(/^./,c=>c.toUpperCase())+', за даними власника.'}
   offer(l);$('card').hidden=false;panel(false)}
 // ---------- дані від сусідів
 // Гості за посиланням не можуть писати в спільну карту, тому все їде в самому посиланні з чату:
 // d- будинок, g- свято, p- проблема, v- вирішено. Кілька записів розділяє «--». Приймаємо лише відомі коди й числа.
 // головна адреса карти — сайт на GitHub; копії деінде теж дають посилання на нього
 const LINK=location.hostname.endsWith('github.io')?location.origin+location.pathname.replace(/index\.html$/,'')+'#':'https://shaad-art.github.io/zelenyi-bulvar/#';
+// ---------- спільний сервер: таблиця в Google з невеликим скриптом. Порожня адреса = лише посилання через чат
+const API='';
+const post=async o=>{if(!API)return null;try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});return await r.json()}catch(e){return null}};
+const pend={};
+// найближча ділянка з номером: сервер сам складе з неї текст для сповіщення
+const spotKey=(u,v)=>{const l=lots.find(l=>l.n&&!l.t&&inside([u,v],l.p));if(l)return[keyOf(l),1];let b=60,n;for(const q of lots)if(q.n&&!q.t){const d=Math.min(...q.p.map((a,i)=>dist([u,v],a,q.p[(i+1)%q.p.length])));if(d<b){b=d;n=q}}return[n?keyOf(n):'',0]};
+const send=m=>{const[key,ins]=spotKey(m.u,m.v);return post({a:'mark',k:m.k,u:Math.round(m.u),v:Math.round(m.v),key,in:ins}).then(r=>{if(r&&r.ok){m.srv=1;keep();if(DB.p[mk]==m&&!$('shr').hidden)$('shm').textContent='Позначку вже бачать усі, хто відкриє карту.'+(r.tg?' Сповіщення надіслано в Телеграм.':'')+' За бажання надішліть посилання ще й у чат.'}return r})};
+async function pull(){if(!API||document.hidden||mv)return;let d;try{d=await(await fetch(API)).json()}catch(e){return}if(!d||!d.ok||mv)return;
+  const open=mk!=null?DB.p[mk]:null,srv=(Array.isArray(d.p)?d.p:[]).filter(m=>PT[m.k]&&Number.isFinite(+m.u)&&Number.isFinite(+m.v)&&Number.isFinite(+m.at)).slice(-300).map(m=>({k:m.k,u:+m.u,v:+m.v,at:+m.at,srv:1}));
+  DB.p=[...DB.p.filter(m=>!m.srv&&alive(m)&&!srv.some(o=>o.k==m.k&&Math.hypot(o.u-m.u,o.v-m.v)<1.5)),...srv];
+  if(open){const i=DB.p.findIndex(m=>m.k==open.k&&Math.hypot(m.u-open.u,m.v-open.v)<1.5);mk=i<0?null:i}
+  const now=Date.now();for(const e in EV){const got=(d.h&&Array.isArray(d.h[e])?d.h[e]:[]).filter(k=>byKey(k)>=0),mineOn=Object.keys(pend).filter(x=>x.startsWith(e+':')&&now-pend[x].t<90000);
+   let a=new Set(got);for(const x of mineOn){const k=x.slice(e.length+1);pend[x].on?a.add(k):a.delete(k)}DB.h[e]=[...a].slice(0,300)}
+  keep();putMarks();look3();if(sel>=0&&!$('card').hidden&&$('af').hidden&&$('shr').hidden)offer(lots[sel])}
+if(API){setTimeout(pull,1500);setInterval(pull,60000);document.addEventListener('visibilitychange',pull)}
 // номери проєктів зашиті в посилання з чату: нові лише дописуємо в кінець
 const PROJS=['Ф’южн','Люкс','Прага','Варшава','Мюнхен','Барселона','Женева','Кембридж','Мілан','Монако','Амстердам','Лісабон','Престиж','Тріумф','Елегант','Релакс','Брайт','Оскар','Індивідуальний проєкт','Мала Прага','Марсель','Сонячний','Форвард','Ніцца','Лакі','Грецький','Спарк','Котедж 90','Котедж 116','Котедж 120','Котедж 160','Котедж 200'];
 const prName=i=>i==18?'індивідуальний проєкт':`проєкт «${PROJS[i]}»`;
@@ -1182,7 +1199,7 @@ const clip=async t=>{try{await navigator.clipboard.writeText(t);return true}catc
 let shared=null;$('shc').onclick=async()=>{if(shared){shared.sent=[Math.round(shared.u)+100,Math.round(shared.v)+100];keep()}if(await clip(shareText))$('shc').textContent='Скопійовано, вставте в чат';else $('shm').textContent='Скопіюйте вручну: '+shareText};
 function offer(l){own(l);$('af').hidden=$('shr').hidden=true;$('acts').replaceChildren();if(!l)return;
   if(l.n&&!l.t){btn(ownOf(l)||addr(l).length?'Виправити дані про будинок':'Додати номер і проєкт',form,'go');
-    if(EVT){const k=keyOf(l),on=(DB.h[EVT]||[]).includes(k);btn(on?EV[EVT].off:EV[EVT].on,()=>{const a=(DB.h[EVT]||[]).filter(x=>x!=k);if(!on)a.push(k);DB.h[EVT]=a;keep();putMarks();look3();offer(l);if(!on)shareEv(l)})}}
+    if(EVT){const k=keyOf(l),on=(DB.h[EVT]||[]).includes(k);btn(on?EV[EVT].off:EV[EVT].on,()=>{const a=(DB.h[EVT]||[]).filter(x=>x!=k);if(!on)a.push(k);DB.h[EVT]=a;keep();putMarks();look3();offer(l);pend[EVT+':'+k]={on:!on,t:Date.now()};const pr=post({a:'party',ev:EVT,key:k,on:!on});if(!on){shareEv(l);pr.then(r=>{if(r&&r.ok&&!$('shr').hidden)$('shm').textContent='Ваш будинок уже видно всім на карті. За бажання надішліть посилання ще й у чат.'})}})}}
   btn('Є проблема',choose)}
 const evCode=()=>['g',EVT,...(DB.h[EVT]||[]).slice(0,60)].join('-');
 const shareEv=l=>share('Поки це бачите лише ви. Надішліть посилання в чат: хто його відкриє, побачить ваш будинок і всі, що вже є на вашій карті.',`${name(l)}: ${EV[EVT].say}! Карта будинків: ${LINK}${evCode()}`);
@@ -1190,11 +1207,13 @@ $('evt').onclick=()=>{sel=-1;mk=null;mark();offer(null);$('t').textContent=EV[EV
 // номер і проєкт будинку
 {const op=i=>`<option value="${i}">${PROJS[i]}</option>`,gr=(t,L)=>`<optgroup label="${t}">${L.map(op).join('')}</optgroup>`;
  $('pr').innerHTML='<option value="">Проєкт будинку: не знаю</option>'+gr('Будують зараз',[19,2,10,7,6,3,5,9])+gr('6-та черга',[27,28,29,30,31])+gr('Раніші проєкти',[16,25,14,24,11,1,20,8,4,23,17,12,15,21,26,13,22,0])+op(18)}
-function form(){const l=lots[sel],o=ownOf(l)||{};$('af').hidden=false;$('acts').replaceChildren();$('shr').hidden=true;$('no').value=o.no||'';$('st').selectedIndex=o.st||0;$('pr').value=o.pr??'';$('msg').textContent='Додайте свій проєкт, і ми поправимо вигляд будинку на карті. Можна заповнити щось одне. Скопіюйте повідомлення й надішліть у чат сусідів.';$('no').focus()}
+function form(){const l=lots[sel],o=ownOf(l)||{};$('af').hidden=false;$('acts').replaceChildren();$('shr').hidden=true;$('no').value=o.no||'';$('st').selectedIndex=o.st||0;$('pr').value=o.pr??'';$('msg').textContent='Додайте свій проєкт, і ми поправимо вигляд будинку на карті. Можна заповнити щось одне.'+(API?'':' Скопіюйте повідомлення й надішліть у чат сусідів.');$('copy').textContent=API?'Надіслати':'Скопіювати для чату';$('no').focus()}
 $('af').onsubmit=async e=>{e.preventDefault();const l=lots[sel];if(!l)return;const no=$('no').value.trim().toUpperCase().replace(/[AА]/g,'А').replace(/\s/g,''),pr=$('pr').value===''?null:+$('pr').value,st=$('st').selectedIndex;
   if(no&&!/^\d/.test(no)||!no&&pr==null){$('msg').textContent='Впишіть номер, наприклад 12 або 12А, чи оберіть проєкт.';$('no').focus();return}
   const o={};if(no){o.no=no;o.st=st;o.ad=`${$('st').value}, ${no}`}if(pr!=null)o.pr=pr;mine[l.ph+l.n]=o;keep();own(l);
   const s=`Карта, ${name(l).toLowerCase()}: ${[o.ad,pr!=null&&prName(pr)].filter(Boolean).join(', ')}. ${LINK}${homeCode(l,o)}`;
+  const sent=await post({a:'home',key:keyOf(l),st,no:/^\d{1,3}[АБВГДЕ]?$/.test(no)?no:'',pr});
+  if(sent&&sent.ok){$('msg').textContent='Надіслано, дякуємо! Дані з’являться на карті після перевірки, зазвичай протягом дня.';return}
   $('msg').textContent=await clip(s)?`Скопійовано: «${s}». Вставте в чат сусідів.`:`Скопіюйте вручну й надішліть у чат: ${s}`};
 const homeCode=(l,o)=>{const m=/^(\d{1,3})([АБВГДЕ]?)$/.exec(o.no||'');return['d',keyOf(l),m?`s${o.st||0}-${m[1]}${LET[m[2]]||''}`:'',o.pr!=null?'p'+o.pr:''].filter(Boolean).join('-')};
 // проблеми
@@ -1220,12 +1239,12 @@ function choose(){$('card').hidden=true;panel(false);const p=$('pick');p.innerHT
   p.querySelector('.no').onclick=()=>{p.hidden=true;if(sel>=0)$('card').hidden=false};p.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>arm(b.dataset.k))}
 $('pin').onclick=()=>{const s=$('strip'),on=s.hidden;s.hidden=!on;$('pin').setAttribute('aria-expanded',on);if(!on)disarm();else if(!$('card').hidden)hide()};$('aimx').onclick=disarm;
 // перенесення відкритої позначки
-let mv=null;const grab=(x,y)=>{const m=DB.p[mk],c=J([m.u,m.v]),[w,h]=size();mv={m,dx:(c[0]-view.x)*view.k+w/2-x,dy:(c[1]-view.y)*view.k+h/2-y,go:0}},haul=(x,y)=>{const m=mv.m;mv.go+=1;[m.u,m.v]=at2(x+mv.dx,y+mv.dy);putMarks()},settle=()=>{const m=mv.m,g=mv.go;mv=null;if(!g)return;if(m.sent)m.was=m.sent;keep();look3();openMark(DB.p.indexOf(m),1)};
-function place2(k,[u,v]){[u,v]=edge(u,v);disarm();addMark({k,u,v,at:Date.now()});openMark(DB.p.length-1,1)}
+let mv=null;const grab=(x,y)=>{const m=DB.p[mk],c=J([m.u,m.v]),[w,h]=size();mv={m,u0:m.u,v0:m.v,dx:(c[0]-view.x)*view.k+w/2-x,dy:(c[1]-view.y)*view.k+h/2-y,go:0}},haul=(x,y)=>{const m=mv.m;mv.go+=1;[m.u,m.v]=at2(x+mv.dx,y+mv.dy);putMarks()},settle=()=>{const m=mv.m,g=mv.go,u0=mv.u0,v0=mv.v0;mv=null;if(!g)return;if(m.sent)m.was=m.sent;if(m.srv){post({a:'solve',k:m.k,u:Math.round(u0),v:Math.round(v0)});m.srv=0}keep();look3();openMark(DB.p.indexOf(m),1);send(m)};
+function place2(k,[u,v]){[u,v]=edge(u,v);disarm();const m={k,u,v,at:Date.now()};addMark(m);openMark(DB.p.length-1,1);send(m)}
 function addMark(m){DB.p=DB.p.filter(o=>alive(o)&&!(o.k==m.k&&Math.hypot(o.u-m.u,o.v-m.v)<4));DB.p.push(m);keep();look3()}
 function openMark(i,fresh){const m=DB.p[i];if(!m)return;sel=-1;mk=i;mark();putMarks();$('own').hidden=$('af').hidden=$('shr').hidden=true;$('acts').replaceChildren();$('t').textContent=PT[m.k][0];$('d').textContent=`${where(m.u,m.v).replace(/^./,c=>c.toUpperCase())}. Позначено ${when(m.at)}. ${PT[m.k][3]} Щоб уточнити місце, потягніть позначку пальцем.`;
   const tell2=()=>share('Поки позначку бачите лише ви. Хто відкриє посилання з чату, побачить її на своїй карті.',`${PT[m.k][0]}, ${where(m.u,m.v)}, ${when(m.at)}. На карті: ${LINK}${mCode(m)}`,m);
-  if(!fresh)btn('Надіслати в чат',tell2,'go');btn('Вже вирішено',()=>{const c=[m.k,...(m.sent||[Math.round(m.u)+100,Math.round(m.v)+100])].join('-'),t=`Вирішено: ${PT[m.k][0].toLowerCase()}, ${where(m.u,m.v)}. ${LINK}v-${c}`;drop();$('acts').replaceChildren();$('d').textContent='Прибрано з вашої карти.';share('Повідомте сусідів: посилання прибере позначку і в них.',t)});btn('Прибрати в мене',()=>{drop();hide()});
+  if(!fresh)btn('Надіслати в чат',tell2,'go');btn('Вже вирішено',()=>{const c=[m.k,...(m.sent||[Math.round(m.u)+100,Math.round(m.v)+100])].join('-'),t=`Вирішено: ${PT[m.k][0].toLowerCase()}, ${where(m.u,m.v)}. ${LINK}v-${c}`;const was=m.srv;if(was)post({a:'solve',k:m.k,u:Math.round(m.u),v:Math.round(m.v)});drop();$('acts').replaceChildren();$('d').textContent=was?'Позначку прибрано з карти для всіх.':'Прибрано з вашої карти.';if(!was)share('Повідомте сусідів: посилання прибере позначку і в них.',t)});if(!m.srv)btn('Прибрати в мене',()=>{drop();hide()});
   const drop=()=>{DB.p=DB.p.filter(x=>x!=m);mk=null;keep();putMarks();look3()};
   $('card').hidden=false;$('pick').hidden=true;panel(false);if(fresh)tell2();clear2(m)}
 // картка не повинна закривати позначку
@@ -1304,7 +1323,7 @@ const byHash=()=>{const h=location.hash;if(readLink(h))return;mode(h=='#3d'?'3d'
  [null,'Рухайте карту',fine?'Тягніть мишкою, наближайте коліщатком. Щоб покрутити карту, тягніть правою кнопкою.':'Одним пальцем рухайте, двома наближайте й крутіть.'],
  ['modes','Три вигляди','План зверху, об’ємний вигляд і справжнє 3D із польотом над містечком.'],
  ['f','Пошук і будинки','Шукайте за номером ділянки або адресою, наприклад 16А. Натисніть на будинок, щоб додати номер, проєкт чи святкову позначку.'],
- ['strip','Якщо щось сталося','Торкніться значка, а потім місця на карті, або перетягніть значок. Надішліть посилання в чат, і сусіди побачать позначку.'],
+ ['strip','Якщо щось сталося','Торкніться значка, а потім місця на карті, або перетягніть значок. '+(API?'Позначку одразу побачать усі сусіди.':'Надішліть посилання в чат, і сусіди побачать позначку.')],
  ['lay','Шари','Пора року, вечір, свята для дітей і те, що показувати на карті. Тут же можна відкрити цю підказку знову.']];let n=0;
  const stepShow=()=>{const[id,t,x]=S[n],e=id&&$(id),r=e&&!e.hidden&&e.getBoundingClientRect(),ok=r&&r.width>0;$('tt').textContent=t;$('tx').textContent=x;$('tn').textContent=`${n+1} з ${S.length}`;$('tnext').textContent=n==S.length-1?'Зрозуміло':'Далі';T.classList.toggle('dim',!ok);const sp=$('tsp'),c=$('tcard');sp.hidden=!ok;
   const W=innerWidth,H=innerHeight,cw=c.offsetWidth,ch=c.offsetHeight;
