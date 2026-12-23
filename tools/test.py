@@ -14,9 +14,10 @@ try:
     g=new();miss=[]
     for k,h in H.items():
         ph={'a':'','b':'5-та','c':'6-та'}[k[0]];g.fill('#f input',h.get('no') or k[1:]);hit=False
-        for _ in range(4):
+        # адреса має знайтися за 5 натискань (стільки вулиць), ділянка без адреси — за повне коло збігів
+        for _ in range(5 if h.get('no') else 20):
             g.click('#f button');g.wait_for_timeout(120);t=g.inner_text('#t')
-            if k[1:] in t.replace(',','').split() and ph in t: hit=True;break
+            if k[1:] in t.replace(',','').split() and (ph in t if ph else 'черга' not in t): hit=True;break
         if not hit or (h.get('no') and h['no'] not in g.inner_text('#d')): miss.append(k)
     ok(not miss,f'пошук: {len(H)} будинків'+(f', не знайдено {miss}' if miss else ''))
     for _ in range(4): g.click('button[aria-label="Повернути карту"]');g.wait_for_timeout(700)
