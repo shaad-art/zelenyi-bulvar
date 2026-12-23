@@ -28,7 +28,7 @@ with sync_playwright() as p:
             for i,(a,c) in enumerate(((-28,24),(28,-24))):
                 g.evaluate("([x,y,a,c])=>{const{cam,ctl}=T3;ctl.target.set(x,3,y);cam.position.set(x+a,24,y+c);cam.lookAt(x,3,y);ctl.update()}",[x,y,a,c]);g.wait_for_timeout(2500);g.screenshot(path=T);o.paste(Image.open(T).convert('RGB').resize((900,800)),(i*900,0))
         else:
-            g.goto(U+'index.html');g.wait_for_timeout(5500);g.evaluate("[...document.querySelectorAll('#ss button')].find(b=>/Літо/.test(b.textContent)).click()");g.fill('#f input',n)
+            g.goto(U+'index.html');g.wait_for_timeout(5500);g.evaluate("[...document.querySelectorAll('#ss button')].find(b=>/Літо/.test(b.textContent)).click();[...document.querySelectorAll('#ts button')].find(b=>/День/.test(b.textContent)).click()");g.fill('#f input',n)
             for _ in range(20):
                 g.click('#f button');g.wait_for_timeout(300);t=g.inner_text('#t')
                 if n in t.replace(',','').split() and {'a':'','5':'5-та','6':'6-та'}[l['ph']] in t and (l['ph']!='a' or 'черга' not in t): break

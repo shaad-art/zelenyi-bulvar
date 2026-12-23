@@ -1650,13 +1650,14 @@ function isoView(flat) {
       k([b[0], b[1]], deep(P(bk[0])) + deep(P(bk[1])) < deep(P(st[2])) + deep(P(st[3])) ? s2 + s1 : s1 + s2);
     }
   if (!tiny()) k([203.7, 358.9], pole([203.7, 358.9], 0.95, '#2456a6', 0.7));
-  for (const [u, v, d] of lamps)
+  for (const [u, v, a, b] of LAMPS) {
+    if (far([u, v])) continue;
+    const q = m => [u + a * m, v + b * m];
     k(
       [u, v],
-      pole([u, v], 5, '#b3babd', 0.34) +
-        wire([u, v], 4.8, [u, v + d * 1.7], 5.2, '#b3babd', 0.2) +
-        wire([u, v + d * 1.3], 5.12, [u, v + d * 2.4], 5.32, '#3b444a', 0.42)
+      pole([u, v], 5, '#b3babd', 0.34) + wire([u, v], 4.8, q(1.7), 5.2, '#b3babd', 0.2) + wire(q(1.3), 5.12, q(2.4), 5.32, '#3b444a', 0.42)
     );
+  }
   if (!tiny())
     for (const [u, v, t, z] of shrubs) {
       const [x, y] = J([u, v]);

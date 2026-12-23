@@ -80,3 +80,15 @@ function findLots(text, lots, addrOf, streetOf) {
     ]
   };
 }
+// чи темно зараз у Білогородці: сонце нижче обрію більш як на 1,5°
+const temno = (t = Date.now()) => {
+  const r = Math.PI / 180,
+    n = t / 864e5 - 10957.5,
+    g = (357.53 + 0.9856 * n) * r,
+    l = (280.46 + 0.98565 * n + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * r,
+    k = 23.44 * r,
+    dec = Math.asin(Math.sin(k) * Math.sin(l)),
+    ha = (280.46 + 360.98565 * n + 30.2) * r - Math.atan2(Math.cos(k) * Math.sin(l), Math.cos(l)),
+    f = 50.39 * r;
+  return Math.sin(f) * Math.sin(dec) + Math.cos(f) * Math.cos(dec) * Math.cos(ha) < Math.sin(-1.5 * r) ? 1 : 0;
+};

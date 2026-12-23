@@ -13,14 +13,22 @@ const night = c =>
     );
   })());
 const glows = () => {
-  const G = [...lamps.map(([u, v, d]) => [u, v + d * 2]), ...yards.map(y => [y.a - 0.2, 378.4])];
-  for (let u = 290; u < 1060; u += 38) G.push([u, axis(u) + 5.4]);
+  const L = LAMPS.map(([u, v, a, b]) => [u + a * 1.9, v + b * 1.9]),
+    G = [...L, ...yards.map(y => [y.a - 0.2, 378.4])],
+    f = n => n.toFixed(1);
   return (
     '<g pointer-events="none">' +
     G.map(c => {
       const p = J(c);
-      return `<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="13" ry="8" fill="url(#glow)"/>`;
+      return `<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="13" ry="8" fill="url(#glow)"/>`;
     }).join('') +
+    // сама лампа та сяйво навколо неї
+    (iso
+      ? L.map(c => {
+          const p = J(c, 5.1);
+          return `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="3.4" fill="url(#glow)"/><ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx=".8" ry=".42" fill="#fff6dc"/>`;
+        }).join('')
+      : '') +
     '</g>'
   );
 };

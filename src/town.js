@@ -352,7 +352,11 @@ const winP = unpack(M.win[0]),
   const lit = {};
   let v = 0;
   M.win[1].forEach((l, i) => {
-    if (i % 2 == 0) v = (lit[l] ??= 0.35 + rnd() * 0.5) > rnd() ? 0.75 + rnd() * 0.25 : 0.06;
+    // трикутники одного вікна мають спільний бік і світяться разом; вікно з гострим верхом має їх три
+    const T = k => [0, 3, 6].map(j => [0, 1, 2].map(q => winP[k * 9 + j + q].toFixed(2)).join()),
+      a = T(i),
+      b = i ? T(i - 1) : [];
+    if (a.filter(c => b.includes(c)).length < 2) v = (lit[l] ??= 0.35 + rnd() * 0.5) > rnd() ? 0.75 + rnd() * 0.25 : 0.06;
     winOn[i * 3] = winOn[i * 3 + 1] = winOn[i * 3 + 2] = v;
   });
 }
@@ -986,20 +990,19 @@ const glowT = tex(128, 128, (g, w) => {
   g.fillStyle = q;
   g.fillRect(0, 0, w, w);
 });
+const halo = new THREE.PointsMaterial({
+  map: glowT,
+  size: 5,
+  transparent: true,
+  opacity: 0,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
 const glow = new THREE.MeshBasicMaterial({map: glowT, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false});
 {
   const g = new THREE.PlaneGeometry(1, 1);
   g.rotateX(-Math.PI / 2);
-  const L = M.lamps.map(([u, v, d]) => ({x: u, z: v + d * 2, y: 0.12, sx: 17}));
-  const R = M.roads[0][1];
-  // уздовж бульвару далі теж є світло від ліхтарів, місця умовні
-  for (let u = 290; u < 1060; u += 38) {
-    const i = R.findIndex(c => c[0] > u),
-      a = R[i - 1],
-      b = R[i],
-      v = a[1] + ((b[1] - a[1]) * (u - a[0])) / (b[0] - a[0]);
-    L.push({x: u, z: v + 5.4, y: 0.12, sx: 20});
-  }
+  const L = M.lamps.map(([u, v, a, b]) => ({x: u + a * 2, z: v + b * 2, y: 0.12, sx: 17}));
   const o = inst(g, glow, L, 0);
   o.receiveShadow = false;
   o.renderOrder = 4;
@@ -1008,9 +1011,22 @@ const glow = new THREE.MeshBasicMaterial({map: glowT, transparent: true, opacity
   inst(
     bulb,
     window.bulbs,
-    M.lamps.map(([u, v, d]) => ({x: u, z: v + d * 2, y: 5.15})),
+    M.lamps.map(([u, v, a, b]) => ({x: u + a * 2, z: v + b * 2, y: 5.15})),
     0
   );
+  // сяйво навколо лампи, видно лише ввечері
+  const h = new THREE.BufferGeometry();
+  h.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(
+      M.lamps.flatMap(([u, v, a, b]) => [u + a * 2, 5.1, v + b * 2]),
+      3
+    )
+  );
+  const s = new THREE.Points(h, halo);
+  s.renderOrder = 5;
+  s.frustumCulled = false;
+  scene.add(s);
 }
 
 // ---------- назви вулиць на асфальті та черги на землі
@@ -1279,6 +1295,7 @@ function light() {
   dir.set(...a.dir.map((v, i) => v + (b.dir[i] - v) * k)).normalize();
   winU.dusk.value = k;
   glow.opacity = k * 0.85;
+  halo.opacity = k * 0.9;
   labM.uniforms.dim.value = 1 - k * 0.12;
   for (const w of words) w.material.color.setScalar(1 - k * 0.35);
   shad = null;
@@ -1532,7 +1549,10 @@ $('all').onclick = () => {
   close();
   go(whole(), 1600);
 };
-$('night').onclick = () => {
+// 3D окремо від карти теж темнішає за сонцем, доки людина сама не натисне кнопку
+let own2 = inMap;
+$('night').onclick = e => {
+  if (e?.isTrusted) own2 = true;
   want = want ? 0 : 1;
   $('night').textContent = want ? 'День' : 'Вечір';
   $('night').setAttribute('aria-pressed', !!want);
@@ -1683,6 +1703,11 @@ if (inMap) {
 }
 size();
 setSeason(SE);
+{
+  const f = () => !own2 && temno() != want && $('night').click();
+  f();
+  setInterval(f, 60000);
+}
 {
   const w = whole(),
     h = home();

@@ -33,7 +33,9 @@ const autoEv = (() => {
   const k = (today.getMonth() + 1) * 100 + today.getDate();
   return k >= 1018 && k <= 1101 ? 'helovin' : k >= 1128 && k <= 1206 ? 'mykolai' : k >= 1207 || k <= 114 ? 'rizdvo' : '';
 })();
+// EVE зараз вечір чи день; tsSet: 'auto' за сонцем або вибір людини
 let EVE = 0,
+  tsSet = 'auto',
   eveOn = 0,
   evSet = 'auto',
   seSet = 'auto',

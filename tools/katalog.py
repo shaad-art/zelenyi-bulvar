@@ -16,7 +16,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path=CHROME,args=ARGS);g=b.new_page(viewport=dict(width=1640,height=1800));bad=[];g.on('pageerror',lambda e:bad.append(str(e)))
     U=site();h=(ROOT/'index.html').read_text(encoding='utf8');assert h.count('const KAT=')==1
     g.route(U+'index.html',lambda r:r.fulfill(content_type='text/html; charset=utf-8',body=h.replace('const KAT=','window.kEval=c=>eval(c);const KAT=').replace('https://script.google.com/',API+'x/')))
-    g.add_init_script("localStorage.setItem('zb-tour','1')");g.goto(U+'index.html');g.wait_for_timeout(2500);g.evaluate("[...document.querySelectorAll('#ss button')].find(b=>/Літо/.test(b.textContent)).click()");g.wait_for_timeout(400);g.evaluate('c=>{kEval("var kZnimok;"+c);window.kZ=1}',HOOK.replace('kZnimok=','window.kZnimok=',1))
+    g.add_init_script("localStorage.setItem('zb-tour','1')");g.goto(U+'index.html');g.wait_for_timeout(2500);g.evaluate("[...document.querySelectorAll('#ss button')].find(b=>/Літо/.test(b.textContent)).click();[...document.querySelectorAll('#ts button')].find(b=>/День/.test(b.textContent)).click()");g.wait_for_timeout(400);g.evaluate('c=>{kEval("var kZnimok;"+c);window.kZ=1}',HOOK.replace('kZnimok=','window.kZnimok=',1))
     L=[[k,v] for k,vs in g.evaluate("kEval('Object.entries(KAT).map(([k,m])=>[k,Object.keys(m.v)])')") if not sys.argv[1:] or k in sys.argv[1:] for v in vs]
     for i in range(0,len(L),6): g.evaluate(JS,L[i:i+6]);f=OUT/f'katalog-{i//6}.png';g.screenshot(path=f);print(f)
     print(len(L),'варіантів, помилки:',bad)

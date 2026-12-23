@@ -41,15 +41,17 @@ function setLook(first) {
       seSet = 'auto';
     }
   );
+  EVE = tsSet == 'auto' ? temno() : tsSet;
   segs(
     'ts',
     [
+      ['auto', 'За сонцем'],
       [0, 'День'],
       [1, 'Вечір']
     ],
-    () => EVE,
+    () => tsSet,
     k => {
-      EVE = k;
+      tsSet = k;
     }
   );
   if (s != SE || EVE != eveOn) {
@@ -83,3 +85,9 @@ function look3() {
     ]
   });
 }
+// стемніло або розвиднілося, поки карта відкрита
+const smerk = () => {
+  if (tsSet == 'auto' && !document.hidden && !spinning && temno() != EVE) setLook();
+};
+setInterval(smerk, 60000);
+document.addEventListener('visibilitychange', smerk);
