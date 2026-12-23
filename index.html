@@ -96,6 +96,10 @@ main{position:relative;flex:1;min-height:0}
 [data-e="1"][data-s=z]{--land:#56628a;--g0:#7c89b0;--g1:#7683aa;--g2:#828fb5;--g3:#7986ad;--b0:#7787ab;--b1:#7181a5;--b2:#7d8db1;--c0:#8a8ea6;--c1:#84889f;--c2:#9094ac;--gx:#737f9f;--rd:#474d68;--cb:#6f7896;--ls:#56628a;--pv:#727b98}
 [data-e="1"] .gr{opacity:.2}
 .pv{fill:url(#pav2)}.mid .pv{fill:var(--pv)}
+#tour{position:fixed;inset:0;z-index:40}#tour[hidden],#tsp[hidden]{display:none}#tour.dim{background:#0d1f189e}
+#tsp{position:absolute;border-radius:14px;box-shadow:0 0 0 200vmax #0d1f189e;outline:2px solid #fffdf6;pointer-events:none}
+#tcard{position:absolute;width:min(330px,calc(100% - 24px));background:var(--paper);border-radius:14px;padding:14px;box-shadow:0 8px 30px #0d1f1880}
+#tcard b{font-size:18px;display:block}#tcard p{margin:4px 0 12px;font-size:15px;line-height:1.35}#tcard div{display:flex;align-items:center;gap:8px}#tn{flex:1;font-size:13px;color:#5d6b62}#tskip{background:none;font-weight:600}#tnext{background:var(--leaf);color:#fff}
 #three{position:fixed;inset:0;z-index:9;width:100%;height:100%;border:0;background:#d5ecdf}#three[hidden]{display:none}.wait #modes{z-index:10}
 </style>
 <header><h1><svg viewBox="0 0 40 34" width="40" height="34" aria-hidden="true"><circle cx="27" cy="11" r="7" fill="#e5a53c"/><path d="M11 3c5 6 7 11 7 15a7 7 0 0 1-14 0c0-4 2-9 7-15Z" fill="#2f6b4c"/><path d="M25 9c4 4 6 8 6 11a6 6 0 0 1-12 0c0-3 2-7 6-11Z" fill="#1f4d3b"/><path d="M11 14v16M25 17v13" stroke="#fffdf6" stroke-width="1.4"/><path d="M2 31c9-4 26-4 36 0" fill="none" stroke="#2f6b4c" stroke-width="2.4" stroke-linecap="round"/></svg><span>Зелений бульвар</span></h1>
@@ -114,7 +118,7 @@ main{position:relative;flex:1;min-height:0}
 <p><i style="background:#2b353b;border:0;height:6px;margin-top:7px"></i>Спільні ворота на 4 будинки</p>
 <p><i style="background:#35b4dc"></i>Басейн</p>
 <p>Номери через крапку: ділянки об’єднані одним парканом. Поштова адреса, якщо відома, є в картці.</p>
-<p>Контури будинків звірено із супутником. Фасади й дахи частини будинків типові, дерева умовні.</p><p style="display:block"><button id="dump" style="background:#e6ead2;font-size:14px;width:100%">Скопіювати все зібране</button><span id="dumpm"></span></p></aside>
+<p>Контури будинків звірено із супутником. Фасади й дахи частини будинків типові, дерева умовні.</p><p style="display:block"><button id="help" style="background:#e6ead2;font-size:14px;width:100%;margin-bottom:8px">Як користуватися картою</button><button id="dump" style="background:#e6ead2;font-size:14px;width:100%">Скопіювати все зібране</button><span id="dumpm"></span></p></aside>
 <button id="evt" hidden></button>
 <aside id="pick" hidden aria-label="Що сталося"></aside>
 <div id="strip" role="toolbar" aria-label="Позначки проблем: торкніться або перетягніть на карту"></div>
@@ -123,6 +127,7 @@ main{position:relative;flex:1;min-height:0}
 <form id="af" hidden><select id="st" aria-label="Вулиця"><option>вул. Зелений бульвар</option><option>вул. Приозерна</option><option>пров. Приозерний</option><option>вул. Подільська</option><option>інша вулиця</option></select><input id="no" placeholder="№, 12А" aria-label="Номер будинку" maxlength="8" autocomplete="off"><select id="pr" aria-label="Проєкт будинку" style="grid-column:1/-1"></select><button id="copy">Скопіювати для чату</button><p id="msg"></p></form><div id="shr" hidden><p id="shm"></p><button id="shc">Скопіювати для чату</button></div><button id="x" aria-label="Закрити">×</button></section>
 <svg id="mini" viewBox="20 -90 1190 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Мінікарта: натисніть, щоб перейти"></svg>
 <nav id="nav" aria-label="Перейти до черги"><button id="all">Усе</button><button data-z="a">1–4 черги</button><button data-z="5">5 черга</button><button data-z="6">6 черга</button></nav>
+<div id="tour" hidden><div id="tsp"></div><div id="tcard" role="dialog" aria-live="polite" aria-label="Як користуватися картою"><b id="tt"></b><p id="tx"></p><div><span id="tn"></span><button id="tskip">Пропустити</button><button id="tnext">Далі</button></div></div></div>
 <iframe id="three" title="Тривимірна карта містечка" hidden></iframe>
 </main>
 <script>
@@ -1112,8 +1117,8 @@ function show(i){sel=i;mk=null;mark();putMarks();const l=lots[i],s=l.n.split('·
 // ---------- дані від сусідів
 // Гості за посиланням не можуть писати в спільну карту, тому все їде в самому посиланні з чату:
 // d- будинок, g- свято, p- проблема, v- вирішено. Кілька записів розділяє «--». Приймаємо лише відомі коди й числа.
-// на claude.ai сторінка живе в рамці, тому адреса стала; на власному сайті беремо його адресу
-const LINK=/claude/.test(location.hostname)||location.protocol=='file:'?'https://claude.ai/artifact/GhE9WgpLU93Pdr4GZzgNvX#':location.origin+location.pathname.replace(/index\.html$/,'')+'#';
+// головна адреса карти — сайт на GitHub; копії деінде теж дають посилання на нього
+const LINK=location.hostname.endsWith('github.io')?location.origin+location.pathname.replace(/index\.html$/,'')+'#':'https://shaad-art.github.io/zelenyi-bulvar/#';
 // номери проєктів зашиті в посилання з чату: нові лише дописуємо в кінець
 const PROJS=['Ф’южн','Люкс','Прага','Варшава','Мюнхен','Барселона','Женева','Кембридж','Мілан','Монако','Амстердам','Лісабон','Престиж','Тріумф','Елегант','Релакс','Брайт','Оскар','Індивідуальний проєкт','Мала Прага','Марсель','Сонячний','Форвард','Ніцца','Лакі','Грецький','Спарк','Котедж 90','Котедж 116','Котедж 120','Котедж 160','Котедж 200'];
 const prName=i=>i==18?'індивідуальний проєкт':`проєкт «${PROJS[i]}»`;
@@ -1294,5 +1299,22 @@ function mode(m,s,q=true){view3=m=='3d';press(m);if(view3){if(!three.src)three.s
 tabs.forEach(b=>b.onclick=()=>mode(b.dataset.m));
 addEventListener('message',e=>{if(e.source!=three.contentWindow||!e.data)return;if(e.data.zb=='ready'){ready3=true;document.body.classList.remove('wait');look3();tell({zb:view3?'on':'off',sel})}else if(e.data.zb=='mode')mode(e.data.m=='plan'?'plan':'iso',e.data.sel)});
 const byHash=()=>{const h=location.hash;if(readLink(h))return;mode(h=='#3d'?'3d':h=='#plan'?'plan':'iso',null,false)};addEventListener('hashchange',byHash);setLook();byHash();
+// ---------- перше знайомство з картою: показуємо один раз, далі з панелі шарів
+{const T=$('tour'),fine=matchMedia('(pointer:fine)').matches,S=[
+ [null,'Рухайте карту',fine?'Тягніть мишкою, наближайте коліщатком. Щоб покрутити карту, тягніть правою кнопкою.':'Одним пальцем рухайте, двома наближайте й крутіть.'],
+ ['modes','Три вигляди','План зверху, об’ємний вигляд і справжнє 3D із польотом над містечком.'],
+ ['f','Пошук і будинки','Шукайте за номером ділянки або адресою, наприклад 16А. Натисніть на будинок, щоб додати номер, проєкт чи святкову позначку.'],
+ ['strip','Якщо щось сталося','Торкніться значка, а потім місця на карті, або перетягніть значок. Надішліть посилання в чат, і сусіди побачать позначку.'],
+ ['lay','Шари','Пора року, вечір, свята для дітей і те, що показувати на карті. Тут же можна відкрити цю підказку знову.']];let n=0;
+ const stepShow=()=>{const[id,t,x]=S[n],e=id&&$(id),r=e&&!e.hidden&&e.getBoundingClientRect(),ok=r&&r.width>0;$('tt').textContent=t;$('tx').textContent=x;$('tn').textContent=`${n+1} з ${S.length}`;$('tnext').textContent=n==S.length-1?'Зрозуміло':'Далі';T.classList.toggle('dim',!ok);const sp=$('tsp'),c=$('tcard');sp.hidden=!ok;
+  const W=innerWidth,H=innerHeight,cw=c.offsetWidth,ch=c.offsetHeight;
+  if(ok){Object.assign(sp.style,{left:r.left-5+'px',top:r.top-5+'px',width:r.width+10+'px',height:r.height+10+'px'});c.style.left=Math.max(12,Math.min(W-cw-12,r.left+r.width/2-cw/2))+'px';c.style.top=(r.top+r.height/2<H/2?Math.min(H-ch-12,r.bottom+16):Math.max(12,r.top-ch-16))+'px'}
+  else{c.style.left=(W-cw)/2+'px';c.style.top=(H-ch)/2+'px'}$('tnext').focus()};
+ const tourEnd=()=>{T.hidden=true;try{localStorage.setItem('zb-tour','1')}catch(e){}};
+ const tourStart=()=>{n=0;panel(false);hide();T.hidden=false;stepShow()};
+ $('tnext').onclick=()=>{++n<S.length?stepShow():tourEnd()};$('tskip').onclick=tourEnd;$('help').onclick=tourStart;addEventListener('resize',()=>T.hidden||stepShow());
+ let seen=1;try{seen=localStorage.getItem('zb-tour')}catch(e){}
+ if(!seen&&!/^#([dgpv]-|3d)/.test(location.hash)){const w=setInterval(()=>{if(!document.getElementById('splash')){clearInterval(w);if(three.hidden)setTimeout(tourStart,300)}},200)}}
+
 }
 </script></body></html>
