@@ -48,9 +48,10 @@ function cell_(c) { return c ? "'" + c : ''; }
 function plot_(key, near) { return (near ? 'біля ділянки № ' : 'ділянка № ') + key.slice(1) + {a: '', b: ', 5-та черга', c: ', 6-та черга'}[key[0]]; }
 // не більше max дій за sec секунд на всіх разом: захист від спаму
 function limit_(name, max, sec) {
-  const c = CacheService.getScriptCache(), n = Number(c.get(name) || 0);
+  // лічильник обнуляється кожні sec секунд, навіть коли пишуть безперервно
+  const c = CacheService.getScriptCache(), key = name + ':' + Math.floor(Date.now() / 1000 / sec), n = Number(c.get(key) || 0);
   if (n >= max) return false;
-  c.put(name, String(n + 1), sec);
+  c.put(key, String(n + 1), sec);
   return true;
 }
 
@@ -81,7 +82,7 @@ function doGet() { return out_(list_()); }
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (x) { return out_({ok: 0}); }
-  if (!d || typeof d != 'object' || !limit_('writes', 40, 600)) return out_({ok: 0});
+  if (!d || typeof d != 'object' || !limit_(d.a == 'home' ? 'home' : 'writes', 300, 600)) return out_({ok: 0});
   const lock = LockService.getScriptLock();
   try { lock.waitLock(8000); } catch (x) { return out_({ok: 0}); }
   try {
@@ -127,6 +128,12 @@ function doPost(e) {
       const no = typeof d.no == 'string' && /^\d{1,3}[АБВГДЕ]?$/.test(d.no) ? d.no : '';
       const pr = typeof d.pr == 'number' && PROJS[d.pr] ? d.pr : '';
       if (!no && pr === '') return out_({ok: 0});
+      // повторне натискання тієї самої кнопки другого рядка не додає
+      const B = sheet_('Будинки').getDataRange().getValues();
+      for (let i = B.length - 1; i > 0; i--) if (B[i][1] == d.key) {
+        if (String(B[i][4]) == no && String(B[i][7]) == String(pr) && (!no || Number(B[i][6]) == st)) return out_({ok: 1});
+        break;
+      }
       sheet_('Будинки').appendRow([new Date(), d.key, plot_(d.key), no ? STREETS[st] : '', no, pr === '' ? '' : PROJS[pr], no ? st : '', pr]);
       return out_({ok: 1});
     }
