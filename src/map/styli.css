@@ -1,0 +1,16 @@
+:root{color-scheme:light;--ink:#1b322a;--land:#cdd7a6;--accent:#d6127e;--paper:#fffdf6;--leaf:#1f4d3b;--g0:#b2cf7a;--g1:#a8c86f;--g2:#bbd485;--g3:#adcb74;--b0:#a9c99a;--b1:#a0c291;--b2:#b2cfa4;--c0:#d6cd93;--c1:#cfc589;--c2:#dcd49e;--gx:#bfc796;--rd:#8d8e8a;--cb:#ece1c6;--ls:#8fa863;--bg:#51713f}
+[data-s=v]{--land:#cfe09c;--g0:#b4d67c;--g1:#a9cf70;--g2:#bfdd8a;--g3:#afd277;--b0:#a4d199;--b1:#9acb8f;--b2:#afd8a5;--c0:#dcd58e;--gx:#bdce92}
+[data-s=o]{--land:#d3cc93;--g0:#bfc07c;--g1:#b6b672;--g2:#c8c787;--g3:#bdb872;--b0:#b5bb82;--b1:#adb479;--b2:#bec48d;--c0:#dcc583;--c1:#d5bd79;--c2:#e2cd90;--gx:#c9bf8f;--ls:#a3925a;--bg:#7a6231}
+[data-s=z]{--land:#e3eaee;--g0:#f0f4f6;--g1:#e9eff2;--g2:#f6f9fa;--g3:#edf2f4;--b0:#e2eeea;--b1:#dbe9e4;--b2:#e9f3ef;--c0:#f1ecdd;--c1:#ebe5d4;--c2:#f6f2e6;--gx:#e3e6e4;--rd:#8f979e;--cb:#d5dee4;--ls:#bccad1;--bg:#6d828c}
+*{box-sizing:border-box;min-width:0}
+#splash{position:fixed;inset:0;z-index:50;background:#1f4d3b;overflow:hidden;display:grid;place-items:center;transition:opacity .7s;cursor:pointer}
+#splash .si{position:absolute;inset:-5%;background:center/cover no-repeat;opacity:0;transition:opacity .6s;filter:saturate(1.3) contrast(1.06);animation:kb 6s ease-out both}
+#splash .bl{filter:blur(9px) saturate(1.35) brightness(1.03);-webkit-mask-image:linear-gradient(#000 20%,transparent 43%,transparent 60%,#000 84%);mask-image:linear-gradient(#000 20%,transparent 43%,transparent 60%,#000 84%)}
+#splash.on .si{opacity:1}#splash .sv{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,#0d1f1866 0,#0d1f1822 38%,#0d1f18a6 100%)}
+#splash div:last-child{position:relative;display:grid;justify-items:center;gap:6px;padding:20px;text-align:center;color:#fffdf6;text-shadow:0 2px 18px #0a1a13,0 1px 3px #0a1a13cc}
+#splash b{font:800 clamp(42px,12vw,92px)/1 Vollkorn,Georgia,serif}#splash span{font-size:clamp(15px,3.6vw,21px);font-weight:600;letter-spacing:.02em}
+@keyframes kb{from{transform:scale(1.09)}to{transform:scale(1)}}
+html,body{height:100%}
+body{margin:0;background:var(--land);color:var(--ink);font:16px/1.45 "Golos Text","Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:640px){#q::placeholder{font-size:12.5px;letter-spacing:-.3px}#q{padding-right:4px}}

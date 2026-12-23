@@ -1,0 +1,11 @@
+/index.html
+/town.js
+model.json
+houses.json
+package-lock.json
+*.md
+*.html
+*.css
+server/
+src/shared/plan.js
+src/shared/budynky.js
