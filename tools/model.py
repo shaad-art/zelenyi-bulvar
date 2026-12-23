@@ -73,12 +73,13 @@ for rr in R['ob']:
                 n/=2*ar
                 if abs(n[2])>.12: n*=np.sign(n[2])
                 elif n[:2]@view<0:n=-n
-                d=float(n@A[0]);lst=planes.setdefault(e['o'],[]);lv=0
-                t1=np.cross(n,[0,0,1]) if abs(n[2])<.9 else np.array([1.,0,0]);t1/=np.linalg.norm(t1);t2=np.cross(n,t1)
-                bb=(min(A@t1),min(A@t2),max(A@t1),max(A@t2))
-                for(n0,d0,b0,l0) in lst:
-                    if n0@n>.999 and abs(d0-d)<.03 and b0[0]<bb[2]-.02 and bb[0]<b0[2]-.02 and b0[1]<bb[3]-.02 and bb[1]<b0[3]-.02: lv=max(lv,l0+1)
-                lst.append((n,d,bb,lv))
+                lst=planes.setdefault(e['o'],[]);lv=0
+                # площини порівнюємо поруч із гранню, а не від початку координат: у будинків під кутом похибка нормалі інакше ховає вікна в стіну
+                for(n0,A0,l0) in lst:
+                    if n0@n<.999 or abs(n0@(A.mean(0)-A0.mean(0)))>.03: continue
+                    t1=np.cross(n0,[0,0,1]) if abs(n0[2])<.9 else np.array([1.,0,0]);t1/=np.linalg.norm(t1);t2=np.cross(n0,t1)
+                    if all(((A0-A0[0])@q).min()<((A-A0[0])@q).max()-.02 and ((A-A0[0])@q).min()<((A0-A0[0])@q).max()-.02 for q in (t1,t2)): lv=max(lv,l0+1)
+                lst.append((n,A,lv))
                 k=tuple(sorted(tuple(round(c*10) for c in q) for q in Q))
                 o=polys.get(k)
                 if o is None or lum(f)>lum(o['c']) : polys[k]=dict(c=f,A=A,n=n,lv=max(lv,o['lv'] if o else 0),l=e['l'],op=e['op'],ar=ar)

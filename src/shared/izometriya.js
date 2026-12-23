@@ -211,7 +211,8 @@ function isoView(flat) {
             top = q => h + (H - h) * (1 - Math.abs(2 * q - 1)) - 0.05,
             f = (a, b, z0, z1, q) => poly(q[c], X(g, a * D, z0), X(g, b * D, z0), X(g, b * D, z1), X(g, a * D, z1));
           s += poly(W[c], X(g, 0, 0), X(g, D, 0), X(g, D, h), X(g, D / 2, H), X(g, 0, h)) + f(0, 1, 0, 0.45, ['#6b6c6b', '#58595a']);
-          if (o.wd) s += poly(Wd[c], X(g, 0.2 * D, 0.45), X(g, 0.38 * D, 0.45), X(g, 0.38 * D, top(0.38)), X(g, 0.2 * D, top(0.2)));
+          if (o.wd && (o.wk ?? k) == k)
+            s += poly(Wd[c], X(g, 0.2 * D, 0.45), X(g, 0.38 * D, 0.45), X(g, 0.38 * D, top(0.38)), X(g, 0.2 * D, top(0.2)));
           if (o.argo) {
             const dk = '#3b434a',
               G = (a, b, z, y) => f(a, b, z, y, gl),
@@ -687,8 +688,8 @@ function isoView(flat) {
     }
     return [g, s];
   };
-  const lean = ([u0, v0, u1, v1], side, wt) => {
-    const X = (u, v, z) => [...P([u, v]), z],
+  const lean = ([u0, v0, u1, v1], side, wt, T = c => c) => {
+    const X = (u, v, z) => [...P(T([u, v])), z],
       W = wt ? '#f1f0ea' : '#a87a4c',
       R = side < 2 ? [side ? u0 : u1, side ? u1 : u0] : [side > 2 ? v0 : v1, side > 2 ? v1 : v0],
       pt = (i, f) => (side < 2 ? [R[i], v0 + (v1 - v0) * f] : [u0 + (u1 - u0) * f, R[i]]),
@@ -698,7 +699,7 @@ function isoView(flat) {
     s +=
       poly(e[side % 2], X(...pt(0, 0), 3.2), X(...pt(0, 1), 3.2), X(...pt(1, 1), 2.55), X(...pt(1, 0), 2.55)) +
       ln(X(...pt(1, 0), 2.5), X(...pt(1, 1), 2.5), wt ? '#f3f3ee' : '#3b444c', 0.35);
-    return [deep(P([(u0 + u1) / 2, (v0 + v1) / 2])), s];
+    return [deep(P(T([(u0 + u1) / 2, (v0 + v1) / 2]))), s];
   };
   // «Арго»: прибудова, що ширшає до заднього фасаду, зі скляними дверима й панелями на даху
   const wedge = ([a, b, c, d], hi, lo) => {
@@ -818,20 +819,21 @@ function isoView(flat) {
     }
     const dr = l.ph == 'a' ? DR[l.n] : l.ph == '5' && DR5[l.n];
     if (dr) return droneHouse(dr);
-    const S = l.ph == 'a' && STREET[l.n];
+    const S = l.ph == 'a' && STREET[l.n],
+      T = skew(l);
     if (S)
       return S.map((o, k) =>
         o.wedge
           ? wedge(...o.wedge)
           : o.lean
-            ? lean(...o.lean)
+            ? lean(o.lean[0], o.lean[1], o.lean[2], T)
             : o.ter != null
               ? terrace(o.q, o.ter)
               : o.hip
                 ? hipGarage(rc(l.h[k]), o.hip > 1, o.hip == 3, o)
                 : o.flat
                   ? gable(o.q, {ax: 'v', h: 2.8, H: 2.95, e: 0.12, w: CR, noWin: 1, r: ['#b9b6ac', '#a5a298']})
-                  : gable(o.q || rc(l.h[k]), o)
+                  : gable(T ? T.q(o.q) : o.q || rc(l.h[k]), o)
       );
     if (!l.h || l.b || l.s1 || l.m2 || tiny()) return;
     // решта: місце, розмір і гребінь зі знімка, вигляд типовий для своєї частини містечка
