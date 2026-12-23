@@ -99,6 +99,58 @@ function isoView(flat) {
     Math.max(...q.map(c => c[0])),
     Math.max(...q.map(c => c[1]))
   ];
+  // деталі стін для моделей каталогу (proekty.js): at(m,z) точка стіни, top(m) край даху, mid гребінь, c освітлення
+  const KF = {
+    g: ['#628b9b', '#4d7384'],
+    P: ['#628b9b', '#4d7384'],
+    w: ['#d0a672', '#b1875a'],
+    s: ['#8f8b85', '#76726d'],
+    d: ['#434d55', '#333c43'],
+    r: ['#434d55', '#333c43'],
+    G: ['#59626a', '#4a535a'],
+    n: ['#d6d3cc', '#bcb9b1'],
+    D: ['#7b7d7c', '#686a69'],
+    t: ['#5d4037', '#4c342d'],
+    R: ['#ffffff', '#e4e2db']
+  };
+  const facade = (list, at, top, mid, c) =>
+    list
+      .map(([a, b, z0, z1, t]) => {
+        const F = KF[t][c],
+          bar = (m, n, y0, y1) => poly(F, at(m, y0), at(n, y0), at(n, y1), at(m, y1));
+        if (t == 'P') return poly(F, at(a, z0), at(b, z0), at(b, z1 - 0.7), at((a + b) / 2, z1), at(a, z1 - 0.7));
+        if (t == 'r' || t == 'R') {
+          const n = Math.max(2, Math.round((b - a) / (t == 'r' ? 0.45 : 1.4)));
+          let q = '';
+          for (let i = 0; i <= n; i++) q += bar(a + ((b - a - 0.07) * i) / n, a + ((b - a - 0.07) * i) / n + 0.07, z0, z1);
+          for (const k of t == 'r' ? [1] : [0.3, 0.62, 1]) q += bar(a, b, z0 + (z1 - z0) * k - 0.12, z0 + (z1 - z0) * k);
+          return q;
+        }
+        return z1
+          ? bar(a, b, z0, z1)
+          : poly(
+              F,
+              at(a, z0),
+              at(b, z0),
+              at(b, top(b) - 0.05),
+              ...(a < mid && b > mid ? [at(mid, top(mid) - 0.05)] : []),
+              at(a, top(a) - 0.05)
+            );
+      })
+      .join('');
+  // проста коробка: плита, стінка, стовп
+  const slab = (r, T, [z0, z1], c) => {
+    const q = T.q(r).map(P),
+      m = [0, 1].map(i => (q[0][i] + q[2][i]) / 2),
+      sc = p => M[0] * p[0] + M[2] * p[1];
+    let s = '';
+    q.forEach((a, i) => {
+      const b = q[(i + 1) % 4],
+        n = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      if (deep(n) > deep(m) + 0.01) s += poly(c[sc(n) > sc(m) + 0.01 ? 1 : 0], [...a, z0], [...b, z0], [...b, z1], [...a, z1]);
+    });
+    return [deep(m) + (z0 > 2 ? 0.3 : 0), s + poly(c[2], ...q.map(p => [...p, z1]))];
+  };
   // двосхилий будинок: r — прямокутник у метрах, o — опис
   const gable = (r, o) => {
     const qd = r[0].length
@@ -191,7 +243,9 @@ function isoView(flat) {
       }
     } else if (o.open) {
       s += poly('#a7a79f', X(0, 0, 0.05), X(L, 0, 0.05), X(L, D, 0.05), X(0, D, 0.05));
-      for (const x of [0.4, D - 0.4]) for (const k of [0.3, L - 0.3]) s += ln(X(k, x, 0), X(k, x, h), '#efeee6', 0.7);
+      if (!o.np)
+        for (const x of [0.4, D - 0.4])
+          for (const k of [0.3, L - 0.3]) s += ln(X(k, x, 0), X(k, x, h), o.pc || '#efeee6', o.pc ? 0.45 : 0.7);
     } else
       for (const k of [0, 1]) {
         const x = k * D;
@@ -203,6 +257,16 @@ function isoView(flat) {
             f(0, 1, 0, 0.45, ['#6b6c6b', '#58595a']) +
             (o.mod ? f(0, 0.14, 0, h, ['#434d55', '#333c43']) + f(0.86, 1, 0, h, ['#434d55', '#333c43']) : '');
           for (const z of h > 4.6 ? [1, 3.6] : [1]) if (!o.noWin) s += f(0.17, 0.29, z, z + 1.4, gl) + f(0.71, 0.83, z, z + 1.4, gl);
+          if (o.fc && o.q) {
+            const q0 = V ? o.q[1] : o.q[0];
+            s += facade(
+              o.fc[V ? 'lr'[k] : 'bf'[k]] || [],
+              (m, z) => X(m - q0, x, z),
+              () => h,
+              1e9,
+              c
+            );
+          }
           if (o.gd === k) s += f(0.14, 0.86, 0.05, 2.2, ['#59626a', '#4a535a']);
         }
         const g = k * L;
@@ -210,10 +274,22 @@ function isoView(flat) {
           const c = lit(g, D / 2),
             top = q => h + (H - h) * (1 - Math.abs(2 * q - 1)) - 0.05,
             f = (a, b, z0, z1, q) => poly(q[c], X(g, a * D, z0), X(g, b * D, z0), X(g, b * D, z1), X(g, a * D, z1));
-          s += poly(W[c], X(g, 0, 0), X(g, D, 0), X(g, D, h), X(g, D / 2, H), X(g, 0, h)) + f(0, 1, 0, 0.45, ['#6b6c6b', '#58595a']);
+          s +=
+            poly(W[c], X(g, 0, 0), X(g, D, 0), X(g, D, h), ...(o.hp ? [] : [X(g, D / 2, H)]), X(g, 0, h)) +
+            f(0, 1, 0, 0.45, ['#6b6c6b', '#58595a']);
           if (o.wd && (o.wk ?? k) == k)
             s += poly(Wd[c], X(g, 0.2 * D, 0.45), X(g, 0.38 * D, 0.45), X(g, 0.38 * D, top(0.38)), X(g, 0.2 * D, top(0.2)));
-          if (o.argo) {
+          if (o.fc && o.q) {
+            const q0 = V ? o.q[0] : o.q[1];
+            s += facade(
+              o.fc[V ? 'bf'[k] : 'lr'[k]] || [],
+              (m, z) => X(g, m - q0, z),
+              m => (o.hp ? h : top((m - q0) / D) + 0.05),
+              q0 + D / 2,
+              c
+            );
+            if (o.mod) s += f(0, 0.05, 0, h, KF.d) + f(0.95, 1, 0, h, KF.d);
+          } else if (o.argo) {
             const dk = '#3b434a',
               G = (a, b, z, y) => f(a, b, z, y, gl),
               tp = q => top(q) - 0.45;
@@ -379,11 +455,23 @@ function isoView(flat) {
           else if (!o.noWin) for (const z of h > 3.9 ? [1, 3.7] : [1]) s += f(0.22, 0.36, z, z + 1.4, gl) + f(0.62, 0.76, z, z + 1.4, gl);
         }
       }
+    if (o.nr) return [c0, s];
+    const hr = Math.min(D / 2, L / 2 - 0.2),
+      hipEnd = k => {
+        const g = k ? L + e : -e,
+          z = h - e * rise,
+          E = [X(g, -e, z), X(g, D + e, z), X(k ? L - hr : hr, D / 2, H)];
+        return (
+          poly(ro[lit(k * L, D / 2)], ...E) +
+          rows(E[0], E[1], E[2], E[2], Math.max(3, Math.round(D / 1.3))) +
+          ln(E[0], E[1], '#f3f3ee', 0.35)
+        );
+      };
     const slope = k => {
       const y = x => (k ? D - x : x),
         c = iso ? lit(L / 2, k * D) : sx(L / 2, k * D) - sx(L / 2, D / 2) + dp(L / 2, k * D) - c0 > 0 ? 1 : 0,
         z = h - e * rise,
-        E = [X(-e, y(-e), z), X(L + e, y(-e), z), X(L + e, D / 2, H), X(-e, D / 2, H)];
+        E = [X(-e, y(-e), z), X(L + e, y(-e), z), X(L + (o.hp ? -hr : e), D / 2, H), X(o.hp ? hr : -e, D / 2, H)];
       let q =
         poly(ro[c], ...E) +
         (o.mod ? rows(E[0], E[3], E[2], E[1], Math.round(L / 0.8)) : rows(...E, Math.max(3, Math.round(D / 1.3)))) +
@@ -402,18 +490,33 @@ function isoView(flat) {
             pk = xs?.pk ? Math.min(xs.pk, e1 + w * 0.95) : Math.min(H - 0.15, e1 + w * 0.8),
             inn = zz => Math.max(0, (zz - h) / rise),
             see = vis(L / 2, k * D),
-            z0 = p ? 0 : h - 0.4;
+            z0 = p ? 0 : h - 0.4,
+            // двері й ворота на бічній стіні крила
+            side = i => {
+              const L2 = xs?.sd?.[i > 0 ? 1 : 0],
+                q0 = o.q && (V ? o.q[0] : o.q[1]);
+              return L2
+                ? facade(
+                    L2,
+                    (n, zz) => X(m + i * w, n - q0, zz),
+                    () => e1,
+                    1e9,
+                    sx(m + i * w, y(0)) > sx(m, y(0)) ? 1 : 0
+                  )
+                : '';
+            };
           if (bal && !see) q = balcony(X, dp, m, w, y, bal, c) + q;
           if (!GEO && !see && p)
             for (const i of [-1, 1])
               if (dp(m + i * w, y(0)) > dp(m, y(0)) + 0.01)
-                q += poly(
-                  W[sx(m + i * w, y(0)) > sx(m, y(0)) ? 1 : 0],
-                  X(m + i * w, y(-p), 0),
-                  X(m + i * w, y(0), 0),
-                  X(m + i * w, y(0), e1),
-                  X(m + i * w, y(-p), e1)
-                );
+                q +=
+                  poly(
+                    W[sx(m + i * w, y(0)) > sx(m, y(0)) ? 1 : 0],
+                    X(m + i * w, y(-p), 0),
+                    X(m + i * w, y(0), 0),
+                    X(m + i * w, y(0), e1),
+                    X(m + i * w, y(-p), e1)
+                  ) + side(i);
           q += [-1, 1]
             .map(i => [
               dp(m + i * w, y(0)),
@@ -423,7 +526,16 @@ function isoView(flat) {
                 X(m, y(-p - 0.4), pk),
                 X(m, y(inn(pk)), pk),
                 X(m + i * (w + 0.35), y(inn(e1)), e1 - 0.25)
-              )
+              ) +
+                (xs?.fc
+                  ? rows(
+                      X(m + i * (w + 0.35), y(-p - 0.4), e1 - 0.25),
+                      X(m, y(-p - 0.4), pk),
+                      X(m, y(inn(pk)), pk),
+                      X(m + i * (w + 0.35), y(inn(e1)), e1 - 0.25),
+                      Math.max(2, Math.round((p + 1) / 0.8))
+                    )
+                  : '')
             ])
             .sort((a, b) => a[0] - b[0])
             .map(a => a[1])
@@ -432,13 +544,14 @@ function isoView(flat) {
             if (p)
               for (const i of [-1, 1])
                 if (dp(m + i * w, y(0)) > dp(m, y(0)) + 0.01)
-                  q += poly(
-                    W[sx(m + i * w, y(0)) > sx(m, y(0)) ? 1 : 0],
-                    X(m + i * w, y(-p), 0),
-                    X(m + i * w, y(0), 0),
-                    X(m + i * w, y(0), e1),
-                    X(m + i * w, y(-p), e1)
-                  );
+                  q +=
+                    poly(
+                      W[sx(m + i * w, y(0)) > sx(m, y(0)) ? 1 : 0],
+                      X(m + i * w, y(-p), 0),
+                      X(m + i * w, y(0), 0),
+                      X(m + i * w, y(0), e1),
+                      X(m + i * w, y(-p), e1)
+                    ) + side(i);
             const f = (a, b, za, zb, Z) =>
               poly(Z[c], X(m + a * w, y(-p), za), X(m + b * w, y(-p), za), X(m + b * w, y(-p), zb), X(m + a * w, y(-p), zb));
             q += poly(W[c], X(m - w, y(-p), z0), X(m + w, y(-p), z0), X(m + w, y(-p), e1), X(m, y(-p), pk), X(m - w, y(-p), e1));
@@ -471,6 +584,17 @@ function isoView(flat) {
                 f(0.5, 0.82, 0.8, 2.2, gl) +
                 f(-0.16, 0.1, 0.3, 2.4, gl) +
                 f(-0.7, -0.4, 0.8, 2.2, gl);
+            } else if (xs?.fc) {
+              const q0 = V ? o.q[1] : o.q[0];
+              if (p) q += f(-1, 1, 0, 0.45, ['#6b6c6b', '#58595a']);
+              q += facade(
+                xs.fc,
+                (n, zz) => X(n - q0, y(-p), zz),
+                n => e1 + (pk - e1) * (1 - Math.abs(n - q0 - m) / w),
+                q0 + m,
+                c
+              );
+              if (o.mod) q += f(-1, -0.94, 0, e1, KF.d) + f(0.94, 1, 0, e1, KF.d);
             } else if (xs) {
               if (xs.s)
                 q += poly(Wd[c], X(m - w, y(-p), 2.8), X(m + w, y(-p), 2.8), X(m + w, y(-p), e1), X(m, y(-p), pk), X(m - w, y(-p), e1));
@@ -489,10 +613,13 @@ function isoView(flat) {
       return q;
     };
     const near = dp(L / 2, D) > dp(L / 2, 0) ? 1 : 0;
-    s = slope(1 - near) + s;
+    const nearE = dp(L, D / 2) > dp(0, D / 2) ? 1 : 0;
+    const back = slope(1 - near) + (o.hp ? hipEnd(1 - nearE) : '');
+    // у каталозі стовпи навісу ховаються під дахом
+    s = o.open && o.pc ? s + back : back + s;
     // торцеві стіни мають бути поверх дальнього схилу, ближній схил поверх усього
-    s += slope(near);
-    if (!GEO) s += ln(X(-e, D / 2, H), X(L + e, D / 2, H), SE == 'z' ? '#ffffff' : tone(ro[0], 1.45), 0.2);
+    s += (o.hp ? hipEnd(nearE) : '') + slope(near);
+    if (!GEO) s += ln(X(o.hp ? hr : -e, D / 2, H), X(L + (o.hp ? -hr : e), D / 2, H), SE == 'z' ? '#ffffff' : tone(ro[0], 1.45), 0.2);
     for (const [a, b] of o.ch || []) {
       const m = a * L,
         x = b * D,
@@ -688,17 +815,17 @@ function isoView(flat) {
     }
     return [g, s];
   };
-  const lean = ([u0, v0, u1, v1], side, wt, T = c => c) => {
+  const lean = ([u0, v0, u1, v1], side, wt, T = c => c, [hi, lo] = [3.2, 2.55]) => {
     const X = (u, v, z) => [...P(T([u, v])), z],
       W = wt ? '#f1f0ea' : '#a87a4c',
       R = side < 2 ? [side ? u0 : u1, side ? u1 : u0] : [side > 2 ? v0 : v1, side > 2 ? v1 : v0],
       pt = (i, f) => (side < 2 ? [R[i], v0 + (v1 - v0) * f] : [u0 + (u1 - u0) * f, R[i]]),
       e = wt ? ['#59636b', '#4b555d'] : ['#56616a', '#465058'];
     let s = poly('#b3aea5', X(u0, v0, 0.15), X(u1, v0, 0.15), X(u1, v1, 0.15), X(u0, v1, 0.15));
-    for (const f of [0.04, 0.5, 0.96]) s += ln(X(...pt(1, f), 0.15), X(...pt(1, f), 2.5), W, 0.45);
+    for (const f of [0.04, 0.5, 0.96]) s += ln(X(...pt(1, f), 0.15), X(...pt(1, f), lo - 0.05), W, 0.45);
     s +=
-      poly(e[side % 2], X(...pt(0, 0), 3.2), X(...pt(0, 1), 3.2), X(...pt(1, 1), 2.55), X(...pt(1, 0), 2.55)) +
-      ln(X(...pt(1, 0), 2.5), X(...pt(1, 1), 2.5), wt ? '#f3f3ee' : '#3b444c', 0.35);
+      poly(e[side % 2], X(...pt(0, 0), hi), X(...pt(0, 1), hi), X(...pt(1, 1), lo), X(...pt(1, 0), lo)) +
+      ln(X(...pt(1, 0), lo - 0.05), X(...pt(1, 1), lo - 0.05), wt ? '#f3f3ee' : '#3b444c', 0.35);
     return [deep(P(T([(u0 + u1) / 2, (v0 + v1) / 2]))), s];
   };
   // «Арго»: прибудова, що ширшає до заднього фасаду, зі скляними дверима й панелями на даху
@@ -795,6 +922,18 @@ function isoView(flat) {
   };
   // усе, що домальовано за фото: повертає окремі деталі для сортування
   const byPhoto = l => {
+    const K = kPos(l);
+    if (K)
+      return kParts(l).map(o =>
+        o.box
+          ? slab(o.box, K, o.z, o.c)
+          : o.lean
+            ? lean(o.lean[0], o.lean[1], o.lean[2], K, o.lean[3])
+            : gable(K.q(o.q), {
+                ...o,
+                x: o.x?.map(([k, m, ...r]) => [k, (m - o.q[o.ax == 'v' ? 1 : 0]) / (o.ax == 'v' ? o.q[3] - o.q[1] : o.q[2] - o.q[0]), ...r])
+              })
+      );
     if (isLux(l)) {
       const [fr, te, bw, gar] = LUX[l.n],
         [a, b, c] = l.h.map(rc);
