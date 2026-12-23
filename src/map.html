@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Зелений бульвар: повний план</title>
+<meta name="claude:search" content="Інтерактивний план котеджного містечка «Зелений бульвар» у Білогородці: усі ділянки від шлагбаума до 6-ї черги з номерами. Є план, ізометрія та тривимірний вигляд із вечором і польотом. Можна ввімкнути весну, літо, осінь або зиму, святковий режим для дітей і поставити позначку про проблему. Є вечірній режим. Карту можна рухати, наближати й шукати ділянку за номером. Також: генплан, карта містечка, схема ділянок.">
+<style>
+:root{color-scheme:light;--ink:#1b322a;--land:#cdd7a6;--accent:#d6127e;--paper:#fffdf6;--leaf:#1f4d3b;--g0:#b2cf7a;--g1:#a8c86f;--g2:#bbd485;--g3:#adcb74;--b0:#a9c99a;--b1:#a0c291;--b2:#b2cfa4;--c0:#d6cd93;--c1:#cfc589;--c2:#dcd49e;--gx:#bfc796;--rd:#8d8e8a;--cb:#ece1c6;--ls:#8fa863;--bg:#51713f}
+[data-s=v]{--land:#cfe09c;--g0:#b4d67c;--g1:#a9cf70;--g2:#bfdd8a;--g3:#afd277;--b0:#a4d199;--b1:#9acb8f;--b2:#afd8a5;--c0:#dcd58e;--gx:#bdce92}
+[data-s=o]{--land:#d3cc93;--g0:#bfc07c;--g1:#b6b672;--g2:#c8c787;--g3:#bdb872;--b0:#b5bb82;--b1:#adb479;--b2:#bec48d;--c0:#dcc583;--c1:#d5bd79;--c2:#e2cd90;--gx:#c9bf8f;--ls:#a3925a;--bg:#7a6231}
+[data-s=z]{--land:#e3eaee;--g0:#f0f4f6;--g1:#e9eff2;--g2:#f6f9fa;--g3:#edf2f4;--b0:#e2eeea;--b1:#dbe9e4;--b2:#e9f3ef;--c0:#f1ecdd;--c1:#ebe5d4;--c2:#f6f2e6;--gx:#e3e6e4;--rd:#8f979e;--cb:#d5dee4;--ls:#bccad1;--bg:#6d828c}
+*{box-sizing:border-box;min-width:0}
+#splash{position:fixed;inset:0;z-index:50;background:#1f4d3b;overflow:hidden;display:grid;place-items:center;transition:opacity .7s;cursor:pointer}
+#splash .si{position:absolute;inset:-5%;background:center/cover no-repeat;opacity:0;transition:opacity .6s;filter:saturate(1.3) contrast(1.06);animation:kb 6s ease-out both}
+#splash .bl{filter:blur(9px) saturate(1.35) brightness(1.03);-webkit-mask-image:linear-gradient(#000 20%,transparent 43%,transparent 60%,#000 84%);mask-image:linear-gradient(#000 20%,transparent 43%,transparent 60%,#000 84%)}
+#splash.on .si{opacity:1}#splash .sv{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,#0d1f1866 0,#0d1f1822 38%,#0d1f18a6 100%)}
+#splash div:last-child{position:relative;display:grid;justify-items:center;gap:6px;padding:20px;text-align:center;color:#fffdf6;text-shadow:0 2px 18px #0a1a13,0 1px 3px #0a1a13cc}
+#splash b{font:800 clamp(42px,12vw,92px)/1 Vollkorn,Georgia,serif}#splash span{font-size:clamp(15px,3.6vw,21px);font-weight:600;letter-spacing:.02em}
+@keyframes kb{from{transform:scale(1.09)}to{transform:scale(1)}}
+html,body{height:100%}
+body{margin:0;background:var(--land);color:var(--ink);font:16px/1.45 "Golos Text","Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:640px){#q::placeholder{font-size:12.5px;letter-spacing:-.3px}#q{padding-right:4px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;600;700;800&family=Vollkorn:wght@800&display=swap">
+</head><body>
+<div id="splash" role="img" aria-label="Зелений бульвар, котеджне містечко"><div class="si"></div><div class="si bl"></div><div class="sv"></div><div><svg viewBox="0 0 40 34" width="64" height="54" aria-hidden="true"><circle cx="27" cy="11" r="7" fill="#e5a53c"/><path d="M11 3c5 6 7 11 7 15a7 7 0 0 1-14 0c0-4 2-9 7-15Z" fill="#7fb98a"/><path d="M25 9c4 4 6 8 6 11a6 6 0 0 1-12 0c0-3 2-7 6-11Z" fill="#4f9a6c"/><path d="M11 14v16M25 17v13" stroke="#fffdf6" stroke-width="1.4"/><path d="M2 31c9-4 26-4 36 0" fill="none" stroke="#fffdf6" stroke-width="2.4" stroke-linecap="round"/></svg><b>Зелений бульвар</b><span>Котеджне містечко · карта</span></div></div>
+<script>{const s=document.getElementById('splash'),h=new Date().getHours(),u=`zastavka-${h>=17||h<7?'vechir':'den'}.jpg`,deep=/^#[dgpv]-/.test(location.hash),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let gone=0;
+const done=()=>{if(gone)return;gone=1;s.style.opacity=0;s.style.pointerEvents='none';setTimeout(()=>s.remove(),calm?0:750)};
+const im=new Image();im.onload=()=>{for(const e of s.querySelectorAll('.si'))e.style.backgroundImage=`url(${u})`;s.classList.add('on');clearTimeout(cap);requestAnimationFrame(()=>setTimeout(done,deep?2000:3500))};im.onerror=()=>setTimeout(done,900);im.src=u;
+const cap=setTimeout(done,7000);s.onclick=done;addEventListener('keydown',done,{once:true})}</script>
+<style>
+header{background:var(--paper);color:var(--leaf);position:relative;z-index:3;box-shadow:0 1px 0 #1b322a1f;display:flex;gap:10px 16px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+h1{font:800 27px/1 Vollkorn,Georgia,serif;margin:0;flex:1 1 auto;display:flex;align-items:center;gap:10px}h1 svg{flex:none}form button{background:var(--leaf);color:#fff}
+form{display:flex;gap:6px;flex:0 1 280px}form button{flex:none}@media(max-width:600px){header{padding:8px 12px}h1{flex:none;font-size:18px;gap:7px}h1 span{width:76px}h1 svg{width:30px}form{flex:1}header{flex-wrap:nowrap}}
+input{width:100%;height:44px;border:0;border-radius:8px;padding:0 12px;font:inherit;color:var(--ink);background:#eef0e0}
+button{height:44px;min-width:44px;border:0;border-radius:8px;font:700 16px "Golos Text",Arial,sans-serif;background:#fff;color:var(--ink);cursor:pointer;padding:0 12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+main{position:relative;flex:1;min-height:0}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab;user-select:none;-webkit-user-select:none}
+.lot{stroke:var(--ls);stroke-width:.35;fill:var(--g0);cursor:pointer}.g1{fill:var(--g1)}.g2{fill:var(--g2)}.g3{fill:var(--g3)}
+.p5{fill:var(--b0)}.p5.g1{fill:var(--b1)}.p5.g2{fill:var(--b2)}.p6{fill:var(--c0)}.p6.g1{fill:var(--c1)}.p6.g2{fill:var(--c2)}.x{fill:var(--gx)}
+.lot.on{stroke:var(--accent);stroke-width:1.8;fill:#f3dcc0}
+.rt{stroke:#0f1b24;stroke-width:.13;opacity:.3;fill:none}[data-s=z] .rt{opacity:.1}.far .rt,.far .gr{display:none}
+.road.curb{stroke:var(--cb)}
+.no-m #mk,.no-n .n,.no-p .pl,.no-s .st,.no-t .tr{display:none}
+.pl text{fill:#fff!important}.tag rect{fill:#fffdf6;stroke:#1b322a;stroke-opacity:.22;stroke-width:.5}.tag text{font-weight:800;font-size:5.6px;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.tag rect,.tag text{transform:scale(var(--ts,1))}
+.tag{cursor:pointer}.tag.on rect{fill:var(--accent);stroke:#fff}.tag.on text{fill:#fff}
+.ka{background:var(--g0)}
+.house{fill:#b9c8c9;stroke:#879b9e;stroke-width:.4;pointer-events:none}.canopy{fill:#dfe6df;stroke-dasharray:1.3 .8}.build{fill:none;stroke-dasharray:1.6 1.1;stroke-width:.7}
+.num{font-weight:800;text-anchor:middle;dominant-baseline:central;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:#fdfdf6;stroke-width:1.1;stroke-linejoin:round}
+.road{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke:var(--rd);pointer-events:none}
+.st{font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.big{font-weight:800;fill:var(--bg);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#tools{position:absolute;right:12px;top:12px;display:grid;gap:8px}
+#tools button,#card,#key{box-shadow:0 2px 10px #17302a33}
+#tools svg{display:block;margin:auto}
+#key{position:absolute;right:68px;top:12px;z-index:3;width:min(300px,calc(100% - 80px));background:var(--paper);border-radius:14px;padding:12px 14px 14px;font-size:14px;line-height:1.35;max-height:calc(100% - 24px);overflow:auto}
+#key[hidden]{display:none}#key b{display:block;font-size:16px;margin:0 0 4px}#key b+p{margin-top:8px}#key label+b{border-top:1px solid #1b322a22;margin-top:10px;padding-top:12px}
+#key label{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;font-size:15px}
+#key input{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:26px;border-radius:13px;padding:0;background:#c3c9b4;position:relative;cursor:pointer;transition:background .15s}
+#key input::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:translate .15s}#key input:checked{background:#2f6b4c}#key input:checked::after{translate:20px 0}
+#acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#card #acts{margin-right:-44px}#acts button{background:#e6ead2;font-size:15px;padding:0 12px}#acts .go{background:var(--leaf);color:#fff}#acts .bad{background:#a8322c;color:#fff}
+#own[hidden],#acts:empty,#shr[hidden],#pick[hidden],#evt[hidden],#aim[hidden]{display:none}#shr{margin:10px -44px 0 0}#shr p{margin:0 0 8px;font-size:14px}#shr button{background:var(--leaf);color:#fff}
+#card{max-height:calc(100% - 24px);overflow:auto}
+.seg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 12px}.seg button{height:40px;font-size:14px;font-weight:600;padding:0 11px;background:#e9ecd9}.seg [aria-pressed=true]{background:var(--leaf);color:#fff}
+#evt{position:absolute;left:12px;top:68px;z-index:2;display:flex;align-items:center;gap:7px;font-size:14px;padding:0 12px 0 7px;box-shadow:0 2px 10px #17302a33;max-width:calc(100% - 92px);text-align:left;line-height:1.15}#evt svg{flex:none}
+#pick{position:absolute;z-index:4;right:12px;top:12px;width:min(420px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--paper);border-radius:14px;padding:14px;box-shadow:0 6px 24px #17302a55}
+#pick h2{font-size:18px;margin:0 44px 2px 0;line-height:1.2}#pick p{margin:0;font-size:14px}#pick h3{font-size:14px;margin:14px 0 6px}#pick .no{position:absolute;right:6px;top:6px;background:none}
+#pick .gr2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#pick .gr2 button{display:flex;align-items:center;gap:8px;text-align:left;background:#eef0e0;font-size:14px;font-weight:600;line-height:1.15;padding:0 8px;height:48px}#pick .gr2 svg{flex:none}
+#aim{position:absolute;z-index:4;left:12px;right:12px;top:12px;max-width:440px;margin:auto;background:#a8322c;color:#fff;border-radius:12px;padding:6px 6px 6px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}
+[data-m]{cursor:pointer}#pin[aria-expanded=true]{background:#f7dcd4}
+#strip{position:absolute;left:12px;right:12px;bottom:72px;margin:auto;width:fit-content;max-width:calc(100% - 24px);z-index:2;display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;background:var(--paper);border-radius:12px;padding:4px;box-shadow:0 2px 10px #17302a33;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#strip[hidden]{display:none}#strip::-webkit-scrollbar{display:none}#strip button{flex:none;width:72px;height:64px;padding:3px 2px 0;background:none;font-size:12px;font-weight:600;line-height:1.05;display:flex;flex-direction:column;align-items:center;gap:2px;touch-action:pan-x}#strip svg{flex:none;pointer-events:none}#strip [data-all]{width:52px}#strip [aria-pressed=true]{background:#f7dcd4}
+#ghost{position:fixed;left:0;top:0;z-index:20;pointer-events:none;filter:drop-shadow(0 6px 5px #17302a66)}
+@media(min-width:900px){#strip{max-width:calc(100% - 500px)}}
+@media(max-width:899px){main:has(#card:not([hidden])) #strip{display:none}}
+#nav{position:absolute;left:50%;bottom:12px;translate:-50% 0;display:flex;background:var(--paper);border-radius:12px;padding:3px;box-shadow:0 2px 10px #17302a33;white-space:nowrap}
+#nav button{background:none;font-size:15px;font-weight:600;padding:0 13px}#nav button:hover{background:#e6ead2}
+#mini{position:absolute;left:12px;bottom:12px;width:216px;height:96px;background:var(--paper);border-radius:12px;box-shadow:0 2px 10px #17302a33;cursor:pointer;touch-action:none;display:none}
+@media(min-width:900px){#mini{display:block}main #card{bottom:120px;right:auto;width:380px}}
+@media(max-width:899px){#card:not([hidden])~#nav{display:none}}
+@media(max-width:380px){#nav button{padding:0 9px;font-size:14px}}
+#key p{margin:7px 0 0;display:flex;gap:8px}
+#key i{flex:none;width:20px;height:15px;border-radius:3px;border:1.5px solid #6f8f69;margin-top:2px}
+#card{position:absolute;left:12px;right:12px;bottom:12px;max-width:380px;background:var(--paper);border-radius:12px;padding:14px 60px 14px 16px}
+#card[hidden]{display:none}#card b{display:block;font-size:24px;line-height:1.15;font-weight:800}#card span{display:block}
+#x{position:absolute;right:8px;top:8px;background:none!important}
+#own{color:#a5185f}#add,#copy{background:var(--leaf);color:#fff}#add{margin-top:10px}
+#af{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;margin:10px -44px 0 0}#af[hidden]{display:none}#af select,#af input{height:44px;border:0;border-radius:8px;background:#e6eed6;color:var(--ink);font:inherit;padding:0 10px;width:100%}
+#nf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px -44px 0 0}#nf[hidden]{display:none}#nf input{height:44px;border:0;border-radius:8px;background:#e6eed6;color:var(--ink);font:inherit;font-size:16px;padding:0 10px;width:100%;min-width:0}#nf button{height:44px}#nm{grid-column:1/-1;margin:0;font-size:14px}#af button,#msg{grid-column:1/-1}#msg{margin:0;font-size:14px}
+#modes{position:absolute;left:12px;top:12px;z-index:2;display:flex;background:#fff;border-radius:10px;padding:3px;box-shadow:0 2px 10px #17302a33}
+#modes button{height:40px;padding:0 13px;background:none}#modes [aria-pressed=true]{background:var(--leaf);color:#fff}
+[data-s]{--pv:#d5c8b0}[data-s=z]{--pv:#dfe5e8}
+[data-e="1"]{--land:#39435f;--g0:#44584f;--g1:#40534b;--g2:#495d54;--g3:#42574e;--b0:#3f5856;--b1:#3b5351;--b2:#445d5b;--c0:#5c5c4c;--c1:#565646;--c2:#626252;--gx:#4b5553;--rd:#3b4158;--cb:#535a6c;--ls:#2c3a40;--bg:#c2cde6;--pv:#5b5d68}
+[data-e="1"][data-s=z]{--land:#56628a;--g0:#7c89b0;--g1:#7683aa;--g2:#828fb5;--g3:#7986ad;--b0:#7787ab;--b1:#7181a5;--b2:#7d8db1;--c0:#8a8ea6;--c1:#84889f;--c2:#9094ac;--gx:#737f9f;--rd:#474d68;--cb:#6f7896;--ls:#56628a;--pv:#727b98}
+[data-e="1"] .gr{opacity:.2}
+.pv{fill:url(#pav2)}.mid .pv{fill:var(--pv)}
+#tour{position:fixed;inset:0;z-index:40}#tour[hidden],#tsp[hidden]{display:none}#tour.dim{background:#0d1f189e}
+#tsp{position:absolute;border-radius:14px;box-shadow:0 0 0 200vmax #0d1f189e;outline:2px solid #fffdf6;pointer-events:none}
+#tcard{position:absolute;width:min(330px,calc(100% - 24px));background:var(--paper);border-radius:14px;padding:14px;box-shadow:0 8px 30px #0d1f1880}
+#tcard b{font-size:18px;display:block}#tcard p{margin:4px 0 12px;font-size:15px;line-height:1.35}#tcard div{display:flex;align-items:center;gap:8px}#tn{flex:1;font-size:13px;color:#5d6b62}#tskip{background:none;font-weight:600}#tnext{background:var(--leaf);color:#fff}
+#three{position:fixed;inset:0;z-index:9;width:100%;height:100%;border:0;background:#d5ecdf}#three[hidden]{display:none}.wait #modes{z-index:10}
+</style>
+<header><h1><svg viewBox="0 0 40 34" width="40" height="34" aria-hidden="true"><circle cx="27" cy="11" r="7" fill="#e5a53c"/><path d="M11 3c5 6 7 11 7 15a7 7 0 0 1-14 0c0-4 2-9 7-15Z" fill="#2f6b4c"/><path d="M25 9c4 4 6 8 6 11a6 6 0 0 1-12 0c0-3 2-7 6-11Z" fill="#1f4d3b"/><path d="M11 14v16M25 17v13" stroke="#fffdf6" stroke-width="1.4"/><path d="M2 31c9-4 26-4 36 0" fill="none" stroke="#2f6b4c" stroke-width="2.4" stroke-linecap="round"/></svg><span>Зелений бульвар</span></h1>
+<form id="f"><input id="q" type="search" placeholder="Ділянка чи № дому" aria-label="Номер ділянки або будинку на вулиці Зелений бульвар" autocomplete="off"><button>Знайти</button></form></header>
+<main>
+<svg id="map" role="img" aria-label="План ділянок містечка"></svg>
+<div id="modes" role="group" aria-label="Вигляд карти"><button data-m="plan">План</button><button data-m="iso">Об’єм</button><button data-m="3d">3D</button></div>
+<div id="tools"><button id="in" aria-label="Наблизити">+</button><button id="out" aria-label="Віддалити">−</button><button id="mode" hidden>План</button><button id="spin" aria-label="Повернути карту" title="Повернути на 45°"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg></button><button id="pin" aria-label="Повідомити про проблему" title="Повідомити про проблему" aria-expanded="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#a8322c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3zM12 10v4.500M12 17v.2"/></svg></button><button id="lay" aria-label="Шари й позначення" title="Шари й позначення" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg></button><button id="north" aria-label="Північ угорі" title="Північ угорі; ще раз: звичне положення"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2l5 10H7z" fill="#d3262e"/><path d="M12 22L7 12h10z" fill="#9aa8a4"/></svg></button></div>
+<aside id="key" hidden aria-label="Сезон, свята й шари"><b>Пора року</b><div class="seg" id="ss"></div><b>Час доби</b><div class="seg" id="ts"></div><b>Свято для дітей</b><div class="seg" id="es"></div><b>Шари</b>
+<label>Номери ділянок<input type="checkbox" data-l="n" checked></label><label>Майданчики й охорона<input type="checkbox" data-l="p" checked></label><label>Назви вулиць<input type="checkbox" data-l="s" checked></label><label>Дерева<input type="checkbox" data-l="t" checked></label><label>Позначки сусідів<input type="checkbox" data-l="m" checked></label>
+<b>Позначення</b>
+<p><i class="ka"></i>1–4 черги, номери 1–226</p>
+<p><i style="background:var(--b0)"></i>5-та черга, своя нумерація</p>
+<p><i style="background:var(--c0)"></i>6-та черга, своя нумерація, місце за схемою</p>
+<p><i style="background:var(--gx)"></i>Ділянка без номера на генпланах</p>
+<p><i style="background:#2b353b;border:0;height:6px;margin-top:7px"></i>Спільні ворота на 4 будинки</p>
+<p><i style="background:#35b4dc"></i>Басейн</p>
+<p>Номери через крапку: ділянки об’єднані одним парканом. Поштова адреса, якщо відома, є в картці.</p>
+<p>Контури будинків звірено із супутником. Фасади й дахи частини будинків типові, дерева умовні.</p><p style="display:block"><button id="help" style="background:#e6ead2;font-size:14px;width:100%;margin-bottom:8px">Як користуватися картою</button><button id="dump" style="background:#e6ead2;font-size:14px;width:100%">Скопіювати все зібране</button><span id="dumpm"></span></p></aside>
+<button id="evt" hidden></button>
+<aside id="pick" hidden aria-label="Що сталося"></aside>
+<div id="strip" role="toolbar" aria-label="Позначки проблем: торкніться або перетягніть на карту"></div>
+<div id="aim" hidden><span id="aimt"></span><button id="aimx">Скасувати</button></div>
+<section id="card" hidden aria-live="polite"><b id="t"></b><span id="d"></span><span id="own" hidden></span><form id="nf" hidden><input id="nt" maxlength="140" placeholder="Що саме і де?" aria-label="Коментар до позначки" autocomplete="off" enterkeyhint="done"><button id="nb">Додати</button><p id="nm"></p></form><div id="acts"></div>
+<form id="af" hidden><select id="st" aria-label="Вулиця"><option>вул. Зелений бульвар</option><option>вул. Приозерна</option><option>пров. Приозерний</option><option>вул. Подільська</option><option>інша вулиця</option></select><input id="no" placeholder="№, 12А" aria-label="Номер будинку" maxlength="8" autocomplete="off"><select id="pr" aria-label="Проєкт будинку" style="grid-column:1/-1"></select><button id="copy">Скопіювати для чату</button><p id="msg"></p></form><div id="shr" hidden><p id="shm"></p><button id="shc">Скопіювати для чату</button></div><button id="x" aria-label="Закрити">×</button></section>
+<svg id="mini" viewBox="20 -90 1190 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Мінікарта: натисніть, щоб перейти"></svg>
+<nav id="nav" aria-label="Перейти до черги"><button id="all">Усе</button><button data-z="a">1–4 черги</button><button data-z="5">5 черга</button><button data-z="6">6 черга</button></nav>
+<div id="tour" hidden><div id="tsp"></div><div id="tcard" role="dialog" aria-live="polite" aria-label="Як користуватися картою"><b id="tt"></b><p id="tx"></p><div><span id="tn"></span><button id="tskip">Пропустити</button><button id="tnext">Далі</button></div></div></div>
+<iframe id="three" title="Тривимірна карта містечка" hidden></iframe>
+</main>
+<script>
+{
+//@include shared/plan.js
+const ENTRY=()=>{const q=(p,f)=>`<polygon points="${pts(p)}" fill="${f}"/>`,ln=(p,c,w)=>`<polyline points="${pts(p)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  return q([...EL,...ER,[53,397],[42,396],[30,393]],'#8d8e8a')+ln(EL,'#efece0',.4)+ln(ER,'#efece0',.4)
+  +ln([[34,388],[42,379],[48.5,371.6],[54,366.6],[59,363.3]],'#f1f1ea" stroke-dasharray="2.4 3.6',.22)
+  +q([[48.8,358.6],[56.5,352.4],[61.6,354.5],[62.8,357.8],[60,358.9],[55,361.5],[51.6,364]],'#c9c5bb')+[[51,356.9,54.6,361.6],[53.4,354.9,57.2,360.1],[55.8,353,60,358.6]].map(([a,b,c,d])=>ln([[a,b],[c,d]],'#fff',.22)).join('')
+  +q([[78.6,343.6],[90,343.6],[88.4,347.5],[88.8,351],[91.4,354.3],[94,354.9],[76.6,355.3],[78.4,353.6],[79,351]],'#d5c8b0')
+  +`<path d="${smooth([[56.8,351.8],[56.8,344.6],[62,344.2],[69,344.4],[69.6,348.4],[75,348.6],[80,348.4],[80,350.6],[74,350.9],[66,351.6],[61.4,353.6]])}" fill="url(#pav)" stroke="#a39d91" stroke-width=".28"/>`
+  +`<path d="${smooth([[69.2,344.2],[79.2,344.2],[79.2,348.6],[69.2,348.7]])}" fill="#a9c57c"/>`
+  +`<path d="${smooth([[62,353.4],[64.4,351.9],[72,351],[77.6,350.6],[79,351.6],[78.9,353.8],[77.4,355.1],[70,356],[64.4,357.4],[62.6,356.6]])}" fill="#9cba74" stroke="#efece0" stroke-width=".35"/>`
+  +`<path d="${smooth([[66.4,364.6],[70,363.1],[76,362.2],[82,361.9],[84.4,362.8],[83.6,364.9],[79,365.4],[74,365.3],[69.6,366],[67,366.2]])}" fill="#9cba74" stroke="#8d887c" stroke-width=".28"/>`};
+const willows=[[46,352,.95],[41,353,1.1],[36.5,358,1.05],[34.5,365,1.1],[29.5,369.5,1],[28,361,1.15],[33,352,1.1],[25,376,.95],[50.5,347,.9],[43,346,1.05],[36,346,1],[56,379.6,.6],[53,382.6,.62],[57.6,386.6,.8],[62,390,.95],[56,391,.75]];
+const PROM=()=>{const pav='stroke="#a39d91" stroke-width=".28" fill="url(#pav)"';
+  return `<defs><pattern id="pav" patternUnits="userSpaceOnUse" width="1.5" height="1.2" patternTransform="rotate(${rot*180/Math.PI})"><rect width="1.5" height="1.2" fill="#cdc8bd"/><rect width=".75" height=".6" fill="#c4beb2"/><path d="M0 0H1.5M0 .6H1.5M0 0V.6M.75 0V.6M.38 .6V1.2M1.13 .6V1.2" stroke="#b2aca0" stroke-width=".07"/></pattern><pattern id="pav2" patternUnits="userSpaceOnUse" width="1.6" height="1.6" patternTransform="rotate(${rot*180/Math.PI})"><rect width="1.6" height="1.6" fill="#d8ccb4"/><rect width=".8" height=".8" fill="#cfc2a8"/><rect x=".8" y=".8" width=".8" height=".8" fill="#dfd4be"/><path d="M0 0H1.6M0 .8H1.6M0 0V1.6M.8 0V1.6" stroke="#bfb199" stroke-width=".06"/></pattern></defs>`
+  +lawns.map(p=>`<path d="${smooth(p)}" fill="#a9c57c" stroke="#efece0" stroke-width=".4"/>`).join('')
+  +walks.map(w=>`<path d="${smooth([...w.a,...w.b])}" ${pav}/>`).join('')
+  +`<path d="${smooth([[80,361.9],[83,362.2],[84.8,364],[84.8,370.8],[93.6,370.8],[94,364],[95.4,361.9],[98,361.3],[90,361]])}" fill="#d5c8b0"/>`
+  +ENTRY()
+  +walks.flatMap(w=>w.o||[]).map(o=>`<polygon points="${oval(...o)}" fill="#9dbb72" stroke="#8d887c" stroke-width=".28"/>`).join('')
+  +(true?shrubs.map(([u,v,k,z])=>`<polygon points="${oval(u+.5,v+.25,1.35*z,1*z)}" fill="#17402a" opacity=".16"/>`).join('')+benches.map(b=>`<polygon points="${pts(seat(b,-1,1.3,-.5,.5))}" fill="#17402a" opacity=".2"/>`).join('')
+  :shrubs.map(([u,v,k,z])=>`<polygon points="${oval(u,v,1.05*z,.95*z)}" fill="${{v:'#a9c46c',b:'#a35e48',j:'#3f8058',c:'#5d957a',s:'#6fa04c',g:'#b3a184',p:'#a04fa2',y:'#e2b935'}[k]}"/>`).join('')+maples.map(([p,f])=>`<polygon points="${oval(...p,1.25,1.25)}" fill="${{mo:'#e0953d',my:'#dcb842',mr:'#bf5243',t2:'#7cb24a'}[f]}"/>`).join('')+benches.map(b=>`<polygon points="${pts(seat(b,-1,1,-.35,.35))}" fill="#6d452d"/>`).join('')+willows.map(([u,v,s])=>`<polygon points="${oval(u,v,2.6*s,2.6*s)}" fill="#8cb872"/>`).join(''))};
+const axis=u=>{const l=roads[0][1],i=Math.max(1,l.findIndex(c=>c[0]>u)),a=l[i-1],b=l[i];return a[1]+(b[1]-a[1])*(u-a[0])/(b[0]-a[0])};
+// осьова розмітка з пропусками під назвами вулиці
+const LINE=()=>`<path d="${[[62,167],[293,586],[704,906],[1014,1072]].map(([a,b])=>'M'+Array.from({length:Math.ceil((b-a)/12)+1},(_,i)=>Math.min(b,a+i*12)).map(u=>P([u,axis(u)]).map(n=>n.toFixed(1)).join()).join('L')).join('')}" fill="none" stroke="#f1f1ea" stroke-width=".22" stroke-dasharray="2.4 3.6"/>`;
+const mouth=(a,b)=>{const c=(a+b)/2,q=(n,s)=>Array.from({length:7},(_,i)=>{const t=i/6*Math.PI/2,u=n+s*4.2*(1-Math.sin(t));return[u,axis(u)+3.1+4.2*(1-Math.cos(t))]});return `<polygon fill="#d5c8b0" points="${pts([...q(a,-1),...q(b,1).reverse()])}"/>`};
+const park={
+ base:[[1051.8,38],[1074,38],[1074,101],[1051.8,101]],
+ path:[[1076,36],[1073,38],[1072,41],[1071,44],[1069,46],[1066,47.6],[1062,48],[1059,48.2],[1056.8,49.3],[1056.1,51],[1057,53.5],[1059,57],[1060.7,60.5],[1061.6,64],[1061.6,67],[1060.8,69.5],[1059,71],[1056.5,71.4],[1056.5,78],[1056.5,85],[1055,87],[1055.3,89],[1057,90.5],[1058,92.3],[1060,93.4],[1062,93.6],[1063.5,92],[1065,90.5],[1065.5,88],[1066.5,86],[1068.5,84.4],[1071,84],[1076,84.2]],
+ lawns:[[[1076,46.6],[1070,47.5],[1066.5,49.5],[1064,52.5],[1063,55.5],[1063.4,59],[1065,62.3],[1067.7,64.8],[1070.5,65.8],[1076,66.2]],[[1076,67.4],[1070.5,69],[1068,71.3],[1076,71.2]],[[1076,75.6],[1070,75.9],[1066.5,76.8],[1064.5,76],[1062.3,74.8],[1060,75.6],[1059,78],[1060.2,80.5],[1062.5,81.9],[1065.5,82.2],[1076,82.1]]],
+ beds:[[1059.7,50.9,1.8],[1060.4,89.1,2.3],[1064.7,68.2,1.5],[1057.2,87.2,1.1]],
+ trees:[[1053,40.5],[1059,40.8],[1063.5,39.8],[1057,43],[1062.5,43.6],[1053.2,54],[1057.3,60.5],[1055.3,62.5],[1059,64.5],[1053,65.7],[1058,68.6],[1070,79.8],[1069.8,86.2],[1067,89],[1065,94],[1053,90.3],[1053,97.5],[1058,98],[1062.3,98.3],[1066.5,97.2]]};
+const streets=[['вул. Зелений бульвар',[170,355],[290,351]],['вул. Зелений бульвар',[590,321.5],[700,318.3]],['вул. Зелений бульвар',[910,315.6],[1010,312]],['вул. Приозерна',[152,268.5],[214,196]],['пров. Приозерний',[160,277],[212,277]],['вул. Подільська',[590,252.6],[700,246.6]]];
+const zones=[['1–4 ЧЕРГИ',640,165],['5 ЧЕРГА',862,60],['6 ЧЕРГА',1130,100]];
+const $=i=>document.getElementById(i),svg=$('map'),B=[34,-62,1192,428];
+// rot — поворот карти в радіанах; base — звичне положення (шлагбаум зліва, на телефоні зверху)
+let spinning=false,pivot=null,rot=0,base=0,lean=0,vert,P,M,J,tall,iso=true,box,sel=-1,view;
+const why={plan:'Номер із генплану забудовника.',x:'Ділянку видно на супутнику, але на генпланах вона без номера.'};
+const mid=p=>{let a=0,x=0,y=0;p.forEach((c,i)=>{const n=p[(i+1)%p.length],k=c[0]*n[1]-n[0]*c[1];a+=k;x+=(c[0]+n[0])*k;y+=(c[1]+n[1])*k});return[x/3/a,y/3/a]};
+const pts=p=>p.map(c=>P(c).map(n=>n.toFixed(1)).join()).join(' ');
+function line(l,b){return `<polyline class="road${b?' curb':''}" points="${pts(l[1])}" stroke-width="${(l==roads[0]?6.6:l[0])+(b?1.5:0)}"/>`}
+function along(s){const a=P(s[1]),b=P(s[2]);let r=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;const e=((r+lean*180/Math.PI)%360+360)%360;if(e>95&&e<=275)r+=180;return `<text class="st" font-size="4.6" transform="translate(${(a[0]+b[0])/2} ${(a[1]+b[1])/2}) rotate(${r})">${s[0]}</text>`}
+// дерева малюються мазками на полотні один раз, далі карта їх лише розставляє
+// сезон: v весна, s літо, o осінь, z зима. Свято саме тягне свою пору року
+const today=new Date(),SEASON=['z','z','v','v','v','s','s','s','o','o','o','z'][today.getMonth()];
+const EV={helovin:{t:'Гелловін',se:'o',on:'Поставити гарбуз',off:'Прибрати гарбуз',say:'на Гелловін чекаємо дітей у гості',how:'Де гарбуз, там чекають на дітей і мають для них цукерки.'},mykolai:{t:'Святий Миколай',se:'z',on:'Поставити мішечок',off:'Прибрати мішечок',say:'на Миколая чекаємо дітей у гості',how:'Де мішечок, там чекають на дітей на Миколая.'},rizdvo:{t:'Різдво й Новий рік',se:'z',on:'Повісити віночок',off:'Зняти віночок',say:'чекаємо на колядників',how:'Де віночок, там чекають на колядників, щедрувальників і посівальників.'}};
+const autoEv=(()=>{const k=(today.getMonth()+1)*100+today.getDate();return k>=1018&&k<=1101?'helovin':k>=1128&&k<=1206?'mykolai':k>=1207||k<=114?'rizdvo':''})();
+let EVE=0,eveOn=0,evSet='auto',seSet='auto',EVT=autoEv,SE=EVT?EV[EVT].se:SEASON;
+const SNOW={'#ebf1f5':'8b969c 66737c 5d7079 6b7d84 7a868a 5d6972 5b656d 5e6870 59636b 6d7a84 5f6c75 c9705a b9b6ac','#bccbd7':'6f7a81 465863 526269 536068 3e4a52 5f6b70 4a555d 434e56 444d54 454e55 434c53 5b6771 4d5861 535f67 56616a 465058 4b555d a9543f a5a298','#f3f7f9':'a3c078 a9c57c 9cba74 9dbb72 6fae5c 68a457 5cb0b0','#eef2f4':'eadfc4 b0a184','#dfe5e8':'d5c8b0 e0d5bf d8d3c6 cdc8bd d8ccb4 cfc2a8 dfd4be','#cfd8de':'bfb199','#e9f0f3':'ad6249 5f9f6d 74a78b c067c0 efcb45 b7a08e cdb6a8 80b058 a9c871 4a8c5f 7ea64f 94ad58','#b9cdd6':'35b4dc','#8f979e':'8d8e8a'};
+const HUE={z:SNOW,v:{'#a5cf74':'a3c078 a9c57c 9cba74','#9bc969':'9dbb72'},o:{'#bfb56d':'a3c078 a9c57c 9cba74','#b9a85f':'9dbb72','#8f9a4e':'68a457','#a08a3e':'a9c871','#b88a35':'80b058'},s:{}};
+let HM;const sea=h=>{if(SE=='s')return h;if(HM?.s!=SE){HM={s:SE,m:{}};for(const c in HUE[SE])for(const k of HUE[SE][c].split(' '))HM.m['#'+k]=c}return h.replace(/#[0-9a-f]{6}\b/g,c=>HM.m[c]||c)};
+function sprites(){let s=977;const R=()=>(s=s*48271%2147483647)/2147483647,mix=(p,k)=>{k=Math.max(0,Math.min(.999,k))*(p.length-1);const i=Math.floor(k),f=k-i,h=n=>[1,3,5].map(j=>parseInt(p[n].slice(j,j+2),16)),a=h(i),b=h(i+1);return`rgb(${a.map((v,j)=>Math.round(v+(b[j]-v)*f))})`};
+const PAL={t1:['#1f3d2c','#33593a','#4f7a45','#769b50','#a3bb63'],t2:['#374f24','#557030','#7b9340','#a3b355','#ccd07c'],fir:['#12302c','#1f4a40','#326453','#4f8068','#7ba084'],mo:['#7a3a17','#a9561f','#cf7a2b','#e69f45','#f5c777'],my:['#7d5a14','#ab811f','#cfa632','#e6c653','#f6e291'],mr:['#58211c','#823029','#a8463a','#c66a52','#e29b78']};
+const FR=['#3a5c2c','#5f8a3a','#8ab54a','#b3d468','#dff0a0'],F2=['#4b6b2a','#76983a','#a3c24f','#c9dc78','#ecf5b4'],WB=['#7f8a62','#bcbfa2','#e6e0d2','#faf5ee','#ffffff'],PB=['#85596a','#c48798','#e6b0bd','#f6d2d9','#fff1f3'];
+// літо без рудих дерев; навесні цвіт; восени частина зелених жовтіє
+const LOOK={s:{mo0:PAL.t1,mo1:PAL.t2,my0:PAL.t2,my1:PAL.t1,mr0:PAL.t1,mr1:PAL.t1},v:{t10:FR,t11:WB,t20:F2,t21:FR,mo0:PB,mo1:PB,my0:WB,my1:F2,mr0:FR,mr1:PB},o:{t10:PAL.t2,t11:PAL.mo,t20:PAL.my,t21:PAL.t2}}[SE]||{},WHITE=['#9fb4c1','#c6d5de','#e6eef3','#ffffff','#ffffff'],cold=SE=='z';
+// голі гілки зі снігом
+const branch=(g,x,y,a,l,w,d,top)=>{const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;g.lineCap='round';g.strokeStyle='#66523f';g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();if(d<3||top){g.strokeStyle='#ffffffd9';g.lineWidth=w*.42;g.beginPath();g.moveTo(x-w*.12,y-w*.3);g.lineTo(X-w*.12,Y-w*.3);g.stroke()}
+  if(d)for(const q of d>2?[-.62,-.1,.55]:[-.5,.42])branch(g,x+(X-x)*(.62+R()*.38),y+(Y-y)*(.62+R()*.38),a+q+(R()-.5)*.4,l*(.62+R()*.18),w*.58,d-1,top)};
+const BUSH={v:['#4d6b34','#7d9b4a','#a9c06a','#e9ecc0'],b:['#4b211d','#73352c','#9b5341','#c07d60'],j:['#1d4836','#2f6b4c','#4a8a62','#76ab80'],c:['#27514a','#3f7565','#669a83','#93bda2'],s:['#33542a','#4f7a3a','#77a04f','#a5c472'],g:['#6e7a4f','#9b9a72','#c0ac92','#dccbb9'],p:['#5a2a63','#8a3d92','#b264b6','#d99ad6'],y:['#94700f','#c79b1f','#e6c33d','#f7e07f']};
+const mk=(id,w,h,ox,oy,k,f)=>{const c=document.createElement('canvas');c.width=w*k;c.height=h*k;const g=c.getContext('2d');g.scale(k,k);g.translate(ox,oy);f(g);if(EVE){g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='#161f4a94';g.fillRect(0,0,c.width,c.height)}return`<image id="${id}" x="${-ox}" y="${-oy}" width="${w}" height="${h}" href="${c.toDataURL()}"/>`};
+const dab=(g,x,y,z,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,z,z*.72,R()*3,0,7);g.fill()};
+// крона з кількох куп: кожна темна знизу справа, світла зверху зліва
+const crown=(g,p,L)=>{for(const[x,y,a,b]of L){g.fillStyle=p[0];g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()}
+  for(const[x,y,a,b,lift]of L){const q=[];for(let i=0;i<a*b*13;i++){const t=R()*6.283,m=Math.sqrt(R())*1.04;q.push([Math.cos(t)*m,Math.sin(t)*m])}
+    q.sort((u,v)=>(v[0]*.55+v[1]*.85)-(u[0]*.55+u[1]*.85));for(const[u,v]of q)dab(g,x+u*a,y+v*b,.2+R()*.27,mix(p,.42+lift-(u*.55+v*.85)*.42+(R()-.5)*.3))}};
+const shade=(g,x,y,a,b)=>{const q=g.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,'#1c322680');q.addColorStop(.75,'#1c322659');q.addColorStop(1,'#1c322600');g.save();g.translate(x,y);g.scale(a,b);g.fillStyle=q;g.beginPath();g.arc(0,0,1,0,7);g.fill();g.restore()};
+let out='';
+for(const f in PAL)for(const n of[0,1]){const p=LOOK[f+n]||PAL[f],slim=f=='t2'||f[0]=='m',bare=cold&&f!='fir';
+  out+=mk(f+n,17,20,7,17.4,13,g=>{shade(g,3.3,.15,6.6,2);if(bare){branch(g,0,0,-1.57,4.6,1,4);return}
+    if(f=='fir'){g.fillStyle='#5b4230';g.fillRect(-.45,-3,.9,3.2);const H=14.6+n*1.2;for(let y=1.4;y<H;y+=.36){const w=(1-(y-1.4)/(H-1.2))*4.1*(.82+.3*((y*1.05)%1<.5?1-(y*1.05)%1:.45))+.12;for(let i=0;i<w*5+2;i++){const x=(R()*2-1)*w;dab(g,x,-y+Math.abs(x)*.22+R()*.3,.16+R()*.24,cold&&R()<.5-x/w*.18?mix(WHITE,.75-x/w*.3+(R()-.5)*.4):mix(p,.42-x/w*.34+(R()-.5)*.34+y*.012))}}return}
+    g.strokeStyle='#5e4632';g.lineWidth=.95;g.lineCap='round';g.beginPath();g.moveTo(0,0);g.lineTo(.1,-6);g.moveTo(0,-3.4);g.lineTo(-1.8,-6);g.moveTo(.1,-3.8);g.lineTo(1.7,-6.2);g.stroke();
+    crown(g,p,slim?[[1.6,-6.9,2.6,2.3,-.12],[-1.7,-6.7,2.5,2.2,-.04],[.5,-9.2,3.3,2.9,-.02],[-1,-11.4+n*.5,2.6,2.6,.08],[1.3,-11.8,2.1,2.2,.04],[.1,-13.4+n,1.8,1.7,.14]]:[[2.7,-7,2.7,2.2,-.14],[-2.8,-6.9,2.7,2.2,-.04],[0,-6.5,2.8,2.1,-.1],[1.9,-9.7,2.8,2.5,-.04],[-1.9+n*.5,-9.8,3,2.6,.06],[.2,-11.9+n*.4,2.6,2.2,.13]])});
+  out+=mk('T'+f+n,15,15,6,6,13,g=>{const a=f=='fir'?3.3:slim?3.9:4.6;if(bare){g.globalAlpha=.5;shade(g,1.4,1.4,a,a);g.globalAlpha=1;for(let i=0;i<6;i++)branch(g,0,0,i*1.05+n*.4+R()*.3,a*.42,.5,2,1);return}shade(g,1.7,1.7,a*1.18,a*1.12);
+    if(f=='fir'){for(let q=a;q>.1;q-=.24)for(let i=0;i<q*8+3;i++){const t=R()*6.283,m=q*(.9+.2*Math.cos(t*(9+n*2)));dab(g,Math.cos(t)*m,Math.sin(t)*m,.17+R()*.2,cold&&R()<.5?mix(WHITE,.7-(Math.cos(t)*.6+Math.sin(t)*.8)*.25+(R()-.5)*.3):mix(p,.36+(1-q/a)*.3-(Math.cos(t)*.6+Math.sin(t)*.8)*.24+(R()-.5)*.3))}return}
+    const L=[];for(let i=0;i<7;i++){const t=i*.9+n*.5;L.push([Math.cos(t)*a*.52,Math.sin(t)*a*.52,a*.5,a*.46,-(Math.cos(t)*.5+Math.sin(t)*.7)*.17])}L.push([-.3,-.4,a*.55,a*.5,.12]);crown(g,p,L)})}
+out+=mk('HG',4,4.6,2,3.9,24,g=>{shade(g,.75,.05,1.6,.6);g.scale(.4,.4);crown(g,['#27502f','#3b7038','#5a9244','#84b356','#b6d47a'],[[0,-1.9,2.1,2,-.1],[0,-3.7,1.9,1.9,.05]]);if(cold)crown(g,WHITE,[[-.2,-4.6,1.5,1,.2]])});
+for(const f in BUSH)out+=mk('S'+f,13,13,5.6,5.6,9,g=>{shade(g,.9,.9,5,4.8);crown(g,BUSH[f],[[0,0,4.3,4.1,0],[-.8,-.9,2.6,2.4,.16]]);if(cold)crown(g,WHITE,[[-.5,-.6,3,2.8,.2]])});
+let tu='';for(let i=0;i<26;i++){const x=R()*30,y=R()*30,z=.3+R()*.5;tu+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(z*.5).toFixed(2)} ${(-z).toFixed(2)}m.1 ${z.toFixed(2)}l${(z*.6).toFixed(2)} ${(-z*.6).toFixed(2)}" stroke="${{s:['#6d8a45','#eef0c4'],v:['#7fa84a','#ffffff'],o:['#b5702a','#d9a53a'],z:['#c3d2da','#ffffff']}[SE][R()<.5?0:1]}"${SE=='o'?' stroke-width=".34"':''}/>`}
+document.getElementById('spr')?.remove();const d=document.createElement('div');d.innerHTML=`<svg id="spr" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${out}<radialGradient id="glow"><stop offset="0" stop-color="#ffd38a" stop-opacity=".8"/><stop offset=".4" stop-color="#ffbf66" stop-opacity=".32"/><stop offset="1" stop-color="#ffb14d" stop-opacity="0"/></radialGradient><pattern id="tuft" patternUnits="userSpaceOnUse" width="30" height="30"><g stroke-width=".16" stroke-linecap="round" opacity=".55">${tu}</g></pattern></defs></svg>`;document.body.prepend(d.firstChild)}
+document.documentElement.dataset.s=SE;sprites();
+// ---------- вечір: усі кольори карти темнішають і синіють, вікна світяться
+const GLW=new Set('628b9b 4d7384 5f8696 6f98a8 6b97a8 557f90 86a9b6 93b4c0 7899a6 a9c2cc 88a3ae'.split(' ').map(x=>'#'+x)),NM={};
+const night=c=>NM[c]??=(()=>{let h=c.slice(1);if(h.length==3)h=h.replace(/./g,'$&$&');const v=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));return'#'+[v[0]*.4+8,v[1]*.45+13,v[2]*.62+34].map(x=>Math.round(Math.min(255,x)).toString(16).padStart(2,'0')).join('')})();
+const glows=()=>{const G=[...lamps.map(([u,v,d])=>[u,v+d*2]),...yards.map(y=>[y.a-.2,378.4])];for(let u=290;u<1060;u+=38)G.push([u,axis(u)+5.4]);return'<g pointer-events="none">'+G.map(c=>{const p=J(c);return`<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="13" ry="8" fill="url(#glow)"/>`}).join('')+'</g>'};
+const eve=h=>{if(!EVE)return h;const i=h.indexOf('<g class="tag'),a=i<0?h:h.slice(0,i);let n=0;return a.replace(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/g,c=>GLW.has(c)?(n++*7%10<6?(n%3?'#ffd27a':'#ffbe5c'):'#2c3a57'):night(c))+glows()+(i<0?'':h.slice(i))};
+function draw(){
+  const co=Math.cos(rot),si=Math.sin(rot),home=Math.abs(rot-base)<.02;
+  vert=Math.abs(si)>.7;P=([u,v])=>[u*co-v*si,u*si+v*co];
+  // нахил камери: чиста ізометрія без перекосу, тому обертання виглядає природно
+  lean=iso?(tall?.33:.44):0;const sq=tall?.76:.7;
+  M=!iso?[1,0,0,1]:[Math.cos(lean),sq*Math.sin(lean),-Math.sin(lean),sq*Math.cos(lean)];
+  J=(c,z=0)=>{const[x,y]=P(c);return[M[0]*x+M[2]*y,M[1]*x+M[3]*y-(iso?z:0)]};
+  const cs=(iso||!home?[...lots.flatMap(l=>l.p),tall?[40,386]:[14,372],...(iso||tall?[]:[[-6,340]]),[300,446],[1080,440],[60,290],[215,95],[1192,311]]:[[B[0],B[1]],[B[2],B[1]],[B[2]+(tall?75:0),B[3]],[B[0],B[3]]]).map(c=>J(c)),X=cs.map(c=>c[0]),Y=cs.map(c=>c[1]);
+  box=[Math.min(...X)-6,Math.min(...Y)-(iso?16:0)];box.push(Math.max(...X)+6-box[0],Math.max(...Y)+(iso?(tall?70:8):home?0:10)-box[1]);
+  const soft=p=>{const m=(a,b)=>P([(a[0]+b[0])/2,(a[1]+b[1])/2]).map(n=>n.toFixed(1));return 'M'+m(p[p.length-1],p[0])+p.map((c,i)=>`Q${P(c).map(n=>n.toFixed(1))} ${m(c,p[(i+1)%p.length])}`).join('')+'Z'};
+  const parkArt=`<polygon points="${pts(park.base)}" fill="#a3c078"/><path d="${soft(park.path)}" fill="#eadfc4"/>${park.lawns.map(p=>`<path d="${soft(p)}" fill="#a3c078"/>`).join('')}${park.beds.map(([u,v,d])=>`<circle cx="${P([u,v])[0]}" cy="${P([u,v])[1]}" r="${d}" fill="#a9c9b4" stroke="#7fa88c" stroke-width=".4"/>`).join('')}<polygon points="${pts([[1073,2],[1075,2],[1075,137],[1073,137]])}" fill="#eadfc4"/>`;
+  const lay='';
+  let h=greens.map(g=>`<polygon points="${pts(g)}" fill="#a3c078"/>`).join('')+parkArt+lay+roads.map(l=>line(l,1)).join('')+roads.map(l=>line(l)).join('')+`<polygon points="${pts([[1080,139.4],[1090,139.6],[1098,141],[1104,144],[1104,147.4],[1096,146.6],[1088,145.9],[1080,145.8]])}" fill="#c9bd9c"/>`+(true?'':[[-4,139],[146.2,150.6]].map(([a,b])=>`<polyline points="${pts([[1080.9,a],[1080.9,b]])}" stroke="#4c565c" stroke-width=".8" fill="none"/>`).join('')+`<polyline points="${pts([[1080.9,139],[1080.9,146.2]])}" stroke="#fff" stroke-width="2.2" fill="none"/><polyline points="${pts([[1080.9,139],[1080.9,146.2]])}" stroke="#2f383e" stroke-width="1.3" fill="none"/>`)+LINE()+`<polyline points="${pts([[1062,305.8],[1066,305.6],[1069.4,304.6],[1072,302],[1073.2,298.4],[1073.4,294]])}" fill="none" stroke="#d2ccbf" stroke-width="1.8" stroke-linejoin="round"/>`+PROM()+`${[[256,477,1],[486,702],[710.5,742.5],[758,799.5],[808.5,896],[905,981],[990,1072]].map(([a,b,t])=>{const f=o=>lawnLine(a,b,0).map(([u,v])=>[u,v+o+(t?Math.max(0,1-(u-a)/14)*1.7:0)]);return `<polygon points="${pts([...f(5.3),...f(7.2).reverse()])}" fill="#d2ccbf" stroke="#a39d91" stroke-width=".25"/>`}).join('')}${iso?'':`<polyline points="${pts(lawnLine(494,682,4.5))}" fill="none" stroke="#6fa04c" stroke-width="1.1"/>`}`+[[[743,320],[757.6,320],[757.6,329.6],[744.4,329.6]],[[703,320.5],[709.8,320.5],[709.8,336],[703,336.2]]].map(q=>`<polygon points="${pts(q)}" fill="#cdc8bd" stroke="#a39d91" stroke-width=".3"/>`).join('')+[746,748.7,751.4,754.1,756.8].map(u=>`<polyline points="${pts([[u,324.8],[u,329.4]])}" stroke="#fff" stroke-width=".22" fill="none"/>`).join('')+[323.6,326.2,328.8,331.4,334].map(v=>`<polyline points="${pts([[705.2,v],[709.6,v]])}" stroke="#fff" stroke-width=".22" fill="none"/>`).join('')+[[808,893],[904,980],[990,1064]].map(([a,b])=>`<polygon points="${pts([...lawnLine(a,b,3.4),...lawnLine(a,b,5).reverse()])}" fill="#d2ccbf" stroke="#a39d91" stroke-width=".25"/>`).join('')+drives.map(d=>mouth(d[0]-2.3,d[0]+2.3)+`<polygon fill="#d5c8b0" points="${pts([[d[0]-2.3,362],[d[0]+2.3,362],[d[0]+2.3,d[1]],[d[0]-2.3,d[1]]])}"/>`).join('');
+  h+=lots.map((l,i)=>`<polygon class="lot ${l.k} p${l.ph} g${i*5%4}" data-i="${i}" points="${pts(l.p)}"${l.c?` style="fill:${l.f||l.c}"`:''}/>`).join('');
+  const gr=lots.filter(l=>!l.t).map(l=>`M${l.p.map(c=>P(c).map(n=>n.toFixed(1))).join('L')}Z`).join('');h=`<rect class="gr" x="-900" y="-900" width="3000" height="3000" fill="url(#tuft)"/>`+h+`<path class="gr" d="${gr}" fill="url(#tuft)" pointer-events="none"/>`;
+  const yardArt=yards.map(y=>(y.e?`<polygon fill="#e0d5bf" points="${pts(y.e)}"/>`:'')+mouth(y.a,y.b)+`<polygon class="pv" points="${pts([[y.a,361],[y.b,361],[y.b,379],[y.a,379]])}"/><polygon class="pv" points="${pts(y.p)}"/>`+[[y.a,368,y.a,y.p[y.p.length-1][1]-.4],[y.b,368,y.b,y.p[2][1]-.4],[y.p[0][0]+.3,390.6,y.a,390.6],[y.b,390.6,y.p[1][0]-.3,390.6]].map(([a,b,c,d])=>`<polyline fill="none" stroke="#8f8a81" stroke-width=".35" points="${pts([[a,b],[c,d]])}"/>`).join('')).join('');
+  const poolArt=`<g pointer-events="none">${yardArt}<polygon points="${oval(311.6,390.6,2.6,2.6)}" fill="#d8d0bf" stroke="#a39d91" stroke-width=".3"/>${lots.filter(l=>l.m2).map(l=>{const[a,,c]=l.h[1];return `<polygon points="${pts([[1080.2,a[1]+.4],[a[0],a[1]+.4],[a[0],c[1]-.4],[1080.2,c[1]-.4]])}" fill="#d8d3c6"/>`}).join('')}${pools.map(p=>`<polygon points="${pts(p.o)}" fill="#fff" stroke="#8fb3bd" stroke-width=".3"/><polygon points="${pts(p.i)}" fill="#35b4dc"/>`).join('')}</g>`;
+  
+  svg.innerHTML=eve(sea(isoView(h+poolArt)))+'<g id="mk"></g>';mark();putMarks();
+}
+
+//@include shared/budynky.js
+function isoView(flat){
+  // під час повороту малюємо лише те, що в кадрі
+  const[vw,vh]=size(),pv=pivot&&J(pivot),far=c=>{if(!spinning||!pv)return false;const p=J(c);return Math.abs(p[0]-pv[0])>vw/view.k/2+16||p[1]-pv[1]>vh/view.k/2+16||pv[1]-p[1]>vh/view.k/2+16},tiny=()=>spinning&&view.k<1.3;
+  // земля: той самий план, покладений у площину
+  const Q=(x,y,z)=>`${(M[0]*x+M[2]*y).toFixed(1)},${(M[1]*x+M[3]*y-(iso?z:0)).toFixed(1)}`,SY=iso?-.8:.8,flatP=p=>{let a=0;p.forEach((c,i)=>{const n=p[(i+1)%p.length];a+=c[0]*n[1]-n[0]*c[1]});return Math.abs(a)<.1},tone=(h,k)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.slice(i,i+2),16)*k))).toString(16).padStart(2,'0')).join(''),rows=(A,B,C,D,n)=>{if(spinning)return'';const m=(a,b,k)=>[0,1,2].map(i=>a[i]+(b[i]-a[i])*k);let d='';for(let i=1;i<n;i++)d+=`M${Q(...m(A,D,i/n))}L${Q(...m(B,C,i/n))}`;return`<path class="rt" d="${d}"/>`},poly=(f,...p)=>!iso&&flatP(p)?'':`<polygon fill="${f}" points="${p.map(c=>Q(...c)).join(' ')}"/>`;
+  const deep=([x,y])=>M[1]*x+M[3]*y,ob=[];
+  let sh='';
+  // двосхилий дах над довільно повернутим прямокутником
+  const house=(q,l,small)=>{
+    let c=q.map(P);
+    const len=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+    if(len(c[0],c[1])<len(c[1],c[2]))c=[c[1],c[2],c[3],c[0]];
+    const g=[(c[0][0]+c[2][0])/2,(c[0][1]+c[2][1])/2],h=small?2.3:3.4,H=h+(small?1.2:Math.min(3.8,len(c[1],c[2])*.3)),mixP=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],[r1,r2]=l.k=='x'&&[683,699,737].includes(q[0][0])?brick:l.r,[w1,w2]=small?['#e3e3d8','#c4c6bb']:l.w;
+    sh+=`<path d="M${c.map(p=>p.join()).join('L')}Z${c.map((p,i)=>{const n=c[(i+1)%4];return `M${p}L${n}L${n[0]+4.2},${n[1]+4.2*SY}L${p[0]+4.2},${p[1]+4.2*SY}Z`}).join('')}"/>`;
+    const o=c.map(p=>[g[0]+(p[0]-g[0])*1.07,g[1]+(p[1]-g[1])*1.09]),R=[mixP(o[0],o[3],.5),mixP(o[1],o[2],.5)],rg=[mixP(c[0],c[3],.5),mixP(c[1],c[2],.5)];
+    const front=(a,b)=>deep(mixP(a,b,.5))>deep(g)+.01,z=(p,k)=>[p[0],p[1],k];let s='',tri='';
+    for(let i=0;i<4;i++){const a=c[i],b=c[(i+1)%4];if(!front(a,b))continue;
+      const m=mixP(a,b,.5),right=(M[0]*m[0]+M[2]*m[1])-(M[0]*g[0]+M[2]*g[1])>0&&Math.abs(b[1]-a[1])>Math.abs(b[0]-a[0]),f=right?w2:w1;
+      s+=poly(f,z(a,0),z(b,0),z(b,h),z(a,h));
+      if(i%2)tri+=poly(f,z(a,h),z(b,h),z(m,H-.35));
+      if(!small){const n=i%2?[.36,.64]:[.14,.34,.62,.84];for(let k=0;k<n.length;k+=2)s+=poly(right?'#5f8696':'#6f98a8',z(mixP(a,b,n[k]),1),z(mixP(a,b,n[k+1]),1),z(mixP(a,b,n[k+1]),2.6),z(mixP(a,b,n[k]),2.6))}}
+    const slope=(a,b,f)=>poly(f,z(a,h-.2),z(b,h-.2),z(R[1],H),z(R[0],H))+rows(z(a,h-.2),z(b,h-.2),z(R[1],H),z(R[0],H),7),A=deep(mixP(o[0],o[1],.5))<deep(mixP(o[2],o[3],.5));
+    s+=A?slope(o[0],o[1],r2)+tri+slope(o[3],o[2],r1):slope(o[3],o[2],r2)+tri+slope(o[0],o[1],r1);
+    return[deep(g),s]};
+  const ln=(A,B,c,w)=>`<path d="M${Q(...A)}L${Q(...B)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const rc=q=>[Math.min(...q.map(c=>c[0])),Math.min(...q.map(c=>c[1])),Math.max(...q.map(c=>c[0])),Math.max(...q.map(c=>c[1]))];
+  // двосхилий будинок: r — прямокутник у метрах, o — опис
+  const gable=(r,o)=>{
+    const qd=r[0].length?r:[[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]]],hy=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]),lu=hy(qd[0],qd[1]),lv=hy(qd[0],qd[3]),V=o.ax=='v',L=V?lv:lu,D=V?lu:lv,h=o.h??5.1,H=o.H??h+Math.min(3.6,D*.33),e=o.e??.6,W=o.w||CR,ro=o.r||['#66737c','#4a555d'],Wd=['#d3a063','#b27f49'],gl=['#628b9b','#4d7384'];
+    const uv=(s,x)=>{const a=(V?x:s)/lu,b=(V?s:x)/lv;return[0,1].map(i=>qd[0][i]+(qd[1][i]-qd[0][i])*a+(qd[3][i]-qd[0][i])*b)},X=(s,x,z)=>[...P(uv(s,x)),z],dp=(s,x)=>deep(P(uv(s,x))),sx=(s,x)=>{const p=P(uv(s,x));return M[0]*p[0]+M[2]*p[1]},c0=dp(L/2,D/2),vis=(s,x)=>dp(s,x)>c0+.01,lit=(s,x)=>sx(s,x)>sx(L/2,D/2)+.01?1:0,rise=(H-h)/(D/2);
+    if(!o.noSh){const c=qd.map(P),k=H*.74;sh+=`<path d="M${c.map(p=>p.join()).join('L')}Z${c.map((p,i)=>{const n=c[(i+1)%4];return `M${p}L${n}L${n[0]+k},${n[1]+k*SY}L${p[0]+k},${p[1]+k*SY}Z`}).join('')}"/>`}
+    let s='';
+    if(o.fr!=null){const F=o.fr*D,Bk=D-F,wal=(x,c,a=0,b=L,z=h)=>poly(c,X(a,x,0),X(b,x,0),X(b,x,z),X(a,x,z)),box=(a,x,b,y,z0,z1,c)=>{let q='';for(const[A,B]of[[[a,x],[b,x]],[[b,x],[b,y]],[[b,y],[a,y]],[[a,y],[a,x]]]){const m=[(A[0]+B[0])/2,(A[1]+B[1])/2];if(dp(...m)>dp((a+b)/2,(x+y)/2)+.01)q+=poly(c[sx(...m)>sx((a+b)/2,(x+y)/2)?1:0],X(...A,z0),X(...B,z0),X(...B,z1),X(...A,z1))}return q+poly(c[2],X(a,x,z1),X(b,x,z1),X(b,y,z1),X(a,y,z1))};
+      s+=poly('#aaa59b',X(0,0,.05),X(L,0,.05),X(L,D,.05),X(0,D,.05));
+      if(vis(L/2,Bk))s+=wal(Bk,W[lit(L/2,Bk)]);
+      else if(o.gar)s+=wal(F,W[lit(L/2,F)])+wal(F,'#4b545b',.35,L-.35,2.2);
+      else{const x=F?D-4.7:.7;s+=wal(Bk,'#c9c3b2')+box(L/2-.85,x,L/2+.85,x+4,.3,1.05,['#5a6a78','#465461','#6d7d8a'])+box(L/2-.75,x+.9,L/2+.75,x+3,1.05,1.6,['#a9c2cc','#88a3ae','#5f6f7c']);for(const a of[.15,L-.15])s+=ln(X(a,F,0),X(a,F,h),'#f6f4ea',.8)}}
+    else if(o.open){s+=poly('#a7a79f',X(0,0,.05),X(L,0,.05),X(L,D,.05),X(0,D,.05));for(const x of[.4,D-.4])for(const k of[.3,L-.3])s+=ln(X(k,x,0),X(k,x,h),'#efeee6',.7)}
+    else for(const k of[0,1]){
+      const x=k*D;if(vis(L/2,x)){const c=lit(L/2,x),f=(a,b,z0,z1,q)=>poly(q[c],X(a*L,x,z0),X(b*L,x,z0),X(b*L,x,z1),X(a*L,x,z1));
+        s+=f(0,1,0,h,W)+f(0,1,0,.45,['#6b6c6b','#58595a'])+(o.mod?f(0,.14,0,h,['#434d55','#333c43'])+f(.86,1,0,h,['#434d55','#333c43']):'');for(const z of h>4.6?[1,3.6]:[1])if(!o.noWin)s+=f(.17,.29,z,z+1.4,gl)+f(.71,.83,z,z+1.4,gl);if(o.gd===k)s+=f(.14,.86,.05,2.2,['#59626a','#4a535a'])}
+      const g=k*L;if(vis(g,D/2)){const c=lit(g,D/2),top=q=>h+(H-h)*(1-Math.abs(2*q-1))-.05,f=(a,b,z0,z1,q)=>poly(q[c],X(g,a*D,z0),X(g,b*D,z0),X(g,b*D,z1),X(g,a*D,z1));
+        s+=poly(W[c],X(g,0,0),X(g,D,0),X(g,D,h),X(g,D/2,H),X(g,0,h))+f(0,1,0,.45,['#6b6c6b','#58595a']);
+        if(o.wd)s+=poly(Wd[c],X(g,.2*D,.45),X(g,.38*D,.45),X(g,.38*D,top(.38)),X(g,.2*D,top(.2)));
+        if(o.argo){const dk='#3b434a',G=(a,b,z,y)=>f(a,b,z,y,gl),tp=q=>top(q)-.45;
+          if(k)s+=poly(Wd[c],X(g,.72*D,.45),X(g,.91*D,.45),X(g,.91*D,top(.91)),X(g,.72*D,top(.72)))+G(.745,.885,1.2,2.8)+G(.735,.895,4.2,5.4)+G(.17,.36,4.2,5.4)+f(.02,.52,.1,2.8,Wd)+f(.3,.45,.35,2.45,[dk,dk]);
+          else for(const[a,b]of[[.17,.44],[.56,.83]])s+=f(a,b,.45,4.2,Wd)+G(a,b,.6,2.8)+poly(gl[c],X(g,a*D,3.7),X(g,b*D,3.7),X(g,b*D,tp(b)),X(g,a*D,tp(a)))+ln(X(g,(a+b)/2*D,.5),X(g,(a+b)/2*D,2.5),'#eef0ee',.18)+ln(X(g,(a+b)/2*D,3.7),X(g,(a+b)/2*D,tp((a+b)/2)),'#eef0ee',.18)}
+        else if(o.ends){const dk=['#434d55','#333c43'],st=o.ends[k],wd=['#d0a672','#b1875a'],G=(a,b,z,y)=>f(a,b,z,y,gl),up=(z0)=>poly(wd[c],X(g,.05*D,z0),X(g,.95*D,z0),X(g,.95*D,top(.95)),X(g,D/2,H-.05),X(g,.05*D,top(.05))),peak=(a,b,z,y)=>poly(gl[c],X(g,a*D,z),X(g,b*D,z),X(g,b*D,y),X(g,D/2,y+.7),X(g,a*D,y));
+          if(st=='two')s+=up(2.8)+G(.16,.4,3.6,5.1)+G(.6,.84,3.6,5.1)+G(.14,.4,.3,2.3)+G(.58,.84,.3,2.3);
+          else if(st=='big')s+=up(2.8)+peak(.36,.64,3.1,5.3)+f(.33,.67,3.95,4.08,dk)+[.33,.41,.49,.57,.65].map(q=>f(q,q+.02,3,3.95,dk)).join('')+G(.14,.32,.9,2.2)+f(.42,.58,.2,2.3,dk)+G(.68,.86,.9,2.2);
+          else if(st=='port')s+=up(.3)+peak(.26,.74,3.2,4.7)+G(.18,.44,.4,2.3)+G(.56,.82,.4,2.3);
+          else if(st=='sl')s+=up(2.8)+poly(gl[c],X(g,.14*D,3.4),X(g,.42*D,3.4),X(g,.42*D,6),X(g,.14*D,4.6))+poly(gl[c],X(g,.58*D,3.4),X(g,.86*D,3.4),X(g,.86*D,4.6),X(g,.58*D,6))+G(.14,.4,.3,2.3)+G(.58,.84,.3,2.3);
+          else if(st=='tw'||st=='bal')s+=up(.3)+f(.1,.9,.1,2.3,['#a97c4d','#8d653c'])+G(.2,.4,st=='tw'?2.9:3,4.9)+G(.6,.8,st=='tw'?2.9:3,4.9)+(st=='bal'?f(.08,.92,2.75,2.95,dk)+f(.08,.92,3.7,3.82,dk)+[.08,.22,.36,.5,.64,.78,.9].map(q=>f(q,q+.02,2.9,3.7,dk)).join(''):'');
+          else if(st=='wa')s+=up(.05)+f(.08,.92,.05,2.5,['#a97c4d','#8d653c'])+G(.16,.4,1.4,2.1)+f(.56,.76,.05,2.2,dk)+G(.2,.42,2.95,5)+G(.58,.8,2.95,5)+f(.08,.92,2.6,2.85,dk)+f(.12,.88,3.75,3.87,dk)+[.12,.25,.38,.5,.62,.75,.86].map(q=>f(q,q+.02,2.85,3.75,dk)).join('');
+          else if(st=='pr'){const B=(a,b)=>o.fl?[1-b,1-a]:[a,b],W2=(a,b,z,p,q)=>{const[m,n]=B(a,b),[P1,P2]=o.fl?[q,p]:[p,q];return poly(gl[c],X(g,m*D,z),X(g,n*D,z),X(g,n*D,P2),X(g,m*D,P1))};s+=up(.05)+W2(.12,.28,.2,2.3,2.8)+W2(.38,.52,.2,3,3.4)+f(...B(.7,.86),.05,2.2,dk)+f(...B(.76,.8),.4,1.9,['#d9c98f','#c4b478'])}
+          else if(st=='ww')s+=G(.16,.4,3.5,4.9)+G(.6,.84,3.5,4.9)+G(.16,.4,.2,2.4)+G(.6,.84,.2,2.4);
+          else if(st=='am')s+=up(2.8)+G(.18,.4,3.5,4.9)+G(.6,.82,3.5,4.9)+G(.16,.36,.9,2.3)+f(.62,.78,.05,2.2,dk);
+          else if(st=='mi'){const B=(a,b)=>o.fl?[1-b,1-a]:[a,b];s+=up(.05)+f(.08,.92,.05,2.5,['#a97c4d','#8d653c'])+peak(.27,.73,2.95,4.7)+f(.2,.8,3.75,3.87,dk)+[.2,.32,.44,.56,.68,.78].map(q=>f(q,q+.02,2.9,3.75,dk)).join('')+G(...B(.18,.42),1.4,2.1)+f(...B(.56,.78),.05,2.2,dk)}
+          else if(st=='mo')s+=up(.05)+peak(.14,.86,2.95,4.7)+f(.08,.92,3.75,3.87,dk)+[.08,.22,.36,.5,.64,.78,.9].map(q=>f(q,q+.02,2.9,3.75,dk)).join('')+G(.18,.4,.7,2.2)+G(.6,.82,.7,2.2);
+          else if(st=='wr')s+=up(.3)+G(.16,.4,3.5,4.9)+G(.6,.84,3.5,4.9)+G(.14,.42,.3,2.4)+G(.58,.84,.3,2.4);
+          else if(st=='mf')s+=up(2.8)+G(.16,.4,3.5,4.9)+G(.6,.84,3.5,4.9)+G(.16,.34,1,2.2)+f(.42,.58,.1,2.2,dk)+G(.68,.86,1,2.2);
+          else if(st=='wood')s+=up(.3)+(h>4?peak(.3,.7,3,5):'')+G(.12,.3,.4,2.4)+G(.4,.58,.4,2.4)+G(.68,.86,.4,2.4);
+          else if(st=='win')for(const z of h>4?[.9,3.6]:[.9])s+=G(.16,.36,z,z+1.4)+G(.64,.84,z,z+1.4);
+          else if(st=='one')s+=G(.4,.6,1,1.8);
+          s+=f(0,.05,0,h,dk)+f(.95,1,0,h,dk)}
+        else if(o.mod){const dk=['#434d55','#333c43'],m=k===o.mw;if(m)s+=poly(['#d0a672','#b1875a'][c],X(g,.06*D,h>4?2.7:.45),X(g,.94*D,h>4?2.7:.45),X(g,.94*D,top(.94)),X(g,D/2,H-.05),X(g,.06*D,top(.06)));s+=f(0,.055,0,h,dk)+f(.945,1,0,h,dk);const z=h>4?3.1:1,w=h>4?2.2:1.7;s+=m?poly(gl[c],X(g,.36*D,z),X(g,.64*D,z),X(g,.64*D,z+w),X(g,D/2,z+w+.75),X(g,.36*D,z+w)):o.cp&&k?f(...o.cp,0,2.35,['#59626a','#4a535a'])+f(o.cp[0]>.5?.47:.44,o.cp[0]>.5?.56:.53,.2,2.2,['#3f484e','#343c42']):f(.2,.34,z,z+1.5,gl)+f(.62,.76,z,z+1.5,gl);if(h>4)s+=f(.14,.4,.3,2.4,gl)+f(.6,.8,.9,2.3,gl)}
+        else if(o.wc)s+=f(.32,.43,3.8,5.6,gl)+f(.43,.57,3.8,5.6,Wd)+f(.57,.68,3.8,5.6,gl)+(o.tf?o.tf[0]!=k?'':o.tf[1]?f(.55,.99,.45,2.7,Wd)+f(.62,.82,1.3,2.4,gl):f(.01,.45,.45,2.7,Wd)+f(.18,.38,1.3,2.4,gl):f(k?.18:.55,k?.45:.82,.45,2.5,gl)+f(k?.52:.1,k?.9:.48,.45,2.5,Wd));
+        else if(!o.noWin)for(const z of h>3.9?[1,3.7]:[1])s+=f(.22,.36,z,z+1.4,gl)+f(.62,.76,z,z+1.4,gl)}}
+    const slope=k=>{const y=x=>k?D-x:x,c=iso?lit(L/2,k*D):(sx(L/2,k*D)-sx(L/2,D/2))+dp(L/2,k*D)-c0>0?1:0,z=h-e*rise,E=[X(-e,y(-e),z),X(L+e,y(-e),z),X(L+e,D/2,H),X(-e,D/2,H)];let q=poly(ro[c],...E)+(o.mod?rows(E[0],E[3],E[2],E[1],Math.round(L/.8)):rows(...E,Math.max(3,Math.round(D/1.3))))+ln(X(-e,y(-e),z),X(L+e,y(-e),z),o.mod?'#3b444c':'#f3f3ee',.35);
+      if(o.sol===k||o.sol===2){const w=o.sw?.[k]||[0,1],a=(i,t)=>X(L*(w[0]+(w[1]-w[0])*i),y(D/2*t),h+(H-h)*t+.06);q+=poly('#202d3d',a(.06,.3),a(.94,.3),a(.94,.88),a(.06,.88));for(const i of[.28,.5,.72])q+=ln(a(i,.3),a(i,.88),'#5b6c80',.18);q+=ln(a(.06,.59),a(.94,.59),'#5b6c80',.18)}
+      for(const[sd,at,w,p,bal,xs]of o.x||[])if(sd==k){const m=at*L,e1=xs?.e1??o.e1??h+.1,pk=xs?.pk?Math.min(xs.pk,e1+w*.95):Math.min(H-.15,e1+w*.8),inn=zz=>Math.max(0,(zz-h)/rise),see=vis(L/2,k*D),z0=p?0:h-.4;
+        if(bal&&!see)q=balcony(X,dp,m,w,y,bal,c)+q;
+        if(!see&&p)for(const i of[-1,1])if(dp(m+i*w,y(0))>dp(m,y(0))+.01)q+=poly(W[sx(m+i*w,y(0))>sx(m,y(0))?1:0],X(m+i*w,y(-p),0),X(m+i*w,y(0),0),X(m+i*w,y(0),e1),X(m+i*w,y(-p),e1));
+        q+=[-1,1].map(i=>[dp(m+i*w,y(0)),poly(ro[sx(m+i*w,y(0))>sx(m,y(0))?1:0],X(m+i*(w+.35),y(-p-.4),e1-.25),X(m,y(-p-.4),pk),X(m,y(inn(pk)),pk),X(m+i*(w+.35),y(inn(e1)),e1-.25))]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('');
+        if(see){if(p)for(const i of[-1,1])if(dp(m+i*w,y(0))>dp(m,y(0))+.01)q+=poly(W[sx(m+i*w,y(0))>sx(m,y(0))?1:0],X(m+i*w,y(-p),0),X(m+i*w,y(0),0),X(m+i*w,y(0),e1),X(m+i*w,y(-p),e1));
+          const f=(a,b,za,zb,Z)=>poly(Z[c],X(m+a*w,y(-p),za),X(m+b*w,y(-p),za),X(m+b*w,y(-p),zb),X(m+a*w,y(-p),zb));
+          q+=poly(W[c],X(m-w,y(-p),z0),X(m+w,y(-p),z0),X(m+w,y(-p),e1),X(m,y(-p),pk),X(m-w,y(-p),e1));
+          if(bal)q+=f(-.95,.95,.3,2.8,Wd)+f(-.25,.2,.3,2.5,['#474f55','#3b4247'])+f(-.7,-.15,3.2,5.2,gl)+f(.15,.7,3.2,5.2,gl)+balcony(X,dp,m,w,y,bal,c);
+          else if(xs?.yl){const T=a=>e1+(pk-e1)*(1-Math.abs(a))-.05,S=(a,b,Z)=>q+=poly(Z[c],X(m+a*w,y(-p),.1),X(m+b*w,y(-p),.1),X(m+b*w,y(-p),T(b)),...(a<0&&b>0?[X(m,y(-p),T(0))]:[]),X(m+a*w,y(-p),T(a)));S(.36,.98,['#e3d51f','#bfb316']);S(-.22,.36,['#4c545b','#3a4147']);q+=f(.5,.82,3,4.4,gl)+f(.16,.3,3.7,4.9,gl)+f(-.16,.06,3,5,gl)+f(-.6,-.44,3.2,5.2,gl)+f(-.04,.14,6.2,7.2,gl)+f(.5,.82,.8,2.2,gl)+f(-.16,.1,.3,2.4,gl)+f(-.7,-.4,.8,2.2,gl)}else if(xs){if(xs.s)q+=poly(Wd[c],X(m-w,y(-p),2.8),X(m+w,y(-p),2.8),X(m+w,y(-p),e1),X(m,y(-p),pk),X(m-w,y(-p),e1));const z2=e1>3;if(w<2.6)q+=f(-.3,.3,z2?3.6:1,z2?5:2.2,gl);else q+=(z2?f(-.5,-.2,3.6,5,gl)+f(.2,.5,3.6,5,gl):'')+f(-.55,-.2,.9,2.2,gl)+f(.2,.55,.9,2.2,gl);if(!o.wc&&o.mod)q+=f(-1,-.93,0,e1,['#434d55','#333c43'])+f(.93,1,0,e1,['#434d55','#333c43'])}
+          else if(p)q+=f(-.45,.15,.45,e1+.2,Wd)+f(-.4,.1,3.4,4.8,gl)+f(-.4,.1,.9,2.2,gl);
+          else q+=f(-.4,.4,h+.1,e1+.7,gl)}}
+      return q};
+    const near=dp(L/2,D)>dp(L/2,0)?1:0;s=slope(1-near)+s;
+    // торцеві стіни мають бути поверх дальнього схилу, ближній схил поверх усього
+    s+=slope(near)+ln(X(-e,D/2,H),X(L+e,D/2,H),SE=='z'?'#ffffff':tone(ro[0],1.45),.2);
+    for(const[a,b]of o.ch||[]){const m=a*L,x=b*D,z=h+(H-h)*(1-Math.abs(2*b-1))-.4,c=[[m-.45,x-.45],[m+.45,x-.45],[m+.45,x+.45],[m-.45,x+.45]];c.forEach((A,i)=>{const B=c[(i+1)%4];if(dp((A[0]+B[0])/2,(A[1]+B[1])/2)>dp(m,x)+.01)s+=poly(sx((A[0]+B[0])/2,(A[1]+B[1])/2)>sx(m,x)?'#d3d2ca':'#f7f5ee',X(...A,z),X(...B,z),X(...B,H+.9),X(...A,H+.9))});s+=poly('#3d464c',...c.map(A=>X(...A,H+.95)))}
+    return[c0,s]};
+  // балкон на стовпах над входом
+  const balcony=(X,dp,m,w,y,bal,c)=>{const d=2,b=w+.2,col=bal==2?['#f4f3ee','#d9d8d1']:['#a5562c','#874321'],R=[[m-b,0],[m-b,-d],[m+b,-d],[m+b,0]].map(p=>[p[0],y(p[1])]);
+    let s=poly('#8e8781',X(...R[0],.3),X(...R[1],.3),X(...R[2],.3),X(...R[3],.3));for(const i of[1,2])s+=ln(X(...R[i],0),X(...R[i],3),col[1],.8);
+    s+=poly('#c9c4ba',...R.map(p=>X(...p,3)));
+    for(const i of[0,1,2]){const A=R[i],B=R[i+1];s+=poly(c?'#dcdad1':'#f3f1e9',X(...A,2.65),X(...B,2.65),X(...B,3),X(...A,3));for(const z of[3.3,3.7,4.1])s+=ln(X(...A,z),X(...B,z),col[c],.32)}
+    return s};
+  // тераса під односхилим дахом: k=0 біля меншого v, 1 — біля більшого
+  const terrace=([u0,v0,u1,v1],k,fr)=>{const a=k?v0:v1,b=k?v1:v0,X=(u,v,z)=>[...P([u,v]),z],wd=['#b8642f','#96501f'];
+    let s=poly('#a39a93',X(u0,a,.45),X(u1,a,.45),X(u1,b,.45),X(u0,b,.45))+poly('#847c77',X(u0,b,0),X(u1,b,0),X(u1,b,.45),X(u0,b,.45));
+    if(fr!=null){// еркер вітальні з дверима на терасу та сходи, з дальнього від входу боку
+      const w=(u1-u0)*.44,x0=fr?u0+.1:u1-.1-w,x1=x0+w,y=a+(b-a)*.46,D=(p,q)=>deep(P([p,q])),sd=(p,q,c)=>poly(c,X(p,a,.45),X(p,y,.45),X(p,y,3),X(p,a,3)),L=(P([0,b])[0]-P([0,a])[0])*M[0]+(P([0,b])[1]-P([0,a])[1])*M[2]>0?1:0;
+      for(const q of[0,1,2])s=poly(['#8b857f','#968f88','#a39a93'][q],X(x0,b,0),X(x1,b,0),X(x1,b+(b>a?1:-1)*(.95-q*.32),.05+q*.15),X(x0,b+(b>a?1:-1)*(.95-q*.32),.05+q*.15))+s;
+      s+=sd(...(D(x1,y)>D(x0,y)?[x1,y]:[x0,y]),CR[1-L]);
+      if(D(x0,y)>D(x0,a)){const F=(p,q,z0,z1,c)=>poly(c,X(p,y,z0),X(q,y,z0),X(q,y,z1),X(p,y,z1));s+=F(x0,x1,.45,3,CR[L])+F(x0+w*.14,x1-w*.14,.5,2.6,'#f4f3ee')+F(x0+w*.19,x0+w*.48,.6,2.5,['#628b9b','#4d7384'][L])+F(x0+w*.52,x1-w*.19,.6,2.5,['#628b9b','#4d7384'][L])}}
+    for(const u of[u0+.3,(u0+u1)/2,u1-.3])s+=ln(X(u,b,.45),X(u,b,2.6),wd[1],.6);
+    for(const z of[.9,1.25,1.6])s+=fr===0?ln(X(u0+.3,b,z),X((u0+u1)/2,b,z),wd[0],.3):ln(X((u0+u1)/2,b,z),X(u1-.3,b,z),wd[0],.3);
+    const e=k?.4:-.4;s+=poly(k?'#5f6c75':'#535f67',X(u0-.2,a,3.25),X(u1+.2,a,3.25),X(u1+.2,b+e,2.6),X(u0-.2,b+e,2.6))+ln(X(u0-.2,b+e,2.55),X(u1+.2,b+e,2.55),'#f4f3ee',.5);
+    return[deep(P([(u0+u1)/2,(v0+v1)/2])),s]};
+  const m1=r=>Math.min(r[2]-r[0],r[3]-r[1]);
+  const hipGarage=(r,hs,wh,o2={})=>{const[u0,v0,u1,v1]=r,X=(u,v,z)=>[...P([u,v]),z],g=deep(P([(u0+u1)/2,(v0+v1)/2])),cu=(u0+u1)/2,m=(u1-u0)/2,c=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]],lg=hs&&v1-v0<u1-u0,R=lg?[[u0+(v1-v0)/2,(v0+v1)/2],[u1-(v1-v0)/2,(v0+v1)/2]]:[[cu,v0+m],[cu,v1-m]],h=o2.h||(hs?3:2.6),up=hs?2.4:1.5;let s='';
+    const sc=(a,b)=>{const p=P([a,b]);return M[0]*p[0]+M[2]*p[1]},gc=sc(cu,(v0+v1)/2),E=c.map((A,i)=>{const B=c[(i+1)%4],n=[(A[0]+B[0])/2,(A[1]+B[1])/2];return{A,B,d:deep(P(n))-g,l:sc(...n)>gc?1:0,i}});
+    for(const w of E)if(w.d>.01)s+=poly((wh?WH:CR)[w.l],X(...w.A,0),X(...w.B,0),X(...w.B,h),X(...w.A,h))+(hs?[.16,.6].map(f=>{const L=(f,z)=>X(w.A[0]+(w.B[0]-w.A[0])*f,w.A[1]+(w.B[1]-w.A[1])*f,z);return(o2.h?[.9,3.5]:[.9]).map(z=>poly(w.l?'#4d7384':'#628b9b',L(f,z),L(f+.17,z),L(f+.17,z+1.3),L(f,z+1.3))).join('')}).join(''):w.i==2?poly('#3b4247',X(u0+.5,v1,0),X(u1-.5,v1,0),X(u1-.5,v1,2.2),X(u0+.5,v1,2.2)):'');
+    const o=c.map(([u,v])=>[u+(u<cu?-.4:.4),v+(v<(v0+v1)/2?-.4:.4)]),F=lg?[[o[0],o[1],R[1],R[0]],[o[1],o[2],R[1]],[o[2],o[3],R[0],R[1]],[o[3],o[0],R[0]]]:[[o[0],o[1],R[0]],[o[1],o[2],R[1],R[0]],[o[2],o[3],R[1]],[o[3],o[0],R[0],R[1]]];
+    E.sort((a,b)=>a.d-b.d).forEach(w=>{const f=F[w.i].map((p,k)=>X(...p,k<2?h-.1:h+up)),m=[w.A[0]+w.B[0]-u0-u1,w.A[1]+w.B[1]-v0-v1],a=P(m),b=P([0,0]),x=M[0]*(a[0]-b[0])+M[2]*(a[1]-b[1]),g2=deep(a)-deep(b),k=(x*.8+(iso?-.25:.6)*g2)/(Math.hypot(x,g2)||1);s+=poly(tone(SE=='z'?'#dbe4eb':'#5b6871',1-(SE=='z'?.1:.26)*k),...f)+rows(f[0],f[1],f[2],f[3]||f[2],Math.max(4,Math.round(m1(r)/1.3)))});
+    if(o2.ch){const q=[u0+(u1-u0)*.42,v1-.2],p=[[q[0]-1,q[1]-.9],[q[0]+1,q[1]-.9],[q[0]+1,q[1]+.4],[q[0]-1,q[1]+.4]],front=deep(P([cu,v1]))>g;p.map((A,i)=>[A,p[(i+1)%4]]).filter(([A,B])=>deep(P([(A[0]+B[0])/2,(A[1]+B[1])/2]))>deep(P([q[0],q[1]-.25]))+.01).forEach(([A,B])=>{s+=poly(CR[sc((A[0]+B[0])/2,(A[1]+B[1])/2)>sc(q[0],q[1]-.25)?1:0],X(...A,front?0:h+.9),X(...B,front?0:h+.9),X(...B,h+3.1),X(...A,h+3.1))});s+=poly('#3d464c',...p.map(A=>X(...A,h+3.15)))}
+    return[g,s]};
+  const lean=([u0,v0,u1,v1],side,wt)=>{const X=(u,v,z)=>[...P([u,v]),z],W=wt?'#f1f0ea':'#a87a4c',R=side<2?[side?u0:u1,side?u1:u0]:[side>2?v0:v1,side>2?v1:v0],pt=(i,f)=>side<2?[R[i],v0+(v1-v0)*f]:[u0+(u1-u0)*f,R[i]],e=wt?['#59636b','#4b555d']:['#56616a','#465058'];
+    let s=poly('#b3aea5',X(u0,v0,.15),X(u1,v0,.15),X(u1,v1,.15),X(u0,v1,.15));for(const f of[.04,.5,.96])s+=ln(X(...pt(1,f),.15),X(...pt(1,f),2.5),W,.45);
+    s+=poly(e[side%2],X(...pt(0,0),3.2),X(...pt(0,1),3.2),X(...pt(1,1),2.55),X(...pt(1,0),2.55))+ln(X(...pt(1,0),2.5),X(...pt(1,1),2.5),wt?'#f3f3ee':'#3b444c',.35);
+    return[deep(P([(u0+u1)/2,(v0+v1)/2])),s]};
+  // «Арго»: прибудова, що ширшає до заднього фасаду, зі скляними дверима й панелями на даху
+  const wedge=([a,b,c,d],hi,lo)=>{const X=(p,z)=>[...P(p),z],cx=[0,1].map(i=>(a[i]+b[i]+c[i]+d[i])/4),sc=p=>{const q=P(p);return M[0]*q[0]+M[2]*q[1]},at=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],gl=['#628b9b','#4d7384'],wd=['#d3a063','#b27f49'];let s='';
+    for(const[p,q,z0,z1,kd]of[[a,b,hi,lo,0],[b,c,lo,lo,1],[c,d,lo,hi,2]]){const m=at(p,q,.5);if(deep(P(m))<=deep(P(cx))+.01)continue;const i=sc(m)>sc(cx)+.01?1:0,F=(t,w,y0,y1,col)=>poly(col[i],X(at(p,q,t),y0),X(at(p,q,w),y0),X(at(p,q,w),y1),X(at(p,q,t),y1));
+      s+=poly(CR[i],X(p,0),X(q,0),X(q,z1),X(p,z0))+F(0,1,0,.45,['#6b6c6b','#58595a'])+(kd==1?F(.1,.34,.9,2.3,gl)+F(.55,.63,.1,2.75,wd)+F(.89,.97,.1,2.75,wd)+F(.63,.89,2.6,2.75,wd)+F(.63,.89,.1,2.6,gl):kd==2?F(.12,.88,.1,2.8,wd)+F(.24,.76,.1,2.7,gl):F(.1,.9,.1,2.6,wd))}
+    const e=.35,B=[b[0]+e,b[1]+e*.5],C=[c[0]+e,c[1]-e],D2=[d[0],d[1]-e],A=[a[0],a[1]+e*.5],z=lo-.12,R=(t,w)=>{const p=at(A,D2,t),q=at(B,C,t);return X(at(p,q,w),hi+(z-hi)*w+.16)};
+    s+=poly('#465058',X(A,hi),X(B,z),X(C,z),X(D2,hi))+ln(X(B,z),X(C,z),'#f3f3ee',.35)+poly('#202d3d',R(.12,.15),R(.9,.15),R(.9,.85),R(.12,.85));for(const t of[.31,.51,.7])s+=ln(R(t,.15),R(t,.85),'#5b6c80',.18);
+    return[deep(P(cx)),s]};
+  const droneHouse=d=>{const V=d.a=='v',q=d.q,s0=V?q[1]:q[0],sL=(V?q[3]:q[2])-s0,rf=d.rf||['#5e6870','#454e55'],o={ax:V?'v':'u',h:d.h,H:d.H,e:.25,w:WH,r:rf,ch:d.c||[],sol:d.s,x:(d.x||[]).map(([k,m,w,p,st])=>[k,(m-s0)/sL,w,p,0,{pk:d.H-.12,...st}]),...(d.cl?{e:.5,wd:d.wd,...(d.wd?{w:CR}:{})}:{mod:1,ends:d.E})};
+    const out=[gable(q,o)];
+    if(d.p)out.push(gable(d.p,{ax:o.ax,h:d.h>4?4.6:2.5,H:d.ps=='wa'?7:d.ps=='pr'?4.9:d.h>4?6.6:4.4,e:.15,w:WH,mod:1,r:rf,noWin:1,ends:d.pe?[0,d.ps||(d.h>4?'port':'wood')]:[d.ps||(d.h>4?'port':'wood'),0],fl:d.fl,noSh:1}));
+    for(const l of d.l||[])out.push(lean(...l));
+    for(const[b,a]of d.b||[])out.push(gable(b,{ax:a,h:2.5,H:3.5,e:.15,w:WH,r:rf,mod:1,ends:['one','one'],noWin:1}));
+    return out};
+  // усе, що домальовано за фото: повертає окремі деталі для сортування
+  const byPhoto=l=>{
+    if(isLux(l)){const[fr,te,bw,gar]=LUX[l.n],[a,b,c]=l.h.map(rc);
+      return[gable(a,{ax:'v',h:4.1,H:8,e:.55,e1:5.2,w:CR,wc:1,tf:[te,fr],x:[[fr,.5,2.3,0,bw?2:1],[1-fr,.5,1.9,0]]}),gable(b,{ax:'v',h:2.6,H:4.2,e:.05,fr,gar}),terrace(fr?[c[0]+1.3,c[1],c[2]+.3,c[3]]:[c[0]-.3,c[1],c[2]-1.3,c[3]],te,fr)]}
+    const dr=l.ph=='a'?DR[l.n]:l.ph=='5'&&DR5[l.n];if(dr)return droneHouse(dr);
+    const S=l.ph=='a'&&STREET[l.n];if(S)return S.map((o,k)=>o.wedge?wedge(...o.wedge):o.lean?lean(...o.lean):o.ter!=null?terrace(o.q,o.ter):o.hip?hipGarage(rc(l.h[k]),o.hip>1,o.hip==3,o):o.flat?gable(o.q,{ax:'v',h:2.8,H:2.95,e:.12,w:CR,noWin:1,r:['#b9b6ac','#a5a298']}):gable(o.q||rc(l.h[k]),o));
+    if(!l.h||l.b||l.s1||l.m2||tiny())return;
+    // решта: місце, розмір і гребінь зі знімка, вигляд типовий для своєї частини містечка
+    const num=parseInt(l.n)||Math.round(l.h[0][0][0]),row=l.ph=='a'&&(l.n=='88'||num>=146&&num<=158&&!!l.n),mod=row||l.ph!='a'||num>=160&&!!l.n;
+    if(row){const q=rc(l.h[0]),R=['#5b656d','#444d54'],w=l.h[1]&&rc(l.h[1]),s=w?(w[0]>q[0]?1:-1):+l.n%2?-1:1,W=q[2]-q[0],a=s>0?q[0]-.05:q[0]+W*.22,b=s>0?q[2]-W*.22:q[2]+.05,y=q[3]-1.3,T={h:2.8,e:.25,w:WH,mod:1,r:R};
+      return[gable([q[0],q[1],q[2],y],{...T,ax:'v',H:5.4,ends:['win','win'],ch:[[.62,s>0?.72:.28]]}),gable([a,y,b,q[3]],{ax:'v',h:2.6,H:4.9,e:.15,w:WH,mod:1,r:R,noWin:1,noSh:1,ends:[0,'pr'],fl:s<0}),...(w?[gable(w,{...T,ax:'u',h:2.5,H:3.9,noWin:1,gd:1,ends:['one','one']})]:[])]}
+    return l.h.map((q,k)=>{const hy=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]),area=hy(q[0],q[1])*hy(q[1],q[2]),red=l.k=='x'&&[683,699,737].includes(q[0][0]),ax=k?(hy(q[0],q[1])>=hy(q[1],q[2])?'u':'v'):l.rx||(hy(q[0],q[1])>=hy(q[1],q[2])?'u':'v');
+      if(k&&!(l.k=='x'&&area>90))return gable(q,{ax,h:2.5,H:3.6,e:mod?.1:.35,w:mod?WH:CR,noWin:1});
+      const low=area>(mod?245:205)||l.ph=='5'&&l.n=='29',D=ax=='v'?hy(q[0],q[1]):hy(q[1],q[2]),ends=ax=='v'?[mid2(q[0],q[1]),mid2(q[3],q[2])]:[mid2(q[0],q[3]),mid2(q[1],q[2])],rd=c=>Math.min(...roads.map(([w,p])=>Math.min(...p.map((a,i)=>i?dist(c,p[i-1],a):1e9)))),mw=l.ph=='a'&&['169','183','184','189','203','204','209','223'].includes(l.n)?0:rd(ends[0])<rd(ends[1])?0:1;
+      return gable(q,mod?{ax,h:low?2.9:5,e:.1,w:WH,mod:1,mw,r:['#59636b','#434c53'],ch:[[.58,.36]]}:{ax,x:l.ph=='a'&&!k&&ax=='v'&&NOTCH[l.n]?[[1,(NOTCH[l.n]-rc(q)[1])/(rc(q)[3]-rc(q)[1]),2,.7]]:[],h:low?2.9:4.9,w:num%3?CR:WH,wd:1,r:red?['#c9705a','#a9543f']:num%2?['#66737c','#4a555d']:['#5d6972','#434e56'],ch:num%2?[[.55,.38]]:[]})});
+  };
+  // нові проєкти 6-ї черги: 90 і 116 м² одноповерхові, 120 і 160 м² двоповерхові; шатровий дах, камінь, навіс для авто
+  const newHouse=l=>{
+    const two=l.m2>=120,h=two?5.6:3,rise=two?1.7:2.3,[mq,cq]=l.h,[u0,v0]=mq[0],[u1,v1]=mq[2],[cu0,cv0]=cq[0],[cu1,cv1]=cq[2],W=['#fffdf8','#dcddd6'],S=['#8f8b85','#76726d'],Wd=['#c98f5a','#ab7643'],G=['#6b97a8','#557f90'],R=['#6d7a84','#5b6771','#4d5861'];
+    const parts=[],at3=(u,v,k)=>[...P([u,v]),k],dp=(u,v)=>deep(P([u,v]));
+    // видимі грані коробки; paint(side,wall) додає деталі. side: 0 вулиця, 1 північ, 2 двір, 3 південь
+    const boxUV=(a,b,c,d,z0,z1,col,paint,top)=>{const E=[[[a,d],[a,b],0],[[a,b],[c,b],1],[[c,b],[c,d],2],[[c,d],[a,d],3]],g=[(a+c)/2,(b+d)/2];let s='';
+      for(const[p,q,k]of E){const m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(dp(...m)<=dp(...g)+.01)continue;const pm=P(m),pg=P(g),L=M[0]*(pm[0]-pg[0])+M[2]*(pm[1]-pg[1])>0?1:0;
+        const w=(x,y,l0,l1,f)=>{const A=[p[0]+(q[0]-p[0])*x,p[1]+(q[1]-p[1])*x],B=[p[0]+(q[0]-p[0])*y,p[1]+(q[1]-p[1])*y];return poly(f[L]??f,at3(...A,l0),at3(...B,l0),at3(...B,l1),at3(...A,l1))};
+        s+=w(0,1,z0,z1,col);if(paint)s+=paint(k,w)}
+      if(top)s+=poly(top,at3(a,b,z1),at3(c,b,z1),at3(c,d,z1),at3(a,d,z1));return s};
+    const roof=(a,b,c,d)=>{a-=.9;b-=.9;c+=.9;d+=.9;const lu=c-a,lv=d-b,m=Math.min(lu,lv)/2,r0=lu>lv?[a+m,(b+d)/2]:[(a+c)/2,b+m],r1=lu>lv?[c-m,(b+d)/2]:[(a+c)/2,d-m],z=h-.1,Z=h+rise,A=at3(a,b,z),B=at3(c,b,z),C=at3(c,d,z),D=at3(a,d,z),p=at3(...r0,Z),q=at3(...r1,Z);
+      const F=lu>lv?[[A,B,q,p],[B,C,q],[C,D,p,q],[D,A,p]]:[[A,B,p],[B,C,q,p],[C,D,q],[D,A,p,q]],cx=P([(a+c)/2,(b+d)/2]);
+      return F.map(f=>{const m=[(f[0][0]+f[1][0])/2,(f[0][1]+f[1][1])/2],e=deep(m)-deep(cx),sx=M[0]*(m[0]-cx[0])+M[2]*(m[1]-cx[1]);return[e,poly(e>.5&&Math.abs(sx)<Math.abs(e)*2?R[0]:sx>0?R[1]:R[2],...f)+rows(f[0],f[1],f[2],f[3]||f[2],7)]}).sort((x,y)=>x[0]-y[0]).map(x=>x[1]).join('')};
+    const all=two?[u0,v0,u1,v1]:[Math.min(u0,cu0),v0,Math.max(u1,cu1),cv1];
+    sh+=(q=>`<path d="M${q.map(p=>p.join()).join('L')}Z${q.map((p,i)=>{const n=q[(i+1)%4],k=two?6:3.8;return `M${p}L${n}L${n[0]+k},${n[1]+k*SY}L${p[0]+k},${p[1]+k*SY}Z`}).join('')}"/>`)([[all[0],all[1]],[all[2],all[1]],[all[2],all[3]],[all[0],all[3]]].map(P));
+    const paint=(k,w)=>{let s='';const fl=two?[[.7,2.4],[3.5,5]]:[[.7,2.3]];
+      if(k==0){s+=w(.55,1,0,h,S)+w(.12,.5,0,h,Wd);s+=w(.3,.42,0,2.2,['#3f4a50','#343d43']);for(const[a,b]of fl)s+=w(.66,.9,a,b,G);if(two)s+=w(.18,.3,3.5,5,G)+w(.36,.46,3.5,5,G)}
+      else if(k==1){s+=w(0,.3,0,h,S);for(const[a,b]of fl)s+=w(.42,.56,a,b,G)+w(.72,.86,a,b,G)}
+      else for(const[a,b]of fl)s+=w(.14,.36,a,b,G)+w(.6,.86,a,b,G);
+      return s};
+    parts.push([dp((u0+u1)/2,(v0+v1)/2),boxUV(u0,v0,u1,v1,0,h,W,paint)]);
+    const posts=c=>c.map(([u,v])=>{const a=J([u,v]),b=J([u,v],2.8);return `<path d="M${a}L${b}" stroke="#7d7974" stroke-width=".9"/>`}).join('');
+    const car=(()=>{const cu=(cu0+cu1)/2,cv=(cv0+cv1)/2;return boxUV(cu-2.1,cv-.9,cu+2.1,cv+.9,.3,1,['#53616b','#414d55'],0,'#66747e')+boxUV(cu-1.1,cv-.8,cu+1.3,cv+.8,1,1.55,['#93b4c0','#7899a6'],0,'#5d6a73')})();
+    if(two){
+      parts.push([dp((cu0+cu1)/2,(cv0+cv1)/2),posts([[cu1-.3,cv1-.3],[cu0+.3,cv1-.3]].sort((a,b)=>dp(...a)-dp(...b)))+car+boxUV(cu0,cv0,cu1,cv1,2.7,3.3,W,0,'#f4f2ea')]);
+      parts.push([dp(u0-.5,(v0+v1)/2+1.5)+.01,boxUV(cu0,(v0+v1)/2,u0,cv0,2.7,3.3,W,0,'#f4f2ea')]);
+      parts.sort((a,b)=>a[0]-b[0]);
+    }else{parts.push([dp((cu0+cu1)/2,(cv0+cv1)/2),posts([[cu1-.3,cv1-.3],[cu0+.3,cv1-.3]].sort((a,b)=>dp(...a)-dp(...b)))+car]);parts.sort((a,b)=>a[0]-b[0])}
+    let s=parts.map(p=>p[1]).join('');
+    const top=roof(...all)+boxUV(u0+(u1-u0)*.55,v0+(v1-v0)*.62,u0+(u1-u0)*.55+1.2,v0+(v1-v0)*.62+1.2,h+rise*.55,h+rise+.9,['#e8e5dd','#c9c6be'],0,'#8b8780');
+    if(two&&dp((cu0+cu1)/2,(cv0+cv1)/2)>dp((u0+u1)/2,(v0+v1)/2)){const k=parts.findIndex(p=>p[0]==dp((u0+u1)/2,(v0+v1)/2));s=parts.slice(0,k+1).map(p=>p[1]).join('')+top+parts.slice(k+1).map(p=>p[1]).join('')}else s+=top;
+    return[dp((u0+u1)/2,(v0+cv1)/2),s]};
+  // довга смуга частинами, щоб правильно перекривалась з будинками
+  const strip=(u,v,w,d,h,c)=>{const n=Math.ceil(Math.max(w,d)/2);for(let i=0;i<n;i++)w>d?at(u+w*i/n,v,w/n,d,h,c):at(u,v+d*i/n,w,d/n,h,c)};
+  const TC=l=>({'О':'#1f4d3b','П':'#a8322c','Ц':'#2d6480','Б':'#a4502a'})[l.t[0]]||'#a4502a';let tags='';
+  const tag=(c,z,s,i,x='',o=[0,0])=>{const p=J(c,z),d=rot-base,ox=o[0]*Math.cos(d)-o[1]*Math.sin(d),oy=(o[0]*Math.sin(d)+o[1]*Math.cos(d))*(Math.abs(d)<.02?1:.6),w=s.length*3.45+3.6;tags+=`<g class="tag ${i!=null&&lots[i].n?'n':'pl'}" ${i!=null?`data-i="${i}"`:''} transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})">${o[0]||o[1]?`<g style="transform:translate(calc(var(--to,1)*${ox.toFixed(1)}px),calc(var(--to,1)*${oy.toFixed(1)}px))">`:''}<rect x="${-w/2}" y="-4" width="${w}" height="8" rx="2.6" ${x}/><text y=".3">${s}</text>${o[0]||o[1]?'</g>':''}</g>`};
+  lots.forEach((l,i)=>{
+    if(far(mid(l.p)))return;let ph;if(l.m2){const[d,s]=newHouse(l);ob.push([d,`<g data-i="${i}">${s}</g>`])}else if(ph=byPhoto(l))ph.forEach(([d,s])=>ob.push([d,`<g data-i="${i}">${s}</g>`]));
+    else if(l.h&&!l.b)l.h.forEach((q,k)=>{const[d,s]=house(q,l,k>0||l.s1);ob.push([d,`<g data-i="${i}">${s}</g>`])});
+    if(l.n)tag(l.n=='3'&&l.ph=='a'?[245,408]:l.h&&!l.b&&!l.s1?mid(l.h[0]):mid(l.p),l.h&&!l.b&&!l.s1?(l.ph=='6'&&!(l.m2>=120)?8.5:11.5):0,l.n,i);
+  });
+  for(const q of trees){if(far(q.p))continue;const p=J(q.p);ob.push([deep(P(q.p))+(iso?0:1e4),`<use class="tr" href="#${iso?'':'T'}${q.f}${Math.round(q.p[0]*7)%2}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) scale(${q.s.toFixed(2)})"/>`])}
+  // центр продажу, майданчики, ворота
+  const at=(u,v,w,d,h,c)=>{const q=[[u,v],[u+w,v],[u+w,v+d],[u,v+d]].map(P),g=[(q[0][0]+q[2][0])/2,(q[0][1]+q[2][1])/2];let s='';
+    q.forEach((a,i)=>{const b=q[(i+1)%4],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(deep(m)>deep(g)+.01)s+=poly(M[0]*(m[0]-g[0])+M[2]*(m[1]-g[1])>0?c[1]:c[0],[...a,0],[...b,0],[...b,h],[...a,h])});
+    ob.push([deep(g),s+poly(c[2],...q.map(p=>[...p,h]))])};
+  const pole=(c,z,col='#4b5a5f',w=.6)=>{const a=J(c),b=J(c,z);return `<path d="M${a}L${b}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`};
+  const wire=(a,za,b,zb,col,w)=>`<path d="M${J(a,za)}L${J(b,zb)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+  {const O=[711,324.3,7.4,5.4];at(...O,3.6,['#434c54','#333b42','#e8e8e2']);
+    ob[ob.length-1][1]+=[[[711,329.7],[718.4,329.7]],[[711,324.3],[718.4,324.3]],[[711,324.3],[711,329.7]],[[718.4,324.3],[718.4,329.7]]].map(([a,b])=>{const m=mid2(a,b);if(deep(P(m))<=deep(P([714.7,327]))+.01)return'';const q=(x,y,z,Z,c)=>`<polygon fill="${c}" points="${[[x,z],[y,z],[y,Z],[x,Z]].map(([k,h])=>J([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],h)).join(' ')}"/>`;return q(.08,.2,.2,2.7,'#8f5636')+q(.24,.56,.2,2.7,'#86a9b6')+q(.62,.74,.2,2.7,'#8f5636')+q(.78,.94,.2,2.7,'#86a9b6')}).join('')}
+  const k=(c,s)=>ob.push([deep(P(c)),s]);
+  // гірка й гойдалка
+  const sq=(u,v,a,b,z)=>[[u-a,v-b],[u+a,v-b],[u+a,v+b],[u-a,v+b]].map(c=>J(c,z)).join(' '),hut=(u,v,z,c,roof)=>[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>pole([u+a,v+b],z,c,.45)).join('')+`<polygon fill="${roof}" points="${sq(u,v,1.35,1.35,z)}"/>`;
+  k([737,327],hut(737,327,4.6,'#c9a36c','#2b55a8')+wire([736,327],2.2,[732.6,327],.2,'#2f7f55',1.3));
+  k([738.3,332.5],[330.8,334.2].map(v=>wire([737.4,v],0,[738.3,v],3.2,'#2b55a8',.45)+wire([739.2,v],0,[738.3,v],3.2,'#2b55a8',.45)).join('')+wire([738.3,330.8],3.2,[738.3,334.2],3.2,'#2b55a8',.5)+[331.9,333.1].map(v=>wire([738.3,v],3.2,[738.3,v],.8,'#33474d',.2)+wire([737.8,v],.8,[738.8,v],.8,'#cf3a35',.6)).join(''));
+  k([731.2,333],`<polygon fill="#cf3a35" points="${sq(731.2,333,1.7,1.4,.4)}"/><polygon fill="#e9d3a0" points="${sq(731.2,333,1.35,1.05,.45)}"/>`);
+  k([727,333.6],hut(727,333.6,2.8,'#4a4542','#3a3c3f'));k([725.6,328],wire([724.4,328],.9,[726.8,328],.9,'#2b55a8',.5)+pole([725.6,328],.9,'#2b55a8',.5)+[724.4,726.8].map(u=>pole([u,328],1.6,'#efc136',.7)).join(''));
+  k([734,336.2],[[724,325],[735,324.4],[735.5,335.6],[724.5,335.8]].map(c=>pole(c,5.2,'#474f55',.35)).join('')+`<path fill="#e3cda6" opacity=".72" d="M${J([724,325],5.2)}Q${J([729.5,326],4.4)} ${J([735,324.4],5.2)}Q${J([734,330],4.4)} ${J([735.5,335.6],5.2)}Q${J([730,334.4],4.4)} ${J([724.5,335.8],5.2)}Q${J([725.4,330],4.4)} ${J([724,325],5.2)}Z"/>`);
+  k([685.4,331.2],pole([685.4,331.2],5.4,'#33474d',.7)+`<polygon fill="#fff" stroke="#d6503a" stroke-width=".4" points="${[[686.2,329.7,4],[686.2,332.7,4],[686.2,332.7,6.4],[686.2,329.7,6.4]].map(c=>J([c[0],c[1]],c[2])).join(' ')}"/>`+wire([686.3,331.2],4.2,[687.5,331.2],4.2,'#f06a2a',.8));
+  // сітчастий паркан майданчика
+  if(!tiny())for(const[a,b,n]of[[[684.5,326.2],[702,325.7],5],[[702,325.7],[702,336.3],3],[[702,336.3],[684.5,336.8],5],[[684.5,336.8],[684.5,326.2],3]])for(let i=0;i<n;i++){const L=(x,y,f)=>[x[0]+(y[0]-x[0])*f,x[1]+(y[1]-x[1])*f],p=L(a,b,i/n),q=L(a,b,(i+1)/n);
+    k(L(p,q,.5),`<path d="M${J(p,.1)}L${J(q,.1)}L${J(q,4)}L${J(p,4)}Z" fill="#3a474c" opacity=".13"/><path d="${[1,2,3,4].map(z=>`M${J(p,z)}L${J(q,z)}`).join('')}${[.25,.5,.75].map(f=>`M${J(L(p,q,f),.1)}L${J(L(p,q,f),4)}`).join('')}" stroke="#3a474c" stroke-width=".09" opacity=".6"/>`+pole(p,4,'#2f3b40',.3))}
+  // біла альтанка, велостійка й багаторічники біля дитячого майданчика
+  {const X=[742.6,331],w=5.6,d=3.8,c=[X,[X[0]+w,X[1]],[X[0]+w,X[1]+d],[X[0],X[1]+d]],mx=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],W=c.map((a,i)=>[a,c[(i+1)%4],i]).sort((x,y)=>deep(P(x[0]))+deep(P(x[1]))-deep(P(y[0]))-deep(P(y[1])));
+    k([745.4,332.9],W.map(([a,b,i])=>(i?[[0,1]]:[[0,.28],[.72,1]]).map(([f,g])=>{const p=mx(a,b,f),q=mx(a,b,g);return `<path d="M${J(p,.1)}L${J(q,.1)}L${J(q,2.5)}L${J(p,2.5)}Z" fill="#f4f3ee"/>`+[.5,.95,1.4,1.85,2.3].map(z=>wire(p,z,q,z,'#9aa1a2',.14)).join('')}).join('')).join('')+c.map(p=>pole(p,2.6,'#3b3231',.35)).join('')+`<polygon points="${[[X[0]-.4,X[1]-.4],[X[0]+w+.4,X[1]-.4],[X[0]+w+.4,X[1]+d+.4],[X[0]-.4,X[1]+d+.4]].map(p=>J(p,2.75)).join(' ')}" fill="#4a4341"/>`)}
+  if(!tiny())k([744.6,325],[0,1,2,3].map(i=>wire([744.4,322.6+i*1],.05,[744.4,322.6+i*1],.8,'#e9ebeb',.2)+wire([744.4,322.6+i],.8,[744.9,322.6+i],.8,'#e9ebeb',.2)).join(''));
+  // двори: темні відкатні ворота, туї, дерев'яний паркан, опора
+  for(const y of yards){const g=367.8;if(!iso)k([y.a,g],`<path d="M${J([y.a,g])}L${J([y.b,g])}" stroke="#fffdf4" stroke-width="2.4" stroke-linecap="round"/><path d="M${J([y.a,g])}L${J([y.b,g])}" stroke="#2b353b" stroke-width="1.4" stroke-linecap="round"/>`);else 
+    k([(y.a+y.b)/2,g],[y.a-.3,y.b+.3].map(u=>pole([u,g],2.6,'#b7b3a8',1)).join('')+`<polygon fill="#3b444b" points="${[[y.a,.2],[y.b,.2],[y.b,2.2],[y.a,2.2]].map(c=>J([c[0],g],c[1])).join(' ')}"/>`+Array.from({length:9},(_,i)=>y.a+(i+.5)*(y.b-y.a)/9).map(u=>wire([u,g],.3,[u,g],2.1,'#5c6870',.16)).join(''));
+    k([y.a-.2,378.4],pole([y.a-.2,378.4],8.6,'#c4c1b8',.55)+wire([y.a-.2,378.4],8.2,[y.a+1.2,378.4],8.6,'#8f979b',.3));
+    for(const f of y.f)strip(...f,1.7,['#a9a69d','#8b8880','#bdbab1']);
+    const v=y.p[2][1]-1;for(let u=y.a+.6;u<y.b+1.4;u+=1.5){const p=J([u,v]);k([u,v],`<ellipse cx="${p[0]}" cy="${p[1]-.6}" rx="1" ry=".85" fill="#7ea64f"/><circle cx="${p[0]-.3}" cy="${p[1]-1}" r=".4" fill="${u%2>1?'#e6d06a':'#d98a9c'}"/>`)}}
+  const bush=(c,z)=>{const p=J(c);k(c,`<use href="#${iso?'HG':'Ss'}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) scale(${iso?z:(z*.13).toFixed(2)})"/>`)};
+  for(const h of hedges)if(tiny()||spinning)strip(...h,2.3,['#4b8547','#3c6f3e','#68a457']);else{const[u,v,w,d]=h,n=Math.ceil(Math.max(w,d)/.8);for(let i=0;i<n;i++){const c=w>d?[u+w*(i+.5)/n,v+d/2]:[u+w/2,v+d*(i+.5)/n];if(!far(c))bush(c,1)}}
+  const lerp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],wall=(a,b,h,c,c2,gap)=>{if(!iso)return`<path d="M${J(a)}L${J(b)}" stroke="${c[0]}" stroke-width=".42" stroke-linecap="round"/>`;const n=Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/gap)),A=P(a),B=P(b),side=Math.abs(M[0]*(B[0]-A[0])+M[2]*(B[1]-A[1]))<Math.abs(M[1]*(B[0]-A[0])+M[3]*(B[1]-A[1]))?1:0;
+    let s=`<path fill="${c[side]}" d="M${J(a)}L${J(b)}L${J(b,h)}L${J(a,h)}Z"/>`;if(spinning)return s;
+    return s+`<path stroke="${c2}" stroke-width=".16" d="${gap>.5?Array.from({length:4},(_,i)=>`M${J(a,h*(i+1)/4)}L${J(b,h*(i+1)/4)}`).join(''):Array.from({length:n-1},(_,i)=>{const p=lerp(a,b,(i+1)/n);return `M${J(p,.1)}L${J(p,h)}`}).join('')}"/>`};
+  const kf=(f,s)=>{let key=deep(P(f.m0));const D=deep(P([f.m0[0]+f.n0[0],f.m0[1]+f.n0[1]]))-key;if(Math.abs(D)>.03){let lo=-1e9,hi=1e9;for(const[c,g]of f.r){const h=deep(P(c));if(g*D>0)hi=Math.min(hi,h-.02);else lo=Math.max(lo,h+.02)}key=lo<=hi?Math.max(lo,Math.min(hi,key)):(lo+hi)/2}ob.push([key-(iso?0:1e4),s])};
+  const bars=(a,b)=>{if(!iso)return`<path d="M${J(a)}L${J(b)}" stroke="#fffdf4" stroke-width="1"/><path d="M${J(a)}L${J(b)}" stroke="#2b353b" stroke-width=".5"/>`;const n=Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/.55)),X=(k,z)=>Q(...P([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]),z);let s='';for(let i=0;i<=n;i++)s+=`M${X(i/n,.25)}L${X(i/n,1.5)}`;return`<path d="M${X(0,.25)}L${X(1,.25)}M${X(0,1.5)}L${X(1,1.5)}${s}" stroke="#3a444b" stroke-width=".17" fill="none"/>`};
+  if(!tiny())for(const f of FENCE)if(!far(f.a))kf(f,f.st?wall(f.a,f.b,1.7,['#434d54','#363f45'],'#66727a',.45):wall(f.a,f.b,1.6,['#aaa79e','#8e8b83'],'#77746c',2));
+  if(!tiny())for(const f of GATES){const{g,s}=f;if(!far(g[0]))kf(f,bars(g[0],g[1])+(s?g:SATW(g)?g:[g[0],lerp(g[0],g[1],.74),g[1]]).map(p=>pole(p,2,'#a5a096',.75)).join(''));}
+  for(const L of lots)if(L.t=='Охорона'&&!far(L.p[0])){const[d,s]=house(L.p,{r:roofs[0],w:walls[0]},true);ob.push([d,s])}
+  at(58.2,350,2.2,1.8,2.4,['#e2574a','#b83c33','#f3efe6']);
+  // портал в'їзду, лавки, ліхтарі, кущі (за фото)
+  if(!iso){const a=J([50.2,364.4]),b=J([56.6,370.6]);ob.push([2e4,`<path d="M${a}L${b}" stroke="#fff" stroke-width="1.7"/><path d="M${a}L${b}" stroke="#d3262e" stroke-width="1.7" stroke-dasharray="1.7 1.7"/>`])}else{const A=[50.2,364.4],B=[56.6,370.6],p=(a,b)=>`<path d="M${J(...a)}L${J(...b)}" stroke="#fbfaf5" stroke-width="1.1" stroke-linecap="square"/>`,m=(i,z)=>J([A[0]+(B[0]-A[0])*i,A[1]+(B[1]-A[1])*i],z);
+    const face=(i0,i1,z0,z1)=>`<polygon fill="#23282b" points="${[m(i0,z0),m(i1,z0),m(i1,z1),m(i0,z1)].join(' ')}"/>`+Array.from({length:Math.round((z1-z0)/.42)-1},(_,q)=>{const z=z0+(q+1)*.42;return `<path d="M${m(i0,z)}L${m(i1,z)}" stroke="#4c5458" stroke-width=".14"/>`}).join('');
+    const a=m(0,5.55),b=m(1,5.55),fl=b[0]<a[0],s=fl?b:a,e=fl?a:b,wd=Math.hypot(e[0]-s[0],e[1]-s[1]);
+    k([53.4,367.5],face(-.1,.02,0,6.9)+face(.98,1.1,0,6.9)+face(-.1,1.1,5,6.9)+`<path fill="none" stroke="#fbfaf5" stroke-width=".55" d="M${m(-.1,0)}L${m(-.1,6.9)}L${m(1.1,6.9)}L${m(1.1,0)}M${m(.02,0)}L${m(.02,5)}L${m(.98,5)}L${m(.98,0)}"/>`+(wd>5?`<text transform="matrix(${(e[0]-s[0])/wd} ${(e[1]-s[1])/wd} 0 1 ${(s[0]+e[0])/2} ${(s[1]+e[1])/2})" text-anchor="middle" font-weight="800" font-size="1.35" textLength="${wd*.86}" lengthAdjust="spacingAndGlyphs" fill="#fff">ЗЕЛЕНИЙ БУЛЬВАР</text>`:'')+[[.07,1],[.93,-1]].map(([i,s])=>{const q=(z)=>`${m(i,z)}`;return `<path d="M${m(i,.1)}L${m(i,1.2)}" stroke="#a8252d" stroke-width="1"/><path d="M${m(i,1.2)}L${m(i,4.7)}" stroke="#fff" stroke-width=".34"/><path d="M${m(i,1.2)}L${m(i,4.7)}" stroke="#d3262e" stroke-width=".34" stroke-dasharray=".8 .8"/>`}).join(''))}
+  if(!tiny())for(const b of benches){const z=(q,h)=>q.map(c=>J(c,h)).join(' '),st=seat(b,-1.05,1.05,-.25,.38),bk=seat(b,-1.05,1.05,-.42,-.42),L=seat(b,-.75,.75,-.38,.3);
+    const s1=L.map(c=>pole(c,.5,'#7d868b',.16)).join('')+`<polygon fill="#8a5c3e" points="${z(st,.52)}"/>`+[-.04,.17].map(f=>{const e=seat(b,-1.05,1.05,f,f);return wire(e[0],.52,e[1],.52,'#5f3d28',.07)}).join('');
+    const s2=[.72,1.05].map(h=>wire(bk[0],h,bk[1],h,'#6b432c',.26)).join('')+wire(seat(b,-.75,0,-.4,0)[0],.4,seat(b,-.75,0,-.44,0)[0],1.15,'#7d868b',.13)+wire(seat(b,.75,0,-.4,0)[0],.4,seat(b,.75,0,-.44,0)[0],1.15,'#7d868b',.13);
+    k([b[0],b[1]],deep(P(bk[0]))+deep(P(bk[1]))<deep(P(st[2]))+deep(P(st[3]))?s2+s1:s1+s2)}
+  if(!tiny())k([203.7,358.9],pole([203.7,358.9],.95,'#2456a6',.7));
+  for(const[u,v,d]of lamps)k([u,v],pole([u,v],5,'#b3babd',.34)+wire([u,v],4.8,[u,v+d*1.7],5.2,'#b3babd',.2)+wire([u,v+d*1.3],5.12,[u,v+d*2.4],5.32,'#3b444a',.42));
+  if(!tiny())for(const[u,v,t,z]of shrubs){const[x,y]=J([u,v]);if(!iso){k([u,v],`<use class="tr" href="#S${t}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(z*.24).toFixed(2)})"/>`);continue}const e=(a,b,r,q,c)=>`<ellipse cx="${(x+a*z).toFixed(2)}" cy="${(y+b*z).toFixed(2)}" rx="${(r*z).toFixed(2)}" ry="${(q*z).toFixed(2)}" fill="${c}"/>`;
+    k([u,v],t=='b'?`<path d="M${x} ${y}v-.6" stroke="#5d4433" stroke-width=".3"/>`+e(0,-1.15,.85,.75,'#87463a')+e(-.2,-1.35,.55,.45,'#ad6249')
+    :t=='j'?e(.3,-.4,1.6,.7,'#2f6c4b')+e(-.5,-.65,1.05,.55,'#4a8c5f')+e(.7,-.75,.7,.4,'#5f9f6d')
+    :t=='c'?`<path d="M${x-.75*z} ${y-.2}Q${x-.6*z} ${y-2*z} ${x} ${y-3.1*z}Q${x+.6*z} ${y-2*z} ${x+.75*z} ${y-.2}Z" fill="#4b8069"/><path d="M${x-.6*z} ${y-.3}Q${x-.5*z} ${y-1.8*z} ${x-.05} ${y-2.8*z}Q${x+.05} ${y-1.5*z} ${x-.05} ${y-.2}Z" fill="#74a78b"/>`
+    :t=='p'?e(.1,-.6,1.05,.75,'#6c9250')+e(-.1,-1.05,.95,.65,'#9a3f9c')+e(.2,-1.25,.5,.35,'#c067c0')
+    :t=='y'?e(0,-.8,1.1,.95,'#d6a922')+e(-.2,-1.1,.75,.6,'#efcb45')
+    :t=='g'?e(0,-.6,1,.75,'#7f9a55')+e(-.2,-1.15,.85,.75,'#b7a08e')+e(.35,-1.3,.5,.5,'#cdb6a8')
+    :t=='s'?e(.1,-.75,1.3,1,'#5b8c40')+e(-.3,-1.05,.85,.65,'#80b058')
+    :e(.45,-.7,1.05,.85,'#7da252')+e(-.45,-.75,1.05,.9,'#8bb05b')+e(0,-1.15,.95,.7,'#a9c871')+[[-.7,-.9],[-.25,-1.45],[.3,-1.2],[.75,-.95],[0,-.8],[-.35,-.45],[.5,-.5]].map(([a,b])=>e(a,b,.17,.13,'#eef1c6')).join(''))}
+  // альтанка, огорожа парковки, банери, опора, авто
+  {const rail=(a,b)=>{for(let i=0;i<3;i++){const p=[a[0]+(b[0]-a[0])*i/3,a[1]+(b[1]-a[1])*i/3],q=[a[0]+(b[0]-a[0])*(i+1)/3,a[1]+(b[1]-a[1])*(i+1)/3];k(p,pole(p,1.1,'#3f484d',.2)+wire(p,1,q,1,'#3f484d',.2)+wire(p,.5,q,.5,'#3f484d',.14)+pole(q,1.1,'#3f484d',.2))}};rail([56.8,352.2],[61.8,354.3]);
+    k([61.6,371.2],pole([61.6,371.2],8.4,'#a9a69d',.45)+wire([60.8,371.2],8,[62.4,371.2],8,'#6f6d66',.25));k([63.2,350.6],pole([63,350.6],8.4,'#a9a69d',.4)+pole([63.7,350.9],8.4,'#a9a69d',.4)+wire([62.3,350.7],8,[64.4,350.7],8,'#6f6d66',.25));}
+  if(!tiny()&&!spinning){for(let u=494.4;u<682;u+=.85){const c=[u,axis(u)+4.5];if(!far(c))bush(c,.5)}}else for(let u=494;u<682;u+=6)if(!far([u,axis(u)])){const b=Math.min(682,u+6),n=[[u,axis(u)+4],[b,axis(b)+4]],w=[[u,axis(u)+5],[b,axis(b)+5]],m=[u+3,axis(u+3)+4.5],f=deep(P(w[0]))+deep(P(w[1]))>deep(P(n[0]))+deep(P(n[1]))?w:n;
+    k(m,(u<495||b>681?[[n[0],w[0]],[n[1],w[1]]].filter(([a])=>deep(P(a))>deep(P(m))).map(([a,c])=>`<path d="M${J(a)}L${J(c)}L${J(c,1)}L${J(a,1)}Z" fill="#4f8a45"/>`).join(''):'')+`<path d="M${J(f[0])}L${J(f[1])}L${J(f[1],1)}L${J(f[0],1)}Z" fill="#45803d"/><path d="M${J(n[0],1)}L${J(n[1],1)}L${J(w[1],1)}L${J(w[0],1)}Z" fill="#6fae5c"/>`)}
+  if(!tiny())for(let u=503;u<680;u+=22)if(!far([u,axis(u)]))k([u,axis(u)+7.8],pole([u,axis(u)+7.8],.95,'#3f474c',.4));
+  if(!tiny())k([1071.6,305.6],pole([1071.6,305.6],2.9,'#a9b0b3',.2)+(c=>`<path d="M${c[0]-.8} ${c[1]+.7}L${c[0]+.8} ${c[1]+.7}L${c[0]} ${c[1]-.75}Z" fill="#fff" stroke="#cf3a35" stroke-width=".3" stroke-linejoin="round"/>`)(J([1071.6,305.6],3.2)));
+  for(const[u,v]of[[334.6,336.2],[833.2,307.4]]){at(u,v,3.6,2.4,2.3,['#efede4','#cfcdc3','#dcdad0']);}
+  if(!tiny())for(const[u,v]of[[831.2,311.6],[833,311.8],[834.8,311.7],[836.6,311.6],[838.4,311.5]]){const[x,y]=J([u,v]);k([u,v],`<ellipse cx="${x}" cy="${y-1.1}" rx=".75" ry="1.25" fill="#6d8a3f"/><ellipse cx="${x-.2}" cy="${y-1.4}" rx=".4" ry=".7" fill="#94ad58"/>`)}
+  // малі майданчики: гірка та гойдалка
+  for(const l of lots)if(l.m){const[u,v]=l.m,q=(a,b)=>[u+a,v+b];
+    if(u>150){const S=[[-1.3,-1.1],[1.3,-1.1],[1.3,1.1],[-1.3,1.1]].map(([a,b])=>q(a-2,b)),up=z=>S.map(c=>J(c,z)).join(' ');
+      k(q(-2,0),S.map(c=>pole(c,4.2,'#2f8f8c',.55)).join('')+`<polygon fill="#5cada8" points="${up(1.9)}"/>`+[0,1,2,3].map(i=>[2.5,3.1].map(z=>wire(S[i],z,S[(i+1)%4],z,'#3d9d99',.3)).join('')).join('')+`<polygon fill="#7b4c3c" points="${up(4.3)}"/>`+wire(q(-.7,.5),1.9,q(1.6,.5),.1,'#8a6448',1.1));continue}
+    if(u<150){const tower=(du,z,c,w)=>{const S=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>q(du+a,b)),W=S.map((a,i)=>[a,S[(i+1)%4],i]).sort((x,y)=>deep(P(x[0]))+deep(P(x[1]))-deep(P(y[0]))-deep(P(y[1]))),f=(a,b,z0,z1,c)=>`<path d="M${J(a,z0)}L${J(b,z0)}L${J(b,z1)}L${J(a,z1)}Z" fill="${c}"/>`,r=[q(du,-1.25),q(du,1.25)],e=[[q(du-1.25,-1.25),q(du-1.25,1.25)],[q(du+1.25,-1.25),q(du+1.25,1.25)]].sort((x,y)=>deep(P(x[0]))-deep(P(y[0])));
+        return W.map(([a,b,i])=>i%2?f(a,b,0,z-.2,w[1])+[.2,.4,.6,.8].map(t=>wire(lerp(a,b,t),.1,lerp(a,b,t),z-.3,w[2],.12)).join(''):f(a,b,1.45,1.75,c)+f(a,b,1.75,2.6,w[0])+pole(a,z,c,.3)+pole(b,z,c,.3)+`<path d="M${J(a,z)}L${J(b,z)}L${J(lerp(a,b,.5),z+1)}Z" fill="${w[1]}"/>`).join('')+e.map(([a,b],i)=>`<path d="M${J(a,z-.1)}L${J(b,z-.1)}L${J(r[1],z+1.05)}L${J(r[0],z+1.05)}Z" fill="${i?'#a97242':'#8a5a33'}"/>`).join('')},B=['#c08a55','#9d6a3d','#7d5230'];
+      k(q(-4.4,0),wire(q(-5.4,0),1.7,q(-7,.6),.15,'#d6402f',1)+tower(-4.4,2.9,'#8a5a33',B));k(q(-1.4,0),tower(-1.4,3.6,'#7fae3e',B));
+      k(q(1.4,0),`<path d="M${J(q(-.4,.9),1.6)}L${J(q(3.4,.9),1.6)}L${J(q(3.4,.9),2.5)}L${J(q(-.4,.9),2.5)}Z" fill="#b57d48"/>`+[0,1,2,3,4].map(i=>wire(q(-.2+i*.85,.9),1.6,q(-.2+i*.85,1.5),.1,'#e0bd3c',.13)).join('')+[.45,.85,1.25].map(z=>wire(q(-.2,1.5-z*.37),z,q(3.2,1.5-z*.37),z,'#e0bd3c',.11)).join(''));
+      k(q(4.4,0),tower(4.4,3.6,'#d9a032',B));continue}
+    k(q(-3,0),[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>pole(q(-4+a,b),3.4,'#1f7f8a',.7)).join('')+`<polygon fill="#e4572e" points="${[[-1.2,-1.2],[1.2,-1.2],[1.2,1.2],[-1.2,1.2]].map(([a,b])=>J(q(-4+a,b),3.4)).join(' ')}"/>`+wire(q(-2.8,0),2.4,q(.2,0),.2,'#2fa8c4',1.3));
+    k(q(4,0),wire(q(3.6,-1.8),0,q(4,-1.5),3.2,'#d6503a',.6)+wire(q(3.6,1.8),0,q(4,1.5),3.2,'#d6503a',.6)+wire(q(4,-1.5),3.2,q(4,1.5),3.2,'#d6503a',.7)+wire(q(4,0),3.2,q(4,0),.9,'#33474d',.35)+wire(q(3.4,0),.9,q(4.6,0),.9,'#1f7f8a',.8))}
+  tag([57,367],2.8,'Шлагбаум',null,'style="fill:#a8322c"',tall?[-27,-25]:[-26,7]);
+  tag([1062,58],13,'Сквер',null,'style="fill:#3c7550"');
+  lots.forEach((l,i)=>{if(l.g){tag(mid(l.p),l.z||8.5,l.g,i,`style="fill:${TC(l)}"`,(tall?l.oy:l.ox)||[0,0])}else if(l.t){const c=mid(l.p);tag(l.t[0]=='Б'?[c[0]-4,c[1]]:c,l.t[0]=='Ц'&&!tall?22:11,l.t[0]=='Ц'?'Продаж':l.t[0]=='Д'?'Дитячий':'Баскетбол',i,`style="fill:${TC(l)}"`)}});
+  ob.sort((a,b)=>a[0]-b[0]);
+  const tiles=(()=>{let s='';for(let i=0;i<14;i++)for(let j=0;j<9;j++){const u=721+i*20.5/14,v=323.5+j*13/9;s+=`<polygon fill="${['#a96b69','#7d9583','#c2a878'][(i+j*2)%3]}" points="${pts([[u,v],[u+1.47,v],[u+1.47,v+1.45],[u,v+1.45]])}"/>`}return s})();
+  // розмітка баскетбольного майданчика
+  const C=c=>P(c).join(),arcs=(rr,s)=>pts(Array.from({length:17},(_,i)=>{const q=(-90+i*11.25)*Math.PI/180;return[s+rr*Math.cos(q),331.25+rr*Math.sin(q)]})),court=`<polygon points="${pts([[685.2,326.9],[701.3,326.4],[701.3,335.6],[685.2,336.1]])}" fill="#3f7f63"/><polygon points="${pts([[685.2,329],[690.4,329],[690.4,333.5],[685.2,333.5]])}" fill="#f07a35"/><g fill="none" stroke="#fff" stroke-width=".26"><polyline points="${pts([[685.2,329],[690.4,329],[690.4,333.5],[685.2,333.5]])}"/><polyline points="${arcs(1.8,690.4)}"/><polyline points="${arcs(4.1,689.2)}"/></g>`;
+  const n=[1165,30],N=[-Math.sin(57.5*Math.PI/180),-Math.cos(57.5*Math.PI/180)],e=[n[0]+N[0]*22,n[1]+N[1]*22],s1=[n[0]-N[1]*5,n[1]+N[0]*5],s2=[n[0]+N[1]*5,n[1]-N[0]*5];
+  const nt=J([e[0]+N[0]*8,e[1]+N[1]*8]);
+  return `<g transform="matrix(${M.join(' ')} 0 0)">${flat}${tiles}${court}<g class="pv">${GATES.map(({g,n,st})=>`<polygon points="${pts([g[0],g[1],[g[1][0]+n[0]*(st+.8),g[1][1]+n[1]*(st+.8)],[g[0][0]+n[0]*(st+.8),g[0][1]+n[1]*(st+.8)]])}"/>`).join('')}${GATES.map(G=>G.pv?`<polygon points="${pts(G.pv)}"/>`:'').join('')}</g><g fill="#1c3226" opacity=".27">${sh}</g>${streets.map(along).join('')}<path d="M${C(e)}L${C(s1)}L${C(s2)}Z" fill="#17302a"/></g>
+  <g pointer-events="visiblePainted">${ob.map(o=>o[1]).join('')}</g>
+  ${zones.map(z=>{const c=J([z[1],z[2]]);return `<text class="big" font-size="13" x="${c[0]}" y="${c[1]}">${z[0]}</text>`}).join('')}<text class="big" font-size="8" style="fill:#17302a" x="${nt[0]}" y="${nt[1]}">Пн</text>${tags}`;
+}
+function mark(){svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));if(sel>=0)svg.querySelectorAll(`[data-i="${sel}"]`).forEach(e=>e.classList.add('on'))}
+const size=()=>[svg.clientWidth||1,svg.clientHeight||1];
+let raf;function put(){cancelAnimationFrame(raf);raf=requestAnimationFrame(place)}
+function place(){const[w,h]=size();svg.style.setProperty('--ts',Math.min(.92,Math.max(.2,(tall?2.75:2.45)/view.k)).toFixed(3));svg.style.setProperty('--to',Math.max(0,Math.min(1,2-view.k/3.4)).toFixed(3));svg.classList.toggle('far',view.k<2.6);svg.classList.toggle('mid',view.k<4.2||spinning);frame();svg.setAttribute('viewBox',[view.x-w/view.k/2,view.y-h/view.k/2,w/view.k,h/view.k].join(' '))}
+const fitK=()=>{const[w,h]=size();return Math.min(w/box[2],h/box[3])*.98};
+function fit(){view={x:box[0]+box[2]/2,y:box[1]+box[3]/2,k:fitK()};put()}
+function clamp(){view.k=Math.max(fitK(),Math.min(16,view.k));view.x=Math.max(box[0],Math.min(box[0]+box[2],view.x));view.y=Math.max(box[1],Math.min(box[1]+box[3],view.y))}
+function zoom(f,px,py){const[w,h]=size(),dx=(px??w/2)-w/2,dy=(py??h/2)-h/2,o=view.k;view.k=Math.max(fitK(),Math.min(16,o*f));view.x+=dx/o-dx/view.k;view.y+=dy/o-dy/view.k;clamp();put()}
+// мінікарта: рамка показує, що зараз на екрані
+const back=(x,y)=>{const D=M[0]*M[3]-M[1]*M[2],a=(M[3]*x-M[2]*y)/D,b=(M[0]*y-M[1]*x)/D;return[a*Math.cos(rot)+b*Math.sin(rot),b*Math.cos(rot)-a*Math.sin(rot)]};
+const mini=$('mini');mini.innerHTML=roads.map(([w,l])=>`<polyline points="${l.map(c=>c.join()).join(' ')}" fill="none" stroke="#d9d3c2" stroke-width="9"/>`).join('')+lots.filter(l=>!l.t).map(l=>`<polygon points="${l.p.map(c=>c.join()).join(' ')}" fill="${l.ph=='5'?'#5f9f86':l.ph=='6'?'#cda654':'#86a65c'}" stroke="#fffdf6" stroke-width="2"/>`).join('')+'<polygon id="fr" fill="#d6127e22" stroke="#d6127e" stroke-width="6" stroke-linejoin="round"/>';
+function frame(){const[w,h]=size(),a=w/view.k/2,b=h/view.k/2;document.getElementById('fr').setAttribute('points',[[-a,-b],[a,-b],[a,b],[-a,b]].map(([x,y])=>back(view.x+x,view.y+y).map(n=>n.toFixed()).join()).join(' '))}
+const jump=e=>{const m=mini.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m),c=J([q.x,q.y]);view.x=c[0];view.y=c[1];if(view.k<fitK()*1.3)view.k=2.6;clamp();put()};
+mini.onpointerdown=e=>{mini.setPointerCapture(e.pointerId);jump(e)};mini.onpointermove=e=>{if(e.buttons)jump(e)};
+document.querySelectorAll('#nav [data-z]').forEach(b=>b.onclick=()=>{const c=lots.filter(l=>l.ph==b.dataset.z&&!l.t).flatMap(l=>l.p).map(p=>J(p)),X=c.map(p=>p[0]),Y=c.map(p=>p[1]),x=Math.min(...X),y=Math.min(...Y),W=Math.max(...X)-x,H=Math.max(...Y)-y,[w,h]=size();view={x:x+W/2,y:y+H/2,k:Math.min(w/(W+20),(h-70)/(H+20))};clamp();put()});
+function panel(on){if(on)$('pick').hidden=true;$('key').hidden=!on;$('lay').setAttribute('aria-expanded',on)}
+$('lay').onclick=()=>{const on=$('key').hidden;if(on&&!$('card').hidden)hide();panel(on)};
+document.querySelectorAll('#key input').forEach(i=>i.onchange=()=>svg.classList.toggle('no-'+i.dataset.l,!i.checked));
+function start(){const c=J(tall?[150,328]:[172,342]);view={x:c[0],y:c[1],k:Math.max(fitK(),svg.clientWidth/(tall?190:330))};clamp();put()}
+function layout(first){const[w,h]=size(),t=h>w*.95;if(t!==tall){tall=t;rot=base=t?Math.PI/2:0;draw();needle();sel>=0?go(sel):start()}else{clamp();put()}}
+// поштові адреси з табличок на вулиці Зелений бульвар; кілька адрес = одна табличка на спільних воротах
+const ADDR={'13·14':['10'],15:['8','8А'],16:['8','8А'],9:['12','12А','14','14А'],10:['12','12А','14','14А'],11:['12','12А','14','14А'],12:['12','12А','14','14А'],8:['16'],7:['16А'],5:['18'],6:['18А'],25:['15'],26:['17'],27:['19'],28:['21'],169:['50']};
+const PROJ={43:'Оскар',46:'Оскар',64:'Оскар',138:'Оскар',169:'Кембридж',211:'Кембридж',19:'Престиж',22:'Престиж',23:'Престиж',139:'Престиж',24:'Тріумф',25:'Елегант',26:'Релакс',27:'Брайт',28:'Елегант'};
+let HS={};const STREETS=['вул. Зелений бульвар','вул. Приозерна','пров. Приозерний','вул. Подільська',''],hs=l=>l&&l.n&&!l.t&&HS[keyOf(l)]||null,addr=l=>{const h=hs(l);return h&&h.no?[String(h.no)]:l.ph=='a'&&ADDR[l.n]||[]};
+fetch('houses.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{if(d&&typeof d=='object'){HS=d;if(sel>=0&&!$('card').hidden&&$('af').hidden)show(sel)}}).catch(()=>{});
+function show(i){sel=i;mk=null;mark();putMarks();const l=lots[i],s=l.n.split('·').length;
+  $('t').textContent=l.t?l.t:!l.n?'Ділянка без номера':(s>1?'Ділянки № ':'Ділянка № ')+l.n.replaceAll('·',', ')+(l.ph!='a'?` · ${l.ph=='5'?'5-та':'6-та'} черга`:'');
+  $('d').textContent=(addr(l).length?(addr(l).length>1?'Адреси на воротах: ':'Адреса: ')+(hs(l)&&hs(l).no?STREETS[hs(l).st]||'':'вул. Зелений бульвар').replace(/(.)$/,'$1, ')+addr(l).join(', ')+'. ':'')+(l.a?`${l.a} м² за генпланом. `:'')+(s>1?'Об’єднані одним парканом. ':'')+(l.ph=='6'?(l.m2?`Готовий будинок ${l.m2} м², ${l.m2>=120?'2 поверхи':'1 поверх'}. Місце на ділянці умовне. `:l.h?'Номер із генплану. Будинок уже збудовано, його контур на карті умовний. ':'Номер із генплану, на супутнику ще не збудовано. '):'')+(l.b?'На супутнику ще будується. ':'')+(l.ph=='5'&&l.n=='29'?'Готовий будинок «Прага», місце на ділянці умовне. ':l.ph=='5'&&l.n=='32'?'Готовий будинок «Варшава», місце на ділянці умовне. ':'')+(l.ph=='a'&&pools.some(p=>p.n==l.n)?'Є басейн. ':'')+(l.ph=='a'&&LUX[l.n]?'Дуплекс, проєкт «Ф’южн», 138 м². ':'')+(l.ph=='a'&&l.n=='225'?'Одноповерховий будинок. ':'')+(l.ph=='a'&&(l.n=='88'||+l.n>=146&&+l.n<=158)?'Одноповерховий, схожий на проєкт «Прага». ':l.ph=='a'&&(PROJ[l.n]||DR[l.n]?.P)?`Схожий на проєкт «${PROJ[l.n]||DR[l.n].P}». `:'')+(l.t?l.e||'Спільна територія біля бульвару.':l.ph=='6'?'':why[l.k]);
+  {const h=hs(l);if(h&&PROJS[h.pr])$('d').textContent=$('d').textContent.replace(/(Одноповерховий, с|С)хожий на проєкт «[^»]+»\. /,'')+' '+prName(h.pr).replace(/^./,c=>c.toUpperCase())+', за даними власника.'}
+  offer(l);$('card').hidden=false;panel(false)}
+// ---------- дані від сусідів
+// Гості за посиланням не можуть писати в спільну карту, тому все їде в самому посиланні з чату:
+// d- будинок, g- свято, p- проблема, v- вирішено. Кілька записів розділяє «--». Приймаємо лише відомі коди й числа.
+// головна адреса карти — сайт на GitHub; копії деінде теж дають посилання на нього
+const LINK=location.hostname.endsWith('github.io')?location.origin+location.pathname.replace(/index\.html$/,'')+'#':'https://shaad-art.github.io/zelenyi-bulvar/#';
+// ---------- спільний сервер: таблиця в Google з невеликим скриптом. Порожня адреса = лише посилання через чат
+const API='https://script.google.com/macros/s/AKfycbxtyin9xEHYWcJdvdjAHjeBf-sub_f9qlgggzqRjM8Hi-R2HqmhlV-cuR5gl6rQJX4/exec';
+const post=async o=>{if(!API)return null;try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});return await r.json()}catch(e){return null}};
+// ключ позначки знає лише той, хто її поставив: з ним можна дописати коментар
+let SV=1,keys={};try{keys=JSON.parse(localStorage.getItem('zb-keys')||'{}')||{}}catch(e){}
+const kId=m=>`${m.k}:${Math.round(m.u)}:${Math.round(m.v)}`,newKey=m=>{const t=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>(x%36).toString(36)).join('');keys=Object.fromEntries([...Object.entries(keys),[kId(m),t]].slice(-40));try{localStorage.setItem('zb-keys',JSON.stringify(keys))}catch(e){}return t};
+// дані про будинки, які сервер ще не прийняв: надсилаємо, щойно він відповість
+let out={};try{out=JSON.parse(localStorage.getItem('zb-out')||'{}')||{}}catch(e){}
+const keepOut=()=>{try{localStorage.setItem('zb-out',JSON.stringify(out))}catch(e){}};
+async function flush(){for(const k of Object.keys(out).slice(0,10)){const o=out[k],r=await post(o);if(!r||!r.ok)return;if(out[k]==o)delete out[k];keepOut();if(sel>=0&&keyOf(lots[sel])==k&&!$('af').hidden)sentOk()}
+  for(const m of DB.p.filter(m=>m.q&&!m.srv)){delete m.q;await send(m)}}
+const pend={},gone=[],same=(a,b)=>a.k==b.k&&Math.hypot(a.u-b.u,a.v-b.v)<1.5;
+// найближча ділянка з номером: сервер сам складе з неї текст для сповіщення
+const spotKey=(u,v)=>{const l=lots.find(l=>l.n&&!l.t&&inside([u,v],l.p));if(l)return[keyOf(l),1];let b=60,n;for(const q of lots)if(q.n&&!q.t){const d=Math.min(...q.p.map((a,i)=>dist([u,v],a,q.p[(i+1)%q.p.length])));if(d<b){b=d;n=q}}return[n?keyOf(n):'',0]};
+const send=m=>{const[key,ins]=spotKey(m.u,m.v);const t=newKey(m);return m.wait=post({a:'mark',k:m.k,u:Math.round(m.u),v:Math.round(m.v),key,in:ins,t,c:m.c}).then(r=>{if(!r||!r.ok){m.q=1;keep()}else{m.srv=1;keep();if(DB.p[mk]==m&&!$('shr').hidden)$('shm').textContent='Позначку вже бачать усі, хто відкриє карту.'+(r.tg?' Сповіщення надіслано в Телеграм.':'')+' За бажання надішліть посилання ще й у чат.'}return r})};
+// веночки, повішені до появи сервера, один раз переносимо на спільну карту
+async function move1(){let old;try{if(localStorage.getItem('zb-moved'))return;old=EVT?(DB.h[EVT]||[]).slice(0,10):[]}catch(e){return}
+  let ok=1;for(const k of old){pend[EVT+':'+k]={on:true,t:Date.now()};const r=await post({a:'party',ev:EVT,key:k,on:true});if(!r||!r.ok)ok=0}
+  if(ok)try{localStorage.setItem('zb-moved','1')}catch(e){}}
+async function pull(){if(!API||document.hidden||mv)return;await move1();let d;try{d=await(await fetch(API)).json()}catch(e){return}if(!d||!d.ok||mv)return;SV=+d.ver||1;
+  const open=mk!=null?DB.p[mk]:null,srv=(Array.isArray(d.p)?d.p:[]).filter(m=>PT[m.k]&&Number.isFinite(+m.u)&&Number.isFinite(+m.v)&&Number.isFinite(+m.at)&&!gone.some(g=>Date.now()-g.t<60000&&same(g,m))).slice(-300).map(m=>({k:m.k,u:+m.u,v:+m.v,at:+m.at,srv:1,...(typeof m.c=='string'&&m.c?{c:m.c.slice(0,140)}:{})}));
+  DB.p=[...DB.p.filter(m=>!m.srv&&alive(m)&&!srv.some(o=>o.k==m.k&&Math.hypot(o.u-m.u,o.v-m.v)<1.5)),...srv];
+  if(open){const i=DB.p.findIndex(m=>m.k==open.k&&Math.hypot(m.u-open.u,m.v-open.v)<1.5);mk=i<0?null:i;const m=DB.p[i];if(m&&m.c&&sel<0&&!$('card').hidden&&$('nf').hidden){$('own').hidden=false;$('own').textContent=`Коментар: «${m.c}»`}}
+  const now=Date.now();for(const e in EV){const got=(d.h&&Array.isArray(d.h[e])?d.h[e]:[]).filter(k=>byKey(k)>=0),mineOn=Object.keys(pend).filter(x=>x.startsWith(e+':')&&now-pend[x].t<90000);
+   let a=new Set(got);for(const x of mineOn){const k=x.slice(e.length+1);pend[x].on?a.add(k):a.delete(k)}DB.h[e]=[...a].slice(0,300)}
+  keep();putMarks();look3();if(sel>=0&&!$('card').hidden&&$('af').hidden&&$('shr').hidden)offer(lots[sel]);flush()}
+if(API){setTimeout(pull,1500);setInterval(pull,60000);document.addEventListener('visibilitychange',pull)}
+// номери проєктів зашиті в посилання з чату: нові лише дописуємо в кінець
+const PROJS=['Ф’южн','Люкс','Прага','Варшава','Мюнхен','Барселона','Женева','Кембридж','Мілан','Монако','Амстердам','Лісабон','Престиж','Тріумф','Елегант','Релакс','Брайт','Оскар','Індивідуальний проєкт','Мала Прага','Марсель','Сонячний','Форвард','Ніцца','Лакі','Грецький','Спарк','Котедж 90','Котедж 116','Котедж 120','Котедж 160','Котедж 200','Арго'];
+const prName=i=>i==18?'індивідуальний проєкт':`проєкт «${PROJS[i]}»`;
+const LET={А:'a',Б:'b',В:'v',Г:'h',Д:'d',Е:'e'},UN=Object.fromEntries(Object.entries(LET).map(e=>e.reverse()));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
+const keyOf=l=>({a:'a',5:'b',6:'c'})[l.ph]+l.n.split('·')[0],byKey=k=>{const m=/^([abc])(\d{1,3})$/.exec(k);if(!m)return-1;const ph={a:'a',b:'5',c:'6'}[m[1]];return lots.findIndex(l=>l.ph==ph&&l.n&&l.n.split('·').includes(m[2]))};
+const name=l=>(l.t||(l.n?`Ділянка № ${l.n.replaceAll('·',', ')}`:'Ділянка без номера')+(l.ph=='5'?', 5-та черга':l.ph=='6'?', 6-та черга':''));
+let mine={},DB={h:{},p:[]};
+try{mine=JSON.parse(localStorage.getItem('zb-own')||'{}')||{}}catch(e){}
+const keep=()=>{try{localStorage.setItem('zb-own',JSON.stringify(mine));localStorage.setItem('zb-marks',JSON.stringify(DB,(k,v)=>k=='wait'?undefined:v))}catch(e){}};
+// давні записи мали лише адресу рядком
+const ownOf=l=>{const o=l&&l.n&&mine[l.ph+l.n];return o?typeof o=='string'?{ad:o}:o:null};
+const own=l=>{const o=ownOf(l);$('own').hidden=!o;$('own').textContent=o?`Від сусідів: ${[o.ad,o.pr!=null&&`${prName(o.pr)}`].filter(Boolean).join(', ')}. Видно лише на цьому пристрої, поки не перевірено.`:''};
+
+// ---------- що може статися: назва, колір, малюнок, підказка, скільки днів тримати
+const RED='#c22f27',BLUE='#2a6fa3',AMB='#b86a14',GRN='#3c7550',VIO='#6d4a8c';
+var PT={fire:['Пожежа',RED,'M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-6 1-10z','Спершу телефонуйте 101 або 112, а вже потім пишіть у чат.',1],
+gas:['Запах газу',RED,'M4 9h10a3 3 0 1 0-3-3M4 13h14a3 3 0 1 1-3 3M4 17h6','Вийдіть надвір, не вмикайте світло й телефонуйте 104 або 112.',1],
+item:['Підозрілий предмет',RED,'M12 4l9 16H3zM12 10v4.5M12 17v.2','Не торкайтеся, відійдіть якомога далі й телефонуйте 101, 102 або 112.',2],
+help:['Потрібна допомога',RED,'M12 20S4 15 4 9.5a4 4 0 0 1 8-1.5a4 4 0 0 1 8 1.5C20 15 12 20 12 20z','Якщо є загроза життю, спершу телефонуйте 103 або 112.',1],
+flood:['Затоплення',BLUE,'M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0','Якщо вода біля електрики, вимкніть світло на щитку.',5],
+water:['Немає води',BLUE,'M12 4c4 5 5 7 5 10a5 5 0 0 1-10 0c0-3 1-5 5-10zM4 4l16 16','',3],
+power:['Немає світла',AMB,'M13 3L6 13h5l-1 8 8-11h-6z','',3],
+wires:['Обірваний дріт',RED,'M3 7c6 0 6 5 9 5M21 17c-6 0-6-5-9-5M12 5v3M12 16v3M7 15l-2 2M17 9l2-2','Не підходьте ближче ніж на 8 метрів і телефонуйте 112.',3],
+sewer:['Каналізація',BLUE,'M4 8h16M6 8v11h12V8M10 12v4M14 12v4','',7],
+net:['Немає інтернету',VIO,'M4 10a12 12 0 0 1 16 0M7 14a7 7 0 0 1 10 0M12 18v.2','',3],
+lamp:['Не світить ліхтар',AMB,'M8 20h8M12 20V10M6 10a6 5 0 0 1 12 0z','',21],
+road:['Яма на дорозі',AMB,'M3 9h5l2 6h4l2-6h5','',30],
+ice:['Ожеледь, сніг',BLUE,'M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9','',4],
+tree:['Повалене дерево',GRN,'M12 21v-5M12 3l6 7h-3l4 6H5l4-6H6z','',7],
+gate:['Ворота, шлагбаум',AMB,'M5 21V7M5 11h16M10 11v3M15 11v3','',7],
+car:['Заважає авто',VIO,'M4 16v-4l2-5h12l2 5v4zM7 19v-3M17 19v-3M4 12h16','',1],
+trash:['Сміття',GRN,'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13','',7],
+work:['Ремонтні роботи',AMB,'M4 20l8-8M13 4a5 5 0 0 0 7 7l-4 4-7-7z','',14],
+dog:['Собака без нагляду',AMB,'M12 12c3 0 5 3 5 5s-2 2-5 2-5 0-5-2 2-5 5-5zM6 10v.2M10 6v.2M14 6v.2M18 10v.2','',2],
+lost:['Загубилась тварина',VIO,'M10 4a6 6 0 1 1 0 12a6 6 0 0 1 0-12M15 15l5 5','',14],
+found:['Знахідка',GRN,'M5 9h14v11H5zM5 13h14M9 9V6a3 3 0 0 1 6 0v3','',14],
+other:['Інше',VIO,'M12 5v8M12 18v.2','',7]};
+try{const d=JSON.parse(localStorage.getItem('zb-marks')||'{}');if(d.h)DB.h=d.h;if(Array.isArray(d.p))DB.p=d.p.filter(m=>PT[m.k])}catch(e){}
+const GROUPS=[['Негайно',['fire','gas','wires','item','help']],['Мережі',['power','water','flood','sewer','net','lamp']],['Дорога й двір',['car','gate','ice','road','tree','trash','work']],['Сусідські справи',['dog','lost','found','other']]];
+// малюнки: центр 0,0
+const pinArt=k=>`<path d="M0 11C-3 6-8.5 3-8.5-2.5a8.5 8.5 0 0 1 17 0C8.5 3 3 6 0 11z" fill="${PT[k][1]}" stroke="#fff" stroke-width="1.3"/><path d="${PT[k][2]}" transform="translate(-6 -8.7) scale(.5)" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`;
+const EVART={helovin:'<path d="M-.5-6c0-2 .5-3.2 2.2-3.6l.7 1.4C1.3-7.7 1.2-7 1.3-6z" fill="#5d7a35"/><ellipse cx="-4.2" cy=".6" rx="4.3" ry="6" fill="#d9691d"/><ellipse cx="4.2" cy=".6" rx="4.3" ry="6" fill="#cf5f17"/><ellipse cy=".6" rx="4.4" ry="6.5" fill="#ef8427"/><path d="M-5-.4l1.7-2.8L-1.4-.4zM5-.4L3.3-3.2 1.4-.4zM-5.4 2.2l1.7.9 1.2-1 1.3 1.2L0 2.2l1.2 1.1 1.3-1.2 1.2 1 1.7-.9C4.6 5 2.6 6 0 6s-4.6-1-5.4-3.8z" fill="#4a1f08"/>',
+mykolai:'<path d="M-6.5 7.5C-8.5 3-6-1.5-3-3.5h6C6-1.5 8.5 3 6.5 7.5 3 8.8-3 8.8-6.5 7.5z" fill="#b8322c"/><path d="M-5 6.3C-6.3 3-4.5-.5-2.3-2.5" fill="none" stroke="#e0685c" stroke-width="1.3" stroke-linecap="round"/><path d="M-3.6-3.5C-5-6-4-7.5-2.6-7c.8.3 1.3 0 2.6-.8C1.3-7 1.8-6.7 2.6-7 4-7.5 5-6 3.6-3.5z" fill="#d1453c"/><path d="M-4-3.4h8" stroke="#f0c04a" stroke-width="1.9" stroke-linecap="round"/><path d="M0 0l1 2.1 2.3.3-1.7 1.6.4 2.3L0 5.2l-2 1.1.4-2.3L-3.3 2.4l2.3-.3z" fill="#f0c04a"/>',
+rizdvo:'<circle r="6" fill="none" stroke="#235a3d" stroke-width="4.6"/><circle r="6" fill="none" stroke="#3f8558" stroke-width="3.6" stroke-dasharray="1.7 1.2"/><circle r="6.9" fill="none" stroke="#6bab74" stroke-width="1" stroke-dasharray="1 2.6"/>'+[[-5.6,-2.5],[-1.8,-6],[3.4,-5.1],[6,-.4],[-5.4,3.3]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.15" fill="#d5322b"/>`).join('')+'<path d="M0 6L-4.6 3.6V8.6zM0 6L4.6 3.6V8.6z" fill="#c9302a"/><path d="M-.5 6.5L-2.2 10.2M.5 6.5L2.2 10.2" stroke="#c9302a" stroke-width="1.6" stroke-linecap="round"/><circle cy="6" r="1.5" fill="#e85a4d"/>'};
+const pic=(s,z=24)=>`<svg viewBox="-11.5 -12 23 24" width="${z}" height="${z}" aria-hidden="true">${s}</svg>`;
+
+// ---------- показ на карті
+var mk=null,aim=null,mhit;
+// спільна позначка висить, доки її не знімуть; строк має лише копія на цьому пристрої (з посилання, без зв'язку)
+const alive=m=>!!m.srv||Date.now()-m.at<PT[m.k][4]*864e5;
+const homes=()=>(DB.h[EVT]||[]).map(byKey).filter(i=>i>=0);
+const spot=l=>l.h&&!l.b&&!l.s1?[mid(l.h[0]),l.ph=='6'&&!(l.m2>=120)?8.5:11.5]:[mid(l.p),0];
+function putMarks(){const g=svg.querySelector('#mk');if(!g)return;let s='';
+  if(EVT)for(const i of homes()){const[c,z]=spot(lots[i]),p=J(c,z);s+=`<g data-i="${i}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><g style="transform:scale(var(--ts))"><g transform="translate(0 -12.5) scale(.86)"><circle r="10.5" fill="#fffdf6" stroke="#1b322a" stroke-opacity=".25" stroke-width=".6"/>${EVART[EVT]}</g></g></g>`}
+  DB.p.forEach((m,i)=>{if(!alive(m))return;const p=J([m.u,m.v]);s+=`<g data-m="${i}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><g style="transform:scale(var(--ts))"><g transform="scale(${mk==i?1.65:1.35}) translate(0 -11)">${pinArt(m.k)}</g></g></g>`});
+  g.innerHTML=s;const n=homes().length;$('evt').hidden=!EVT;if(EVT)$('evt').innerHTML=pic(EVART[EVT],28)+`<span>${EV[EVT].t}${n?`: ${n} ${n%10==1&&n%100!=11?'будинок':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'будинки':'будинків'}`:''}</span>`}
+// ---------- картка
+const btn=(t,f,c='')=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=f;$('acts').append(b);return b};
+let shareText='';const share=(m,t,o)=>{shareText=t;shared=o||null;$('shm').textContent=m;$('shr').hidden=false;$('shc').textContent='Скопіювати для чату';$('shr').scrollIntoView({block:'nearest'})};
+const clip=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
+let shared=null;$('shc').onclick=async()=>{if(shared){shared.sent=[Math.round(shared.u)+100,Math.round(shared.v)+100];keep()}if(await clip(shareText))$('shc').textContent='Скопійовано, вставте в чат';else $('shm').textContent='Скопіюйте вручну: '+shareText};
+function offer(l){own(l);$('nf').hidden=$('af').hidden=$('shr').hidden=true;$('acts').replaceChildren();if(!l)return;
+  if(l.n&&!l.t){btn(ownOf(l)||addr(l).length?'Виправити дані про будинок':'Додати номер і проєкт',form,'go');
+    if(EVT){const k=keyOf(l),on=(DB.h[EVT]||[]).includes(k);btn(on?EV[EVT].off:EV[EVT].on,()=>{const a=(DB.h[EVT]||[]).filter(x=>x!=k);if(!on)a.push(k);DB.h[EVT]=a;keep();putMarks();look3();offer(l);pend[EVT+':'+k]={on:!on,t:Date.now()};const pr=post({a:'party',ev:EVT,key:k,on:!on});if(!on){shareEv(l);pr.then(r=>{if(r&&r.ok&&!$('shr').hidden)$('shm').textContent='Ваш будинок уже видно всім на карті. За бажання надішліть посилання ще й у чат.'})}})}}
+  btn('Є проблема',choose)}
+const evCode=()=>['g',EVT,...(DB.h[EVT]||[]).slice(0,60)].join('-');
+const shareEv=l=>share('Поки це бачите лише ви. Надішліть посилання в чат: хто його відкриє, побачить ваш будинок і всі, що вже є на вашій карті.',`${name(l)}: ${EV[EVT].say}! Карта будинків: ${LINK}${evCode()}`);
+$('evt').onclick=()=>{sel=-1;mk=null;mark();offer(null);$('t').textContent=EV[EVT].t;$('d').textContent=EV[EVT].how+' Щоб долучитися, натисніть на свій будинок на карті.';$('card').hidden=false;panel(false);if(homes().length)share('Скільки будинків зібралося на вашій карті, стільки побачать інші.',`${EV[EVT].t}: будинки, де чекають на дітей. ${LINK}${evCode()}`)};
+// номер і проєкт будинку
+{const op=i=>`<option value="${i}">${PROJS[i]}</option>`,gr=(t,L)=>`<optgroup label="${t}">${L.map(op).join('')}</optgroup>`;
+ $('pr').innerHTML='<option value="">Проєкт будинку: не знаю</option>'+gr('Будують зараз',[19,2,10,7,6,3,5,9])+gr('6-та черга',[27,28,29,30,31])+gr('Раніші проєкти',[16,25,14,24,11,1,20,8,4,23,32,17,12,15,21,26,13,22,0])+op(18)}
+function form(){const l=lots[sel],o=ownOf(l)||{};$('af').hidden=false;$('acts').replaceChildren();$('shr').hidden=true;$('no').value=o.no||'';$('st').selectedIndex=o.st||0;$('pr').value=o.pr??'';$('msg').textContent='Додайте свій проєкт, і ми поправимо вигляд будинку на карті. Можна заповнити щось одне.'+(API?'':' Скопіюйте повідомлення й надішліть у чат сусідів.');$('copy').disabled=false;$('copy').textContent=API?'Надіслати':'Скопіювати для чату';$('no').focus()}
+const sentOk=()=>{$('copy').disabled=true;$('copy').textContent='Надіслано ✓';$('msg').textContent='Дякуємо! Дані з’являться на карті після перевірки, зазвичай протягом дня.'};
+$('af').onsubmit=async e=>{e.preventDefault();const l=lots[sel];if(!l)return;const no=$('no').value.trim().toUpperCase().replace(/A/g,'А').replace(/B/g,'В').replace(/E/g,'Е').replace(/\s/g,'').replace(/^(\d+)[-–—.\/]+(?=[АБВГДЕ]$)/,'$1'),pr=$('pr').value===''?null:+$('pr').value,st=$('st').selectedIndex;
+  if(no&&!/^\d{1,3}[АБВГДЕ]?$/.test(no)||!no&&pr==null){$('msg').textContent='Впишіть номер, наприклад 12, 12А чи 73В, або оберіть проєкт.';$('no').focus();return}
+  const o={};if(no){o.no=no;o.st=st;o.ad=`${$('st').value}, ${no}`}if(pr!=null)o.pr=pr;mine[l.ph+l.n]=o;keep();own(l);
+  const s=`Карта, ${name(l).toLowerCase()}: ${[o.ad,pr!=null&&prName(pr)].filter(Boolean).join(', ')}. ${LINK}${homeCode(l,o)}`;
+  const k=keyOf(l),q={a:'home',key:k,st,no:/^\d{1,3}[АБВГДЕ]?$/.test(no)?no:'',pr};
+  if(API){$('copy').disabled=true;$('copy').textContent='Надсилаємо…';out[k]=q;keepOut();const r=await post(q);if(r&&r.ok){delete out[k];keepOut();if(sel>=0&&lots[sel]==l)sentOk();return}
+    if(lots[sel]!=l)return;$('copy').disabled=false;$('copy').textContent='Надіслати ще раз';$('msg').textContent='Дані збережено, але сервер зараз не відповідає. Карта сама надішле їх, коли зв’язок з’явиться, у чат писати не треба.';return}
+  $('msg').textContent=await clip(s)?`Скопійовано: «${s}». Вставте в чат сусідів.`:`Скопіюйте вручну й надішліть у чат: ${s}`};
+const homeCode=(l,o)=>{const m=/^(\d{1,3})([АБВГДЕ]?)$/.exec(o.no||'');return['d',keyOf(l),m?`s${o.st||0}-${m[1]}${LET[m[2]]||''}`:'',o.pr!=null?'p'+o.pr:''].filter(Boolean).join('-')};
+// проблеми
+const two=n=>String(n).padStart(2,'0'),when=a=>{const d=new Date(a);return`${two(d.getDate())}.${two(d.getMonth()+1)}, ${two(d.getHours())}:${two(d.getMinutes())}`};
+const where=(u,v)=>{const l=lots.find(l=>inside([u,v],l.p));if(l)return name(l).replace(/^Д/,'д');let b=1e9,n;for(const q of lots)if(q.n){const d=Math.min(...q.p.map((a,i)=>dist([u,v],a,q.p[(i+1)%q.p.length])));if(d<b){b=d;n=q}}return b<60?'біля: '+name(n).replace(/^Д/,'д'):'за межами ділянок'};
+const mCode=m=>{const d=new Date(m.at);return`${m.was?`v-${m.k}-${m.was[0]}-${m.was[1]}--`:''}p-${m.k}-${Math.round(m.u)+100}-${Math.round(m.v)+100}-${two(d.getMonth()+1)}${two(d.getDate())}${two(d.getHours())}${two(d.getMinutes())}`};
+// екран → місце на карті; тримаємось у межах карти
+const edge=(u,v)=>[Math.max(-90,Math.min(1290,u)),Math.max(-90,Math.min(590,v))];
+const at2=(x,y)=>{const[w,h]=size();return edge(...back(view.x+(x-w/2)/view.k,view.y+(y-h/2)/view.k))};
+const arm=k=>{aim=k;$('aimt').textContent=`${PT[k][0]}: торкніться будь-якого місця`;$('aim').hidden=false;$('card').hidden=$('pick').hidden=true;panel(false);[...$('strip').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k))};
+const disarm=()=>{aim=null;$('aim').hidden=true;[...$('strip').children].forEach(b=>b.removeAttribute('aria-pressed'))};
+// стрічка: торкнутися значка й місця на карті або перетягнути значок угору на карту
+$('strip').innerHTML='<button data-all>'+pic('<g fill="none" stroke="#1b322a" stroke-width="2.2" stroke-linejoin="round"><rect x="-8" y="-8" width="6.5" height="6.5" rx="1.5"/><rect x="1.5" y="-8" width="6.5" height="6.5" rx="1.5"/><rect x="-8" y="1.5" width="6.5" height="6.5" rx="1.5"/><rect x="1.5" y="1.5" width="6.5" height="6.5" rx="1.5"/></g>',28)+'<span>Усі</span></button>'+GROUPS.flatMap(g=>g[1]).map(k=>`<button data-k="${k}">${pic(pinArt(k),30)}<span>${PT[k][0]}</span></button>`).join('');
+{let d=null,ghost=null,ate=false;const S=$('strip');
+ S.onpointerdown=e=>{ate=false;const b=e.target.closest('[data-k]');if(b)d={k:b.dataset.k,x:e.clientX,y:e.clientY,id:e.pointerId,b}};
+ S.onpointermove=e=>{if(!d||e.pointerId!=d.id)return;if(!ghost){if(e.pointerType=='mouse'&&!e.buttons){d=null;return}if(d.y-e.clientY<14||e.pointerType!='mouse'&&d.y-e.clientY<Math.abs(e.clientX-d.x)*.7)return;
+   disarm();ghost=document.createElement('div');ghost.id='ghost';ghost.innerHTML=pic(pinArt(d.k),64);document.body.append(ghost);d.b.setPointerCapture(e.pointerId)}
+  ghost.style.translate=`${e.clientX-32}px ${e.clientY-96}px`};
+ const end=e=>{if(ghost){ghost.remove();ghost=null;ate=true;const R=svg.getBoundingClientRect(),x=e.clientX-R.left,y=e.clientY-35-R.top;if(e.type=='pointerup'&&y>0&&e.clientY<S.getBoundingClientRect().top+10)place2(d.k,at2(x,y))}d=null};
+ S.onpointerup=S.onpointercancel=end;
+ S.onclick=e=>{if(ate){ate=false;return}const b=e.target.closest('button');if(!b)return;if(b.dataset.all!=null)choose();else if(aim==b.dataset.k)disarm();else arm(b.dataset.k)}}
+function choose(){$('card').hidden=true;panel(false);const p=$('pick');p.innerHTML='<h2>Що сталося?</h2><p>Пожежа чи загроза життю: спершу 101, 103 або 112.</p><button class="no" aria-label="Закрити">×</button>'+GROUPS.map(([t,a])=>`<h3>${t}</h3><div class="gr2">${a.map(k=>`<button data-k="${k}">${pic(pinArt(k),26)}<span>${PT[k][0]}</span></button>`).join('')}</div>`).join('');p.hidden=false;p.scrollTop=0;
+  p.querySelector('.no').onclick=()=>{p.hidden=true;if(sel>=0)$('card').hidden=false};p.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>arm(b.dataset.k))}
+$('pin').onclick=()=>{const s=$('strip'),on=s.hidden;s.hidden=!on;$('pin').setAttribute('aria-expanded',on);if(!on)disarm();else if(!$('card').hidden)hide()};$('aimx').onclick=disarm;
+// перенесення відкритої позначки
+let mv=null;const grab=(x,y)=>{const m=DB.p[mk],c=J([m.u,m.v]),[w,h]=size();mv={m,u0:m.u,v0:m.v,dx:(c[0]-view.x)*view.k+w/2-x,dy:(c[1]-view.y)*view.k+h/2-y,go:0}},haul=(x,y)=>{const m=mv.m;mv.go+=1;[m.u,m.v]=at2(x+mv.dx,y+mv.dy);putMarks()},settle=()=>{const m=mv.m,g=mv.go,u0=mv.u0,v0=mv.v0;mv=null;if(!g)return;if(m.sent)m.was=m.sent;if(m.srv){post({a:'solve',k:m.k,u:Math.round(u0),v:Math.round(v0)});m.srv=0}keep();look3();send(m);openMark(DB.p.indexOf(m),1)};
+function place2(k,[u,v]){[u,v]=edge(u,v);disarm();const m={k,u,v,at:Date.now()};addMark(m);send(m);openMark(DB.p.length-1,1)}
+function addMark(m){DB.p=DB.p.filter(o=>alive(o)&&!(o.k==m.k&&Math.hypot(o.u-m.u,o.v-m.v)<4));DB.p.push(m);keep();look3()}
+// коментар до позначки: читають усі, пише автор
+function note(m){const say=()=>{$('own').hidden=!m.c;$('own').textContent=m.c?`Коментар: «${m.c}»`:''};say();
+  const can=API&&SV>1&&keys[kId(m)];$('nf').hidden=!can;if(!can)return;
+  $('nt').value=m.c||'';$('nm').textContent='Його побачать усі, тож без телефонів і прізвищ.';$('nb').textContent=m.c?'Змінити':'Додати';$('nb').disabled=false;
+  $('nf').onsubmit=async e=>{e.preventDefault();const c=$('nt').value.replace(/[<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,140);
+    if(!c){$('nt').focus();return}if(/https?:|www\.|t\.me|:\/\//i.test(c)){$('nm').textContent='Посилання додати не можна, опишіть словами.';return}
+    $('nb').disabled=true;$('nm').textContent='Зберігаємо…';if(m.wait)await m.wait;const r=await post({a:'note',k:m.k,t:keys[kId(m)],c}),cur=DB.p.find(x=>x==m||same(x,m)),here=cur&&DB.p[mk]==cur;
+    if(!r||!r.ok){if(here){$('nb').disabled=false;$('nm').textContent='Не вдалося зберегти. Спробуйте ще раз за хвилину.'}return}
+    m.c=c;if(cur)cur.c=c;keep();if(!here)return;document.activeElement?.blur();note(m);$('nm').textContent='Коментар додано, його вже бачать усі.';if(!$('shr').hidden&&shareText)shareText=shareText.replace(/(?: «[^»]*»\.)? На карті:/,` «${c}». На карті:`)}}
+function openMark(i,fresh){const m=DB.p[i];if(!m)return;sel=-1;mk=i;mark();putMarks();$('own').hidden=$('af').hidden=$('shr').hidden=true;$('acts').replaceChildren();$('t').textContent=PT[m.k][0];note(m);$('d').textContent=`${where(m.u,m.v).replace(/^./,c=>c.toUpperCase())}. Позначено ${when(m.at)}. ${PT[m.k][3]} Щоб уточнити місце, потягніть позначку пальцем.`;
+  const tell2=()=>share('Поки позначку бачите лише ви. Хто відкриє посилання з чату, побачить її на своїй карті.',`${PT[m.k][0]}, ${where(m.u,m.v)}, ${when(m.at)}.${m.c?` «${m.c}».`:''} На карті: ${LINK}${mCode(m)}`,m);
+  if(!fresh)btn('Надіслати в чат',tell2,'go');btn('Вже вирішено',()=>{const c=[m.k,...(m.sent||[Math.round(m.u)+100,Math.round(m.v)+100])].join('-'),t=`Вирішено: ${PT[m.k][0].toLowerCase()}, ${where(m.u,m.v)}. ${LINK}v-${c}`;const was=m.srv||DB.p.some(x=>x.srv&&same(x,m));$('shr').hidden=true;if(was)post({a:'solve',k:m.k,u:Math.round(m.u),v:Math.round(m.v)});drop();$('acts').replaceChildren();$('d').textContent=was?'Позначку прибрано з карти для всіх.':'Прибрано з вашої карти.';if(!was)share('Повідомте сусідів: посилання прибере позначку і в них.',t)});if(!m.srv)btn('Прибрати в мене',()=>{drop();hide()});
+  const drop=()=>{$('nf').hidden=$('own').hidden=true;gone.push({k:m.k,u:m.u,v:m.v,t:Date.now()});DB.p=DB.p.filter(x=>x!=m&&!same(x,m));mk=null;keep();putMarks();look3()};
+  $('card').hidden=false;$('pick').hidden=true;panel(false);if(fresh)tell2();clear2(m)}
+// картка не повинна закривати позначку
+function clear2(m){const c=J([m.u,m.v]),[w,h]=size(),y=(c[1]-view.y)*view.k+h/2,top=$('card').offsetTop,x=(c[0]-view.x)*view.k+w/2;if(!tall&&x>$('card').offsetWidth+40)return;if(y>top-24){view.y+=(y-top+70)/view.k;clamp();put()}}
+// ---------- посилання з чату
+function readLink(h){const P=h.replace(/^#/,'').split('--').slice(0,40);let hit=null,hv=null,ev;
+  for(const c of P){const a=c.split('-');
+    if(a[0]=='d'&&byKey(a[1])>=0){const l=lots[byKey(a[1])],s=c.match(/-s([0-4])-(\d{1,3})([abvhde]?)/),p=c.match(/-p(\d{1,2})$/),o={};if(s){o.st=+s[1];o.no=s[2]+(UN[s[3]]||'');o.ad=`${$('st').options[o.st].text}, ${o.no}`}if(p&&PROJS[+p[1]])o.pr=+p[1];if(o.no||o.pr!=null){mine[l.ph+l.n]=o;hit??=()=>go(lots.indexOf(l))}}
+    else if(a[0]=='g'&&EV[a[1]]){ev=a[1];const k=a.slice(2).filter(k=>byKey(k)>=0);DB.h[ev]=[...new Set([...(DB.h[ev]||[]),...k])].slice(0,250);hit??=()=>{fit();$('evt').click()}}
+    else if((a[0]=='p'||a[0]=='v')&&PT[a[1]]&&/^\d{1,4}$/.test(a[2])&&/^\d{1,4}$/.test(a[3])){const u=a[2]-100,v=a[3]-100;if(u>1300||v>600)continue;
+      if(a[0]=='v'){const n=DB.p.length;DB.p=DB.p.filter(o=>!(o.k==a[1]&&Math.hypot(o.u-u,o.v-v)<4));hv??=()=>{offer(null);$('t').textContent=`Вирішено: ${PT[a[1]][0].toLowerCase()}`;$('d').textContent=n>DB.p.length?'Позначку прибрано з вашої карти.':'Такої позначки на вашій карті немає.';$('card').hidden=false}}
+      else if(/^\d{8}$/.test(a[4])){const n=new Date(),d=new Date(n.getFullYear(),a[4].slice(0,2)-1,+a[4].slice(2,4),+a[4].slice(4,6),+a[4].slice(6));if(d-n>864e5)d.setFullYear(d.getFullYear()-1);const m={k:a[1],u,v,at:+d};if(alive(m)){addMark(m);hit??=()=>{const c=J([u,v]);view={x:c[0],y:c[1]+(tall?14:6),k:3.2};clamp();put();openMark(DB.p.indexOf(m))}}else hit??=()=>{const c=J([u,v]);view={x:c[0],y:c[1]+(tall?14:6),k:3.2};clamp();put();offer(null);$('t').textContent=PT[m.k][0];$('d').textContent=`Позначка від ${when(m.at)}. Якщо її ще не зняли, вона є на карті.`;$('card').hidden=false}}}}
+  hit??=hv;if(!hit)return false;keep();if(ev&&ev!=EVT){evSet=ev;setLook()}mode('iso',null,false);hit();putMarks();look3();return true}
+$('dump').onclick=async()=>{const A=[];for(const l of lots){const o=ownOf(l);if(o&&l.n)A.push(`${name(l)}: ${[o.ad,o.pr!=null&&`${prName(o.pr)}`].filter(Boolean).join(', ')}`)}for(const e in DB.h)if(DB.h[e].length)A.push(`${EV[e].t}: ділянки ${DB.h[e].map(k=>name(lots[byKey(k)]).replace('Ділянка № ','')).join('; ')}`);for(const m of DB.p.filter(alive))A.push(`${PT[m.k][0]}: ${where(m.u,m.v)}, ${when(m.at)}${m.c?` («${m.c}»)`:''}`);
+  $('dumpm').textContent=!A.length?'Поки порожньо: відкривайте посилання від сусідів, і дані збиратимуться тут.':await clip(A.join('\n'))?`Скопійовано записів: ${A.length}.`:A.join('; ')};
+// ---------- сезон і свято
+const segs=(id,L,get,set)=>{$(id).replaceChildren(...L.map(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',get()==k);b.onclick=()=>{set(k);setLook()};return b}))};
+function setLook(first){EVT=evSet=='auto'?(seSet=='auto'?autoEv:''):evSet;const s=EVT?EV[EVT].se:seSet=='auto'?SEASON:seSet;
+  segs('ss',[['auto','За календарем'],['v','Весна'],['s','Літо'],['o','Осінь'],['z','Зима']],()=>evSet!='auto'&&evSet?s:seSet,k=>{seSet=k;evSet='auto'});
+  segs('es',[['auto','За календарем'],['','Без свята'],...Object.entries(EV).map(([k,e])=>[k,e.t])],()=>seSet!='auto'&&evSet=='auto'?'':evSet,k=>{evSet=k;seSet='auto'});
+  segs('ts',[[0,'День'],[1,'Вечір']],()=>EVE,k=>{EVE=k});
+  if(s!=SE||EVE!=eveOn){SE=s;eveOn=EVE;document.documentElement.dataset.s=s;document.documentElement.dataset.e=EVE;sprites();draw()}else if(!first)putMarks();
+  if(!first&&!$('card').hidden&&sel>=0)offer(lots[sel]);look3()}
+const art64=s=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11.5 -12 23 24" width="138" height="144">${s}</svg>`);
+function look3(){if(typeof ready3=='undefined'||!ready3)return;tell({zb:'look',s:SE,e:EVE,marks:[...(EVT?homes().map(i=>{const[c,z]=spot(lots[i]);return{u:c[0],v:c[1],y:z?13:6,a:art64('<circle r="11" fill="#fffdf6"/>'+EVART[EVT])}}):[]),...DB.p.filter(alive).map(m=>({u:m.u,v:m.v,y:0,pin:1,a:art64(pinArt(m.k))}))]})}
+function hide(){sel=-1;mk=null;mark();putMarks();$('card').hidden=true}
+function go(i){const c=J(mid(lots[i].p));view={x:c[0],y:c[1]+(tall?14:6),k:Math.max(view?.k||0,3.2)};clamp();put();show(i)}
+let turn=0;
+$('f').onsubmit=e=>{e.preventDefault();const raw=$('q').value.trim().toUpperCase().replace(/A/g,'А'),q=(raw.match(/\d+/)||[''])[0];if(!q)return;const LT=(raw.replace(/B/g,'В').replace(/E/g,'Е').match(/\d\s*[-–]?\s*([АБВГДЕ])/)||[])[1],byA=!!LT,k=byA?q+LT:q;
+  // з літерою шукаємо адресу, без літери спершу ділянку, потім адресу
+  const idx=f=>lots.map((l,i)=>f(l)?i:-1).filter(i=>i>=0),A=idx(l=>addr(l).includes(k)),m=byA?A:[...new Set([...idx(l=>l.n.split('·').includes(q)),...A])];
+  $('q').blur();if(m.length){const at=m.indexOf(sel);go(m[(at+1)%m.length]);if(m.length>1)$('d').textContent+=(byA?' На цих воротах кілька будинків: натисніть «Знайти» ще раз.':' Є ще збіги за номером '+q+': натисніть «Знайти» ще раз.')}
+  else{sel=-1;mark();offer(null);$('t').textContent=(byA?'Адресу ':'№ ')+k+' не знайдено';$('d').textContent=byA?'На карті поки є лише адреси, прочитані з табличок.':'На генпланах такого номера немає.';$('card').hidden=false;panel(false)}};
+$('x').onclick=hide;$('in').onclick=()=>zoom(1.5);$('out').onclick=()=>zoom(1/1.5);$('all').onclick=fit;
+$('mode').onclick=()=>{
+  // лишаємо в центрі те саме місце
+  const D=M[0]*M[3]-M[1]*M[2],x=(M[3]*view.x-M[2]*view.y)/D,y=(M[0]*view.y-M[1]*view.x)/D,k=view.k,c=[x*Math.cos(rot)+y*Math.sin(rot),y*Math.cos(rot)-x*Math.sin(rot)],whole=k<fitK()*1.05;
+  iso=!iso;draw();needle();$('mode').textContent=iso?'План':'Об’єм';if(whole)fit();else{const n=J(c);view={x:n[0],y:n[1],k};clamp();put()}};
+// обертання: кнопка, компас, два пальці, права кнопка миші або Shift
+const NORTH=57.5*Math.PI/180,norm=a=>Math.atan2(Math.sin(a),Math.cos(a));
+function needle(){$('north').firstElementChild.style.transform=`rotate(${(rot+lean-NORTH)*180/Math.PI}deg)`}
+let calm;function turnTo(a,last){
+  spinning=!last;clearTimeout(calm);if(!last)calm=setTimeout(()=>turnTo(rot,true),160);
+  const whole=view.k<fitK()*1.05,D=M[0]*M[3]-M[1]*M[2],x=(M[3]*view.x-M[2]*view.y)/D,y=(M[0]*view.y-M[1]*view.x)/D,c=[x*Math.cos(rot)+y*Math.sin(rot),y*Math.cos(rot)-x*Math.sin(rot)];
+  pivot=c;rot=norm(a);draw();const n=J(c);if(whole){fit()}else{view.x=n[0];view.y=n[1];clamp()}
+  cancelAnimationFrame(raf);place();needle();
+}
+let spin;
+function glide(d){cancelAnimationFrame(spin);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return turnTo(rot+d);
+  const a=rot,t0=performance.now(),step=t=>{const q=Math.min(1,Math.max(0,(t-t0)/320));turnTo(a+d*q*(2-q));if(q<1)spin=requestAnimationFrame(step)};spin=requestAnimationFrame(step)}
+$('spin').onclick=()=>glide(Math.PI/4);
+$('north').onclick=()=>{const d=norm(NORTH-lean-rot);glide(Math.abs(d)>.03?d:norm(base-rot))};
+let goal,busy;function twist(d){goal=(busy?goal:rot)+d;if(!busy){busy=1;requestAnimationFrame(()=>{busy=0;turnTo(goal)})}}
+svg.oncontextmenu=e=>e.preventDefault();
+const T=new Map();let moved=0,hit,tw=0,drag2=false;
+svg.onpointerdown=e=>{cancelAnimationFrame(spin);tw=0;if(!T.size){moved=0;drag2=e.button==2||e.shiftKey;hit=e.target.closest('[data-i]')?.dataset.i;mhit=e.target.closest('[data-m]')?.dataset.m;mv=null;if(mhit!=null&&+mhit===mk&&!aim)grab(e.offsetX,e.offsetY)}T.set(e.pointerId,[e.offsetX,e.offsetY]);svg.setPointerCapture(e.pointerId)};
+svg.onpointermove=e=>{const o=T.get(e.pointerId);if(!o)return;const n=[e.offsetX,e.offsetY];if(mv){if(T.size>1)mv=null;else{moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);T.set(e.pointerId,n);if(moved>6)haul(...n);return}}
+  if(T.size==1&&drag2){moved=99;twist((n[0]-o[0])*.008)}
+  else if(T.size==1){moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);if(moved>6){view.x-=(n[0]-o[0])/view.k;view.y-=(n[1]-o[1])/view.k;clamp();put()}}
+  else{moved=99;{const q=[...T].find(t=>t[0]!=e.pointerId)[1],w=norm(Math.atan2(n[1]-q[1],n[0]-q[0])-Math.atan2(o[1]-q[1],o[0]-q[0]));if(Math.abs(tw)>.14)twist(w);else tw+=w}const r=[...T].find(t=>t[0]!=e.pointerId)[1],d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);view.x-=(n[0]-o[0])/2/view.k;view.y-=(n[1]-o[1])/2/view.k;zoom(d(n,r)/Math.max(1,d(o,r)),(n[0]+r[0])/2,(n[1]+r[1])/2)}
+  T.set(e.pointerId,n)};
+svg.onpointerup=svg.onpointercancel=e=>{T.delete(e.pointerId);if(mv&&moved>6){settle();return}mv=null;if(e.type=='pointerup'&&!T.size&&moved<=6)if(aim){const[w,h]=size(),q=back(view.x+(e.offsetX-w/2)/view.k,view.y+(e.offsetY-h/2)/view.k);place2(aim,q)}else if(mhit!=null)openMark(+mhit);else hit!=null?show(+hit):(hide(),panel(false))};
+svg.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016),e.offsetX,e.offsetY)},{passive:false});
+layout();new ResizeObserver(()=>layout()).observe(svg);
+// три вигляди: план, об'єм, 3D (окрема сторінка 3d.html у рамці)
+const three=$('three'),tabs=document.querySelectorAll('#modes button');let view3=false,ready3=false;
+const press=m=>tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m)),tell=o=>three.contentWindow?.postMessage(o,'*');
+function mode(m,s,q=true){view3=m=='3d';press(m);if(view3){if(!three.src)three.src='3d.html';three.hidden=false;document.body.classList.toggle('wait',!ready3);if(ready3)tell({zb:'on',sel})}
+  else{if(!three.hidden)tell({zb:'off'});three.hidden=true;if((m=='iso')!=iso)$('mode').onclick();if(s!=null&&s!=sel)s>=0?go(s):hide()}
+  if(q)try{history.replaceState(null,'','#'+(m=='3d'?'3d':m=='plan'?'plan':'obiem'))}catch(e){}}
+tabs.forEach(b=>b.onclick=()=>mode(b.dataset.m));
+addEventListener('message',e=>{if(e.source!=three.contentWindow||!e.data)return;if(e.data.zb=='ready'){ready3=true;document.body.classList.remove('wait');look3();tell({zb:view3?'on':'off',sel})}else if(e.data.zb=='mode')mode(e.data.m=='plan'?'plan':'iso',e.data.sel)});
+const byHash=()=>{const h=location.hash;if(readLink(h))return;mode(h=='#3d'?'3d':h=='#plan'?'plan':'iso',null,false)};addEventListener('hashchange',byHash);setLook();byHash();
+// ---------- перше знайомство з картою: показуємо один раз, далі з панелі шарів
+{const T=$('tour'),fine=matchMedia('(pointer:fine)').matches,S=[
+ [null,'Рухайте карту',fine?'Тягніть мишкою, наближайте коліщатком. Щоб покрутити карту, тягніть правою кнопкою.':'Одним пальцем рухайте, двома наближайте й крутіть.'],
+ ['modes','Три вигляди','План зверху, об’ємний вигляд і справжнє 3D із польотом над містечком.'],
+ ['f','Пошук і будинки','Шукайте за номером ділянки або будинку. Натисніть на будинок, щоб додати номер, проєкт чи святкову позначку.'],
+ ['strip','Якщо щось сталося','Торкніться значка, а потім місця на карті, або перетягніть значок. '+(API?'Позначку одразу побачать усі сусіди.':'Надішліть посилання в чат, і сусіди побачать позначку.')],
+ ['lay','Шари','Пора року, вечір, свята для дітей і те, що показувати на карті. Тут же можна відкрити цю підказку знову.']];let n=0;
+ const stepShow=()=>{const[id,t,x]=S[n],e=id&&$(id),r=e&&!e.hidden&&e.getBoundingClientRect(),ok=r&&r.width>0;$('tt').textContent=t;$('tx').textContent=x;$('tn').textContent=`${n+1} з ${S.length}`;$('tnext').textContent=n==S.length-1?'Зрозуміло':'Далі';T.classList.toggle('dim',!ok);const sp=$('tsp'),c=$('tcard');sp.hidden=!ok;
+  const W=innerWidth,H=innerHeight,cw=c.offsetWidth,ch=c.offsetHeight;
+  if(ok){Object.assign(sp.style,{left:r.left-5+'px',top:r.top-5+'px',width:r.width+10+'px',height:r.height+10+'px'});c.style.left=Math.max(12,Math.min(W-cw-12,r.left+r.width/2-cw/2))+'px';c.style.top=(r.top+r.height/2<H/2?Math.min(H-ch-12,r.bottom+16):Math.max(12,r.top-ch-16))+'px'}
+  else{c.style.left=(W-cw)/2+'px';c.style.top=(H-ch)/2+'px'}$('tnext').focus()};
+ const tourEnd=()=>{T.hidden=true;try{localStorage.setItem('zb-tour','1')}catch(e){}};
+ const tourStart=()=>{n=0;panel(false);hide();T.hidden=false;stepShow()};
+ $('tnext').onclick=()=>{++n<S.length?stepShow():tourEnd()};$('tskip').onclick=tourEnd;$('help').onclick=tourStart;addEventListener('resize',()=>T.hidden||stepShow());
+ let seen=1;try{seen=localStorage.getItem('zb-tour')}catch(e){}
+ if(!seen&&!/^#([dgpv]-|3d)/.test(location.hash)){const w=setInterval(()=>{if(!document.getElementById('splash')){clearInterval(w);if(three.hidden)setTimeout(tourStart,300)}},200)}}
+
+}
+</script></body></html>
