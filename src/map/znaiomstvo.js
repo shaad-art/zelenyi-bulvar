@@ -76,7 +76,7 @@
   try {
     seen = localStorage.getItem('zb-tour');
   } catch (e) {}
-  if (!seen && !/^#([dgpv]-|3d)/.test(location.hash)) {
+  if (!seen && !/^#([dgplv]-|3d)/.test(location.hash)) {
     const w = setInterval(() => {
       if (!document.getElementById('splash')) {
         clearInterval(w);

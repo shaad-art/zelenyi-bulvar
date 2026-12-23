@@ -32,7 +32,7 @@ const kId = m => `${m.k}:${Math.round(m.u)}:${Math.round(m.v)}`,
     } catch (e) {}
     return t;
   };
-// дані про будинки, які сервер ще не прийняв: надсилаємо, щойно він відповість
+// дані про будинки й святкові позначки, які сервер ще не прийняв: надсилаємо, щойно він відповість
 let out = {};
 try {
   out = JSON.parse(localStorage.getItem('zb-out') || '{}') || {};
@@ -42,18 +42,29 @@ const keepOut = () => {
     localStorage.setItem('zb-out', JSON.stringify(out));
   } catch (e) {}
 };
+let flushing = false;
 async function flush() {
+  // дві досилки разом надіслали б те саме двічі
+  if (flushing) return;
+  flushing = true;
+  try {
+    await resend();
+  } finally {
+    flushing = false;
+  }
+}
+async function resend() {
   for (const k of Object.keys(out).slice(0, 10)) {
     const o = out[k],
       r = await post(o);
-    if (!r || !r.ok) return;
+    if (!r) return; // немає зв’язку
+    if (!r.ok) continue; // цей запис сервер не прийняв, але решта не винна
     if (out[k] == o) delete out[k];
     keepOut();
     if (sel >= 0 && keyOf(lots[sel]) == k && !$('af').hidden) sentOk();
   }
   for (const m of DB.p.filter(m => m.q && !m.srv)) {
-    delete m.q;
-    await send(m);
+    if (!(await send(m))) return;
   }
 }
 const pend = {},
@@ -76,23 +87,65 @@ const spotKey = (u, v) => {
   return [n ? keyOf(n) : '', 0];
 };
 const send = m => {
+  const pos = [Math.round(m.u), Math.round(m.v)];
   const [key, ins] = spotKey(m.u, m.v);
   const t = newKey(m);
-  return (m.wait = post({a: 'mark', k: m.k, u: Math.round(m.u), v: Math.round(m.v), key, in: ins, t, c: m.c}).then(r => {
+  return (m.wait = post({a: 'mark', k: m.k, u: pos[0], v: pos[1], key, in: ins, t, c: m.c}).then(r => {
     if (!r || !r.ok) {
       m.q = 1;
       keep();
     } else {
       m.srv = 1;
+      m.pos = pos;
+      delete m.q;
       keep();
       if (DB.p[mk] == m && !$('shr').hidden)
         $('shm').textContent =
           'Позначку вже бачать усі, хто відкриє карту.' +
-          (r.tg ? ' Сповіщення надіслано в Телеграм.' : '') +
+          (r.tg
+            ? ' Сповіщення надіслано в Телеграм.'
+            : GROUPS[0][1].includes(m.k)
+              ? ' Сповіщення в Телеграм не пішло, тож зателефонуйте самі.'
+              : '') +
           ' За бажання надішліть посилання ще й у чат.';
     }
     return r;
   }));
+};
+// Перенесення: спершу знімаємо стару позначку, лише потім ставимо нову. Якщо слати обидва запити разом,
+// вони можуть прийти навпаки, і сервер зніме й нову (він знімає все того ж виду в межах 4 м).
+let moving = 0;
+const shift = (m, u0, v0) => {
+  moving++;
+  return (m.line = Promise.resolve(m.line)
+    .then(() => m.wait)
+    .then(async () => {
+      if (m.srv) {
+        const [u, v] = m.pos || [Math.round(u0), Math.round(v0)];
+        if (u == Math.round(m.u) && v == Math.round(m.v)) {
+          // посунули менш ніж на метр: на сервері все й так правильно
+          if (DB.p[mk] == m && !$('shr').hidden) $('shm').textContent = 'Позначку вже бачать усі, хто відкриє карту.';
+          return;
+        }
+        const r = await post({a: 'solve', k: m.k, u, v});
+        if (!r || !r.ok) {
+          m.u = u;
+          m.v = v;
+          keep();
+          look3();
+          if (DB.p[mk] == m) {
+            openMark(mk);
+            $('d').textContent = 'Не вдалося перенести: сервер не відповідає. Позначка лишилась на старому місці, спробуйте за хвилину.';
+          } else putMarks();
+          return;
+        }
+        m.srv = 0;
+        m.q = 1; // якщо вкладку закриють посеред перенесення, позначка надішлеться наступного разу
+        keep();
+      }
+      await send(m);
+    })
+    .finally(() => moving--));
 };
 // веночки, повішені до появи сервера, один раз переносимо на спільну карту
 async function move1() {
@@ -115,7 +168,7 @@ async function move1() {
     } catch (e) {}
 }
 async function pull() {
-  if (!API || document.hidden || mv) return;
+  if (!API || document.hidden || mv || moving) return;
   await move1();
   let d;
   try {
@@ -123,7 +176,7 @@ async function pull() {
   } catch (e) {
     return;
   }
-  if (!d || !d.ok || mv) return;
+  if (!d || !d.ok || mv || moving) return;
   SV = +d.ver || 1;
   const open = mk != null ? DB.p[mk] : null,
     srv = (Array.isArray(d.p) ? d.p : [])
@@ -156,6 +209,7 @@ async function pull() {
       const k = x.slice(e.length + 1);
       pend[x].on ? a.add(k) : a.delete(k);
     }
+    for (const o of Object.values(out)) if (o.a == 'party' && o.ev == e) o.on ? a.add(o.key) : a.delete(o.key);
     DB.h[e] = [...a].slice(0, 300);
   }
   keep();
@@ -169,53 +223,14 @@ if (API) {
   setInterval(pull, 60000);
   document.addEventListener('visibilitychange', pull);
 }
-// номери проєктів зашиті в посилання з чату: нові лише дописуємо в кінець
-const PROJS = [
-  'Ф’южн',
-  'Люкс',
-  'Прага',
-  'Варшава',
-  'Мюнхен',
-  'Барселона',
-  'Женева',
-  'Кембридж',
-  'Мілан',
-  'Монако',
-  'Амстердам',
-  'Лісабон',
-  'Престиж',
-  'Тріумф',
-  'Елегант',
-  'Релакс',
-  'Брайт',
-  'Оскар',
-  'Індивідуальний проєкт',
-  'Мала Прага',
-  'Марсель',
-  'Сонячний',
-  'Форвард',
-  'Ніцца',
-  'Лакі',
-  'Грецький',
-  'Спарк',
-  'Котедж 90',
-  'Котедж 116',
-  'Котедж 120',
-  'Котедж 160',
-  'Котедж 200',
-  'Арго'
-];
-const prName = i => (i == 18 ? 'індивідуальний проєкт' : `проєкт «${PROJS[i]}»`);
 const LET = {А: 'a', Б: 'b', В: 'v', Г: 'h', Д: 'd', Е: 'e'},
   UN = Object.fromEntries(Object.entries(LET).map(e => e.reverse()));
-const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
-const keyOf = l => ({a: 'a', 5: 'b', 6: 'c'})[l.ph] + l.n.split('·')[0],
-  byKey = k => {
-    const m = /^([abc])(\d{1,3})$/.exec(k);
-    if (!m) return -1;
-    const ph = {a: 'a', b: '5', c: '6'}[m[1]];
-    return lots.findIndex(l => l.ph == ph && l.n && l.n.split('·').includes(m[2]));
-  };
+const byKey = k => {
+  const m = /^([abc])(\d{1,3})$/.exec(k);
+  if (!m) return -1;
+  const ph = {a: 'a', b: '5', c: '6'}[m[1]];
+  return lots.findIndex(l => l.ph == ph && l.n && l.n.split('·').includes(m[2]));
+};
 const name = l =>
   l.t ||
   (l.n ? `Ділянка № ${l.n.replaceAll('·', ', ')}` : 'Ділянка без номера') +
@@ -230,7 +245,7 @@ const keep = () => {
     localStorage.setItem('zb-own', JSON.stringify(mine));
     localStorage.setItem(
       'zb-marks',
-      JSON.stringify(DB, (k, v) => (k == 'wait' ? undefined : v))
+      JSON.stringify(DB, (k, v) => (k == 'wait' || k == 'line' ? undefined : v))
     );
   } catch (e) {}
 };

@@ -144,24 +144,8 @@ const PROM = () => {
       .flatMap(w => w.o || [])
       .map(o => `<polygon points="${oval(...o)}" fill="#9dbb72" stroke="#8d887c" stroke-width=".28"/>`)
       .join('') +
-    (true
-      ? shrubs
-          .map(([u, v, k, z]) => `<polygon points="${oval(u + 0.5, v + 0.25, 1.35 * z, 1 * z)}" fill="#17402a" opacity=".16"/>`)
-          .join('') + benches.map(b => `<polygon points="${pts(seat(b, -1, 1.3, -0.5, 0.5))}" fill="#17402a" opacity=".2"/>`).join('')
-      : shrubs
-          .map(
-            ([u, v, k, z]) =>
-              `<polygon points="${oval(u, v, 1.05 * z, 0.95 * z)}" fill="${{v: '#a9c46c', b: '#a35e48', j: '#3f8058', c: '#5d957a', s: '#6fa04c', g: '#b3a184', p: '#a04fa2', y: '#e2b935'}[k]}"/>`
-          )
-          .join('') +
-        maples
-          .map(
-            ([p, f]) =>
-              `<polygon points="${oval(...p, 1.25, 1.25)}" fill="${{mo: '#e0953d', my: '#dcb842', mr: '#bf5243', t2: '#7cb24a'}[f]}"/>`
-          )
-          .join('') +
-        benches.map(b => `<polygon points="${pts(seat(b, -1, 1, -0.35, 0.35))}" fill="#6d452d"/>`).join('') +
-        willows.map(([u, v, s]) => `<polygon points="${oval(u, v, 2.6 * s, 2.6 * s)}" fill="#8cb872"/>`).join(''))
+    shrubs.map(([u, v, k, z]) => `<polygon points="${oval(u + 0.5, v + 0.25, 1.35 * z, 1 * z)}" fill="#17402a" opacity=".16"/>`).join('') +
+    benches.map(b => `<polygon points="${pts(seat(b, -1, 1.3, -0.5, 0.5))}" fill="#17402a" opacity=".2"/>`).join('')
   );
 };
 const axis = u => {
@@ -195,13 +179,12 @@ const LINE = () =>
     )
     .join('')}" fill="none" stroke="#f1f1ea" stroke-width=".22" stroke-dasharray="2.4 3.6"/>`;
 const mouth = (a, b) => {
-  const c = (a + b) / 2,
-    q = (n, s) =>
-      Array.from({length: 7}, (_, i) => {
-        const t = ((i / 6) * Math.PI) / 2,
-          u = n + s * 4.2 * (1 - Math.sin(t));
-        return [u, axis(u) + 3.1 + 4.2 * (1 - Math.cos(t))];
-      });
+  const q = (n, s) =>
+    Array.from({length: 7}, (_, i) => {
+      const t = ((i / 6) * Math.PI) / 2,
+        u = n + s * 4.2 * (1 - Math.sin(t));
+      return [u, axis(u) + 3.1 + 4.2 * (1 - Math.cos(t))];
+    });
   return `<polygon fill="#d5c8b0" points="${pts([...q(a, -1), ...q(b, 1).reverse()])}"/>`;
 };
 const park = {

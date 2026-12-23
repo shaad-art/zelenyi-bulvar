@@ -24,21 +24,19 @@ const GEO = {
   },
   grab: ob => GEO.views.push({rot, M: [...M], ob: ob.map(o => o[1])})
 };
+//@include shared/dovidnyk.js
 //@include shared/plan.js
 //@include shared/zemlia.js
 //@include shared/stan.js
 // чого немає на цій сторінці: сезонів, позначок, даних від сусідів
 const SE = 's',
-  PROJS = [],
   size = () => [1600, 900],
-  tint = h => h,
-  keyOf = l => l.ph + l.n;
+  tint = h => h;
 let mk;
 const mark = () => {},
   putMarks = mark,
   offer = mark,
-  panel = mark,
-  prName = mark;
+  panel = mark;
 //@include shared/maliuvannia.js
 //@include shared/budynky.js
 //@include shared/izometriya.js

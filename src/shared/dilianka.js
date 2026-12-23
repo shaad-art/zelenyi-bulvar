@@ -36,8 +36,8 @@ const PROJ = {
   28: 'Елегант'
 };
 let HS = {};
-const STREETS = ['вул. Зелений бульвар', 'вул. Приозерна', 'пров. Приозерний', 'вул. Подільська', ''],
-  hs = l => (l && l.n && !l.t && HS[keyOf(l)]) || null,
+const prName = i => (i == 18 ? 'індивідуальний проєкт' : `проєкт «${PROJS[i]}»`);
+const hs = l => (l && l.n && !l.t && HS[keyOf(l)]) || null,
   addr = l => {
     const h = hs(l);
     return h && h.no ? [String(h.no)] : (l.ph == 'a' && ADDR[l.n]) || [];

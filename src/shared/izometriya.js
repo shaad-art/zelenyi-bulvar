@@ -60,8 +60,7 @@ function isoView(flat) {
       })
       .join('')}"/>`;
     const o = c.map(p => [g[0] + (p[0] - g[0]) * 1.07, g[1] + (p[1] - g[1]) * 1.09]),
-      R = [mixP(o[0], o[3], 0.5), mixP(o[1], o[2], 0.5)],
-      rg = [mixP(c[0], c[3], 0.5), mixP(c[1], c[2], 0.5)];
+      R = [mixP(o[0], o[3], 0.5), mixP(o[1], o[2], 0.5)];
     const front = (a, b) => deep(mixP(a, b, 0.5)) > deep(g) + 0.01,
       z = (p, k) => [p[0], p[1], k];
     let s = '',
@@ -862,7 +861,6 @@ function isoView(flat) {
         ax = k ? (hy(q[0], q[1]) >= hy(q[1], q[2]) ? 'u' : 'v') : l.rx || (hy(q[0], q[1]) >= hy(q[1], q[2]) ? 'u' : 'v');
       if (k && !(l.k == 'x' && area > 90)) return gable(q, {ax, h: 2.5, H: 3.6, e: mod ? 0.1 : 0.35, w: mod ? WH : CR, noWin: 1});
       const low = area > (mod ? 245 : 205) || (l.ph == '5' && l.n == '29'),
-        D = ax == 'v' ? hy(q[0], q[1]) : hy(q[1], q[2]),
         ends = ax == 'v' ? [mid2(q[0], q[1]), mid2(q[3], q[2])] : [mid2(q[0], q[3]), mid2(q[1], q[2])],
         rd = c => Math.min(...roads.map(([w, p]) => Math.min(...p.map((a, i) => (i ? dist(c, p[i - 1], a) : 1e9))))),
         mw = l.ph == 'a' && ['169', '183', '184', '189', '203', '204', '209', '223'].includes(l.n) ? 0 : rd(ends[0]) < rd(ends[1]) ? 0 : 1;
@@ -1457,7 +1455,6 @@ function isoView(flat) {
   } else {
     const A = [50.2, 364.4],
       B = [56.6, 370.6],
-      p = (a, b) => `<path d="M${J(...a)}L${J(...b)}" stroke="#fbfaf5" stroke-width="1.1" stroke-linecap="square"/>`,
       m = (i, z) => J([A[0] + (B[0] - A[0]) * i, A[1] + (B[1] - A[1]) * i], z);
     const face = (i0, i1, z0, z1) =>
       `<polygon fill="#23282b" points="${[m(i0, z0), m(i1, z0), m(i1, z1), m(i0, z1)].join(' ')}"/>` +
@@ -1485,7 +1482,6 @@ function isoView(flat) {
           [0.93, -1]
         ]
           .map(([i, s]) => {
-            const q = z => `${m(i, z)}`;
             return `<path d="M${m(i, 0.1)}L${m(i, 1.2)}" stroke="#a8252d" stroke-width="1"/><path d="M${m(i, 1.2)}L${m(i, 4.7)}" stroke="#fff" stroke-width=".34"/><path d="M${m(i, 1.2)}L${m(i, 4.7)}" stroke="#d3262e" stroke-width=".34" stroke-dasharray=".8 .8"/>`;
           })
           .join('')

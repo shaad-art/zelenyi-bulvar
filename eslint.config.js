@@ -1,21 +1,19 @@
+// перевіряє зібраний код (npm run lint складає його в .cache/lint)
 import globals from 'globals';
-const g = {...globals.browser, moveCars: 'readonly'};
 const rules = {
-  'no-unused-vars': ['warn', {args: 'none', caughtErrors: 'none'}],
+  'no-unused-vars': ['error', {args: 'none', caughtErrors: 'none'}],
   'no-undef': 'error',
-  'no-unreachable': 'warn',
+  'no-unreachable': 'error',
+  'no-constant-condition': 'error',
   'no-dupe-keys': 'error',
   'no-redeclare': 'error',
   'no-func-assign': 'error',
-  'no-dupe-else-if': 'warn',
-  'no-empty': 'off'
+  'no-dupe-else-if': 'error'
 };
+const lang = sourceType => ({ecmaVersion: 2024, sourceType, globals: {...globals.browser, moveCars: 'readonly'}});
 export default [
-  {files: ['src/town.js'], languageOptions: {ecmaVersion: 2024, sourceType: 'module', globals: g}, rules},
-  // спільні шматки вставляються в середину скрипта карти, тож невідомі імена тут нормальні
-  {
-    files: ['src/shared/*.js'],
-    languageOptions: {ecmaVersion: 2024, sourceType: 'script', globals: g},
-    rules: {...rules, 'no-undef': 'off', 'no-unused-vars': 'off'}
-  }
+  {files: ['.cache/lint/town.js'], languageOptions: lang('module'), rules},
+  {files: ['.cache/lint/map.js'], languageOptions: lang('script'), rules},
+  // сторінці зйомки потрібне не все зі спільних файлів
+  {files: ['.cache/lint/map3d.js'], languageOptions: lang('script'), rules: {...rules, 'no-unused-vars': 'off'}}
 ];

@@ -29,11 +29,6 @@ h1{margin:0;font:800 20px/1.02 Vollkorn,Georgia,serif;color:var(--leaf);backgrou
 #x{position:absolute;right:8px;top:8px;width:44px;padding:0;background:none;box-shadow:none;font-size:24px}
 #own{color:#a52c58}
 #add{margin-top:10px;background:var(--leaf);color:#fff}
-#form{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;margin-top:10px}
-#form input,#form select{background:#eef0e0;padding:0 12px;width:100%}
-#form button,#msg{grid-column:1/-1}
-#copy{background:var(--leaf);color:#fff}
-#msg{margin:0;font-size:14px}
 #load{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:6px;background:#e4ead2;transition:opacity .6s;text-align:center;padding:24px}
 #load b{font-size:34px;font-weight:800;color:var(--leaf);line-height:1.05}
 #hint{position:fixed;z-index:1;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font-weight:800;color:#fff;text-shadow:0 1px 6px #0b2a1a,0 0 2px #0b2a1a;pointer-events:none;transition:opacity .6s}
@@ -49,8 +44,7 @@ h1{margin:0;font:800 20px/1.02 Vollkorn,Georgia,serif;color:var(--leaf);backgrou
 <div id="modes" role="group" aria-label="Вигляд карти" hidden><button data-m="plan" aria-pressed="false">План</button><button data-m="iso" aria-pressed="false">Об’єм</button><button aria-pressed="true">3D</button></div>
 <div id="hint">Крутіть одним пальцем, рухайте й наближайте двома</div>
 <section id="card" hidden aria-live="polite"><b id="t"></b><p id="d"></p><p id="own" hidden></p>
-<button id="add">Додати номер будинку</button>
-<form id="form" hidden><select id="st" aria-label="Вулиця"><option>вул. Зелений бульвар</option><option>вул. Приозерна</option><option>пров. Приозерний</option><option>вул. Подільська</option><option>інша вулиця</option></select><input id="no" placeholder="№, 12А" aria-label="Номер будинку" maxlength="8" autocomplete="off"><button id="copy">Скопіювати для чату</button><p id="msg">Скопіюйте повідомлення й надішліть у чат сусідів. Після перевірки номер з’явиться на карті у всіх.</p></form>
+<button id="add">Дані, свято чи проблема</button>
 <button id="x" aria-label="Закрити">×</button></section>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 <script type="module" src="town.js"></script>

@@ -13,36 +13,19 @@ function go(i) {
   put();
   show(i);
 }
-let turn = 0;
 $('f').onsubmit = e => {
   e.preventDefault();
-  const raw = $('q').value.trim().toUpperCase().replace(/A/g, 'А'),
-    q = (raw.match(/\d+/) || [''])[0];
+  const q = findLots($('q').value, lots, addr);
   if (!q) return;
-  const LT = (raw
-      .replace(/B/g, 'В')
-      .replace(/E/g, 'Е')
-      .match(/\d\s*[-–]?\s*([АБВГДЕ])/) || [])[1],
-    byA = !!LT,
-    k = byA ? q + LT : q;
-  // спершу будинки саме з такою адресою, потім (без літери) ділянки з таким номером, далі спільні ворота
-  const idx = f => lots.map((l, i) => (f(l) ? i : -1)).filter(i => i >= 0),
-    A = idx(l => addr(l).includes(k)),
-    m = [...new Set([...A.filter(i => addr(lots[i]).length == 1), ...(byA ? [] : idx(l => l.n.split('·').includes(q))), ...A])];
   $('q').blur();
-  if (m.length) {
-    const at = m.indexOf(sel);
-    go(m[(at + 1) % m.length]);
-    if (m.length > 1)
-      $('d').textContent += byA
-        ? ' На цих воротах кілька будинків: натисніть «Знайти» ще раз.'
-        : ' Є ще збіги за номером ' + q + ': натисніть «Знайти» ще раз.';
+  if (q.hits.length) {
+    go(q.hits[(q.hits.indexOf(sel) + 1) % q.hits.length]);
+    if (q.hits.length > 1) $('d').textContent += q.more;
   } else {
     sel = -1;
     mark();
     offer(null);
-    $('t').textContent = (byA ? 'Адресу ' : '№ ') + k + ' не знайдено';
-    $('d').textContent = byA ? 'На карті поки є лише адреси, прочитані з табличок.' : 'На генпланах такого номера немає.';
+    [$('t').textContent, $('d').textContent] = q.none;
     $('card').hidden = false;
     panel(false);
   }

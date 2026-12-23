@@ -3,7 +3,6 @@ function draw() {
   const co = Math.cos(rot),
     si = Math.sin(rot),
     home = Math.abs(rot - base) < 0.02;
-  vert = Math.abs(si) > 0.7;
   P = ([u, v]) => [u * co - v * si, u * si + v * co];
   // нахил камери: чиста ізометрія без перекосу, тому обертання виглядає природно
   lean = iso ? (tall ? 0.33 : 0.44) : 0;
@@ -52,11 +51,9 @@ function draw() {
       [1073, 137]
     ]
   )}" fill="#eadfc4"/>`;
-  const lay = '';
   let h =
     greens.map(g => `<polygon points="${pts(g)}" fill="#a3c078"/>`).join('') +
     parkArt +
-    lay +
     roads.map(l => line(l, 1)).join('') +
     roads.map(l => line(l)).join('') +
     `<polygon points="${pts([
@@ -69,27 +66,6 @@ function draw() {
       [1088, 145.9],
       [1080, 145.8]
     ])}" fill="#c9bd9c"/>` +
-    (true
-      ? ''
-      : [
-          [-4, 139],
-          [146.2, 150.6]
-        ]
-          .map(
-            ([a, b]) =>
-              `<polyline points="${pts([
-                [1080.9, a],
-                [1080.9, b]
-              ])}" stroke="#4c565c" stroke-width=".8" fill="none"/>`
-          )
-          .join('') +
-        `<polyline points="${pts([
-          [1080.9, 139],
-          [1080.9, 146.2]
-        ])}" stroke="#fff" stroke-width="2.2" fill="none"/><polyline points="${pts([
-          [1080.9, 139],
-          [1080.9, 146.2]
-        ])}" stroke="#2f383e" stroke-width="1.3" fill="none"/>`) +
     LINE() +
     `<polyline points="${pts([
       [1062, 305.8],

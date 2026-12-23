@@ -22,6 +22,9 @@ function readLink(h) {
         mine[l.ph + l.n] = o;
         hit ??= () => go(lots.indexOf(l));
       }
+    } else if (a[0] == 'l' && byKey(a[1]) >= 0) {
+      // посилання на саму ділянку, без даних
+      hit ??= () => go(byKey(a[1]));
     } else if (a[0] == 'g' && EV[a[1]]) {
       ev = a[1];
       const k = a.slice(2).filter(k => byKey(k) >= 0);

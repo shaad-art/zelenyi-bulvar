@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+//@include shared/dovidnyk.js
 // Осі: x — уздовж бульвару (u), z — упоперек (v), y — висота. Метри.
 const $ = i => document.getElementById(i),
   calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -349,8 +350,7 @@ const winP = unpack(M.win[0]),
   winOn = new Float32Array(winP.length / 3);
 {
   const lit = {};
-  let prev = -9,
-    v = 0;
+  let v = 0;
   M.win[1].forEach((l, i) => {
     if (i % 2 == 0) v = (lit[l] ??= 0.35 + rnd() * 0.5) > rnd() ? 0.75 + rnd() * 0.25 : 0.06;
     winOn[i * 3] = winOn[i * 3 + 1] = winOn[i * 3 + 2] = v;
@@ -1056,8 +1056,7 @@ lots.forEach((l, i) => {
   if (l.n || l.s) lab.push({i, s: l.n || l.s, c: l.c, y: l.n ? (l.z ? l.z + 2.6 : 3) : 8, b: l.k});
 });
 const cols = 16,
-  rows = Math.ceil(lab.length / cols),
-  scale = innerWidth < 700 ? 1 : 1;
+  rows = Math.ceil(lab.length / cols);
 const atlas = tex(cols * cellW, rows * cellH, g => {
   g.textAlign = 'center';
   g.textBaseline = 'middle';
@@ -1361,10 +1360,6 @@ function setSeason(s) {
   snowU.value = s == 'z' ? 1 : 0;
   const g = ground.geometry;
   g.attributes.color.array.set(paint(M.ground[1], recol));
-  {
-    const p0 = g.attributes.position.array,
-      c = g.attributes.color.array;
-  }
   g.attributes.color.needsUpdate = true;
   window.lawn.material.color.set({s: '#c0cc95', v: '#bdd58c', o: '#c6cc97', z: '#e3eaee'}[s]);
   window.field.material.color.set({s: '#ffffff', v: '#c4dc9c', o: '#e6d2a8', z: '#ffffff'}[s]);
@@ -1417,50 +1412,14 @@ fetch('houses.json', {cache: 'no-cache'})
   .then(r => (r.ok ? r.json() : {}))
   .then(d => {
     if (!d || typeof d != 'object') return;
-    const PJ = [
-        'Ф’южн',
-        'Люкс',
-        'Прага',
-        'Варшава',
-        'Мюнхен',
-        'Барселона',
-        'Женева',
-        'Кембридж',
-        'Мілан',
-        'Монако',
-        'Амстердам',
-        'Лісабон',
-        'Престиж',
-        'Тріумф',
-        'Елегант',
-        'Релакс',
-        'Брайт',
-        'Оскар',
-        'Індивідуальний проєкт',
-        'Мала Прага',
-        'Марсель',
-        'Сонячний',
-        'Форвард',
-        'Ніцца',
-        'Лакі',
-        'Грецький',
-        'Спарк',
-        'Котедж 90',
-        'Котедж 116',
-        'Котедж 120',
-        'Котедж 160',
-        'Котедж 200',
-        'Арго'
-      ],
-      ST = ['вул. Зелений бульвар', 'вул. Приозерна', 'пров. Приозерний', 'вул. Подільська', ''];
     for (const l of lots) {
-      const h = l.n && !l.s && d[{a: 'a', 5: 'b', 6: 'c'}[l.ph] + l.n.split('·')[0]];
+      const h = l.n && !l.s && d[keyOf(l)];
       if (!h) continue;
       const no = h.no ? String(h.no) : '',
-        pr = PJ[h.pr];
+        pr = PROJS[h.pr];
       if (no) l.a = [no];
       l.d =
-        (no ? 'Адреса: ' + (ST[h.st] ? ST[h.st] + ', ' : '') + no + '. ' : '') +
+        (no ? 'Адреса: ' + (STREETS[h.st] ? STREETS[h.st] + ', ' : '') + no + '. ' : '') +
         (pr ? l.d.replace(/(Одноповерховий, с|С)хожий на проєкт «[^»]+»\. /, '') : l.d).replace(no ? /^Адреса: [^.]*\. / : /^$/, '') +
         (pr ? ' Проєкт «' + pr + '», за даними власника.' : '');
     }
@@ -1475,8 +1434,6 @@ function card(i, extra = '') {
   $('own').hidden = !o || typeof o != 'string';
   if (typeof o == 'string') $('own').textContent = `Ваша підказка: ${o}. Поки її видно лише на цьому пристрої.`;
   $('add').hidden = !l.n;
-  $('add').textContent = inMap ? 'Дані, свято чи проблема' : l.a.length ? 'Виправити номер будинку' : 'Додати номер будинку';
-  $('form').hidden = true;
   $('card').hidden = false;
   $('hint').style.opacity = 0;
 }
@@ -1523,76 +1480,27 @@ $('x').onclick = close;
 }
 $('f').onsubmit = e => {
   e.preventDefault();
-  const raw = $('q').value.trim().toUpperCase().replace(/A/g, 'А'),
-    q = (raw.match(/\d+/) || [''])[0];
+  const q = findLots($('q').value, lots, l => l.a);
   if (!q) return;
   stop();
-  const LT = (raw
-      .replace(/B/g, 'В')
-      .replace(/E/g, 'Е')
-      .match(/\d\s*[-–]?\s*([АБВГДЕ])/) || [])[1],
-    byA = !!LT,
-    k = byA ? q + LT : q,
-    idx = f => lots.map((l, i) => (f(l) ? i : -1)).filter(i => i >= 0),
-    A = idx(l => l.a.includes(k)),
-    m = [...new Set([...A.filter(i => lots[i].a.length == 1), ...(byA ? [] : idx(l => l.n.split('·').includes(q))), ...A])];
   $('q').blur();
-  if (m.length)
-    show(
-      m[(m.indexOf(sel) + 1) % m.length],
-      1,
-      m.length > 1
-        ? byA
-          ? ' На цих воротах кілька будинків: натисніть «Знайти» ще раз.'
-          : ` Є ще збіги за номером ${q}: натисніть «Знайти» ще раз.`
-        : ''
-    );
+  if (q.hits.length) show(q.hits[(q.hits.indexOf(sel) + 1) % q.hits.length], 1, q.hits.length > 1 ? q.more : '');
   else {
     mark(-1);
-    $('t').textContent = (byA ? 'Адресу ' : '№ ') + k + ' не знайдено';
-    $('d').textContent = byA ? 'На карті поки є лише адреси, прочитані з табличок.' : 'На генпланах такого номера немає.';
-    $('own').hidden = $('add').hidden = $('form').hidden = true;
+    [$('t').textContent, $('d').textContent] = q.none;
+    $('own').hidden = $('add').hidden = true;
     $('card').hidden = false;
   }
 };
 
-// ---------- номер будинку від сусідів
+// ---------- дані, свята й проблеми вносять на загальній карті: там є зв'язок із сервером
 $('add').onclick = () => {
-  if (inMap) {
-    stop();
-    parent.postMessage({zb: 'mode', m: 'iso', sel}, '*');
+  if (!inMap) {
+    location.href = './#l-' + keyOf(lots[sel]);
     return;
   }
-  $('form').hidden = false;
-  $('add').hidden = true;
-  $('msg').textContent = 'Скопіюйте повідомлення й надішліть у чат сусідів. Після перевірки номер з’явиться на карті у всіх.';
-  $('no').value = '';
-  $('no').focus();
-};
-$('form').onsubmit = async e => {
-  e.preventDefault();
-  const n = $('no').value.trim().toUpperCase().replace(/A/g, 'А');
-  if (!/\d/.test(n)) {
-    $('msg').textContent = 'Впишіть номер, наприклад 12 або 12А.';
-    $('no').focus();
-    return;
-  }
-  const l = lots[sel],
-    ad = `${$('st').value}, ${n}`,
-    line = `Карта, ${l.t.toLowerCase()}: ${ad}`;
-  own[key(l)] = ad;
-  try {
-    localStorage.setItem('zb-own', JSON.stringify(own));
-  } catch (e) {}
-  let ok = true;
-  try {
-    await navigator.clipboard.writeText(line);
-  } catch (e) {
-    ok = false;
-  }
-  $('msg').textContent = ok ? `Скопійовано: «${line}». Вставте в чат сусідів.` : `Скопіюйте вручну й надішліть у чат: ${line}`;
-  $('own').hidden = false;
-  $('own').textContent = `Ваша підказка: ${ad}. Поки її видно лише на цьому пристрої.`;
+  stop();
+  parent.postMessage({zb: 'mode', m: 'iso', sel}, '*');
 };
 
 // ---------- кнопки, політ
@@ -1786,10 +1694,7 @@ hot?.snapshot?.(() => ({
   want,
   p: cam.position.toArray(),
   t: ctl.target.toArray(),
-  q: $('q').value,
-  st: $('st').selectedIndex,
-  no: $('no').value,
-  f: !$('form').hidden
+  q: $('q').value
 }));
 hot?.ready?.(d => {
   if (!d?.p) return;
@@ -1799,14 +1704,7 @@ hot?.ready?.(d => {
     ctl.target.fromArray(d.t);
     if (d.want) $('night').click();
     $('q').value = d.q || '';
-    if (d.sel >= 0) {
-      show(d.sel);
-      if (d.f) {
-        $('add').click();
-        $('st').selectedIndex = d.st;
-        $('no').value = d.no;
-      }
-    }
+    if (d.sel >= 0) show(d.sel);
   }, 600);
 });
 requestAnimationFrame(t => {

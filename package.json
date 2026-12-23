@@ -6,10 +6,11 @@
     "build": "node tools/build.mjs",
     "model": "python3 tools/extract.py && python3 tools/model.py",
     "all": "npm run build && npm run model",
-    "test": "python3 tools/test.py",
-    "test:server": "node tools/server-mock.cjs unit",
-    "lint": "eslint src/town.js src/shared",
-    "serve": "python3 -m http.server 8000"
+    "test": "npm run lint && npm run test:server && python3 tools/test.py",
+    "test:server": "node tools/test-server.cjs",
+    "lint": "node tools/build.mjs --lint && eslint .cache/lint",
+    "serve": "python3 -m http.server 8000",
+    "format": "prettier --write src tools eslint.config.js"
   },
   "devDependencies": {
     "eslint": "^9.0.0",

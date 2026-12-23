@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;600;700;800&family=Vollkorn:wght@800&display=swap">
 </head><body>
 <div id="splash" role="img" aria-label="Зелений бульвар, котеджне містечко"><div class="si"></div><div class="si bl"></div><div class="sv"></div><div><svg viewBox="0 0 40 34" width="64" height="54" aria-hidden="true"><circle cx="27" cy="11" r="7" fill="#e5a53c"/><path d="M11 3c5 6 7 11 7 15a7 7 0 0 1-14 0c0-4 2-9 7-15Z" fill="#7fb98a"/><path d="M25 9c4 4 6 8 6 11a6 6 0 0 1-12 0c0-3 2-7 6-11Z" fill="#4f9a6c"/><path d="M11 14v16M25 17v13" stroke="#fffdf6" stroke-width="1.4"/><path d="M2 31c9-4 26-4 36 0" fill="none" stroke="#fffdf6" stroke-width="2.4" stroke-linecap="round"/></svg><b>Зелений бульвар</b><span>Котеджне містечко · карта</span></div></div>
-<script>{const s=document.getElementById('splash'),h=new Date().getHours(),u=`zastavka-${h>=17||h<7?'vechir':'den'}.jpg`,deep=/^#[dgpv]-/.test(location.hash),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let gone=0;
+<script>{const s=document.getElementById('splash'),h=new Date().getHours(),u=`zastavka-${h>=17||h<7?'vechir':'den'}.jpg`,deep=/^#[dgplv]-/.test(location.hash),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let gone=0;
 const done=()=>{if(gone)return;gone=1;s.style.opacity=0;s.style.pointerEvents='none';setTimeout(()=>s.remove(),calm?0:750)};
 const im=new Image();im.onload=()=>{for(const e of s.querySelectorAll('.si'))e.style.backgroundImage=`url(${u})`;s.classList.add('on');clearTimeout(cap);requestAnimationFrame(()=>setTimeout(done,deep?2000:3500))};im.onerror=()=>setTimeout(done,900);im.src=u;
 const cap=setTimeout(done,7000);s.onclick=done;addEventListener('keydown',done,{once:true})}</script>
@@ -118,6 +118,7 @@ main{position:relative;flex:1;min-height:0}
 <script>
 {
 const GEO = null; // див. shared/izometriya.js
+//@include shared/dovidnyk.js
 //@include shared/plan.js
 //@include shared/zemlia.js
 //@include shared/stan.js

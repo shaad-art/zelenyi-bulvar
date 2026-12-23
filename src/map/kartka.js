@@ -83,15 +83,30 @@ function offer(l) {
         putMarks();
         look3();
         offer(l);
-        pend[EVT + ':' + k] = {on: !on, t: Date.now()};
-        const pr = post({a: 'party', ev: EVT, key: k, on: !on});
-        if (!on) {
-          shareEv(l);
-          pr.then(r => {
-            if (r && r.ok && !$('shr').hidden)
-              $('shm').textContent = 'Ваш будинок уже видно всім на карті. За бажання надішліть посилання ще й у чат.';
-          });
-        }
+        const ev = EVT,
+          id = ev + ':' + k,
+          q = {a: 'party', ev, key: k, on: !on},
+          p = {on: !on, t: Date.now()};
+        // швидкі повторні натискання йдуть на сервер по черзі
+        p.wait = Promise.resolve(pend[id]?.wait).then(() => post(q));
+        pend[id] = p;
+        delete out[id];
+        keepOut();
+        if (!on) shareEv(l);
+        p.wait.then(r => {
+          if (pend[id] != p) return;
+          const ok = r && r.ok;
+          if (!ok) {
+            out[id] = q;
+            keepOut();
+          }
+          if (lots[sel] != l || $('card').hidden) return;
+          if (!ok) {
+            $('own').hidden = false;
+            $('own').textContent = 'Сервер зараз не відповідає. Карта сама надішле це, коли зв’язок з’явиться.';
+          } else if (!on && !$('shr').hidden)
+            $('shm').textContent = 'Ваш будинок уже видно всім на карті. За бажання надішліть посилання ще й у чат.';
+        });
       });
     }
   }
@@ -363,13 +378,10 @@ const grab = (x, y) => {
     mv = null;
     if (!g) return;
     if (m.sent) m.was = m.sent;
-    if (m.srv) {
-      post({a: 'solve', k: m.k, u: Math.round(u0), v: Math.round(v0)});
-      m.srv = 0;
-    }
+    newKey(m);
     keep();
     look3();
-    send(m);
+    shift(m, u0, v0);
     openMark(DB.p.indexOf(m), 1);
   };
 function place2(k, [u, v]) {
@@ -413,7 +425,8 @@ function note(m) {
     }
     $('nb').disabled = true;
     $('nm').textContent = 'Зберігаємо…';
-    if (m.wait) await m.wait;
+    await m.line;
+    await m.wait;
     const r = await post({a: 'note', k: m.k, t: keys[kId(m)], c}),
       cur = DB.p.find(x => x == m || same(x, m)),
       here = cur && DB.p[mk] == cur;
@@ -454,13 +467,28 @@ function openMark(i, fresh) {
       m
     );
   if (!fresh) btn('Надіслати в чат', tell2, 'go');
-  btn('Вже вирішено', () => {
+  const b = btn('Вже вирішено', async () => {
     const c = [m.k, ...(m.sent || [Math.round(m.u) + 100, Math.round(m.v) + 100])].join('-'),
-      t = `Вирішено: ${PT[m.k][0].toLowerCase()}, ${where(m.u, m.v)}. ${LINK}v-${c}`;
+      t = `Вирішено: ${PT[m.k][0].toLowerCase()}, ${where(m.u, m.v)}. ${LINK}v-${c}`,
+      here = () => DB.p[mk] && same(DB.p[mk], m) && !$('card').hidden;
+    b.disabled = true;
+    b.textContent = 'Знімаємо…';
+    await m.line;
+    await m.wait;
     const was = m.srv || DB.p.some(x => x.srv && same(x, m));
-    $('shr').hidden = true;
-    if (was) post({a: 'solve', k: m.k, u: Math.round(m.u), v: Math.round(m.v)});
+    if (was) {
+      const r = await post({a: 'solve', k: m.k, u: Math.round(m.u), v: Math.round(m.v)});
+      if (!r || !r.ok) {
+        b.disabled = false;
+        b.textContent = 'Вже вирішено';
+        if (here()) $('d').textContent = 'Не вдалося зняти позначку: сервер не відповідає. Спробуйте ще раз за хвилину.';
+        return;
+      }
+    }
+    const open = here();
     drop();
+    if (!open) return;
+    $('shr').hidden = true;
     $('acts').replaceChildren();
     $('d').textContent = was ? 'Позначку прибрано з карти для всіх.' : 'Прибрано з вашої карти.';
     if (!was) share('Повідомте сусідів: посилання прибере позначку і в них.', t);
@@ -471,10 +499,14 @@ function openMark(i, fresh) {
       hide();
     });
   const drop = () => {
-    $('nf').hidden = $('own').hidden = true;
+    const cur = DB.p[mk],
+      gone1 = x => x == m || same(x, m);
     gone.push({k: m.k, u: m.u, v: m.v, t: Date.now()});
-    DB.p = DB.p.filter(x => x != m && !same(x, m));
-    mk = null;
+    DB.p = DB.p.filter(x => !gone1(x));
+    if (cur && gone1(cur)) {
+      $('nf').hidden = $('own').hidden = true;
+      mk = null;
+    } else mk = cur ? DB.p.indexOf(cur) : null;
     keep();
     putMarks();
     look3();

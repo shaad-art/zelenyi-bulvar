@@ -72,8 +72,9 @@ function list_() {
     const ev = P[i][1], key = String(P[i][2]);
     if (EVENTS.indexOf(ev) >= 0 && KEY.test(key)) (h[ev] = h[ev] || []).push(key);
   }
-  const o = {ok: 1, ver: 2, p: p.slice(-300), h: h};
-  c.put('list', JSON.stringify(o), 20);
+  const o = {ok: 1, ver: 3, p: p.slice(-300), h: h};
+  // понад 100 КБ кеш не бере: тоді просто віддаємо без нього
+  try { c.put('list', JSON.stringify(o), 20); } catch (x) {}
   return o;
 }
 
@@ -92,7 +93,7 @@ function doPost(e) {
       const place = key ? plot_(key, !d.in) : 'за межами ділянок';
       sheet_('Позначки').appendRow([new Date(), d.k, u, v, '', place, NAMES[d.k], cell_(note_(d.c)), TOKEN.test(d.t) ? d.t : '']);
       cache.remove('list');
-      const tg = URGENT[d.k] && limit_('telegram', 6, 3600) ? tell_(d.k, u, v, place, note_(d.c)) : false;
+      const tg = URGENT[d.k] ? alert_(d.k, u, v, place, note_(d.c)) : false;
       return out_({ok: 1, tg: tg});
     }
     // коментар дописує лише той, хто поставив позначку: у нього є ключ
@@ -102,7 +103,7 @@ function doPost(e) {
       for (let i = M.length - 1; i >= 1; i--) if (M[i][8] === d.t && M[i][1] == d.k && !M[i][4]) {
         s.getRange(i + 1, 8).setValue(cell_(c));
         cache.remove('list');
-        const tg = URGENT[d.k] && limit_('telegram', 6, 3600) ? tell_(d.k, Number(M[i][2]), Number(M[i][3]), M[i][5], c) : false;
+        const tg = URGENT[d.k] ? alert_(d.k, Number(M[i][2]), Number(M[i][3]), M[i][5], c) : false;
         return out_({ok: 1, tg: tg});
       }
       return out_({ok: 0});
@@ -126,7 +127,8 @@ function doPost(e) {
     if (d.a == 'home' && KEY.test(d.key)) {
       const st = [0, 1, 2, 3, 4].indexOf(d.st) >= 0 ? d.st : 0;
       const no = typeof d.no == 'string' && /^\d{1,3}[АБВГДЕ]?$/.test(d.no) ? d.no : '';
-      const pr = typeof d.pr == 'number' && PROJS[d.pr] ? d.pr : '';
+      // проєкт, якого тут ще немає, теж приймаємо: карту оновлюють раніше за цей скрипт
+      const pr = num_(d.pr, 0, 99) && d.pr % 1 == 0 ? d.pr : '';
       if (!no && pr === '') return out_({ok: 0});
       // повторне натискання тієї самої кнопки другого рядка не додає
       const B = sheet_('Будинки').getDataRange().getValues();
@@ -134,18 +136,27 @@ function doPost(e) {
         if (String(B[i][4]) == no && String(B[i][7]) == String(pr) && (!no || Number(B[i][6]) == st)) return out_({ok: 1});
         break;
       }
-      sheet_('Будинки').appendRow([new Date(), d.key, plot_(d.key), no ? STREETS[st] : '', no, pr === '' ? '' : PROJS[pr], no ? st : '', pr]);
+      sheet_('Будинки').appendRow([new Date(), d.key, plot_(d.key), no ? STREETS[st] : '', no, pr === '' ? '' : PROJS[pr] || 'проєкт № ' + pr, no ? st : '', pr]);
       return out_({ok: 1});
     }
   } finally { lock.releaseLock(); }
   return out_({ok: 0});
 }
 
+// Кожен вид має власний ліміт, 6 на годину: потік хибних «пожеж» не заглушить «запах газу».
+// Коли ліміт вичерпано, раз на годину просимо подивитися на карту.
+function alert_(k, u, v, place, note) {
+  if (limit_('tg-' + k, 6, 3600)) return tell_(k, u, v, place, note);
+  if (limit_('tg-over-' + k, 1, 3600)) say_('⚠️ ' + NAMES[k] + ': забагато позначок за годину, решту сюди не надсилаю. Серед них можуть бути справжні, подивіться на карту: ' + SITE);
+  return false;
+}
 function tell_(k, u, v, place, note) {
+  const link = SITE + '#p-' + k + '-' + (u + 100) + '-' + (v + 100) + '-' + Utilities.formatDate(new Date(), TZ, 'MMddHHmm');
+  return say_('🚨 ' + NAMES[k] + ': ' + place + (note ? '\n«' + note + '»' : '') + '\n' + URGENT[k] + '\nПозначку поставили на карті, її ніхто не перевіряв.\n' + link);
+}
+function say_(text) {
   const P = PropertiesService.getScriptProperties(), token = P.getProperty('TG_TOKEN'), chat = P.getProperty('TG_CHAT');
   if (!token || !chat) return false;
-  const link = SITE + '#p-' + k + '-' + (u + 100) + '-' + (v + 100) + '-' + Utilities.formatDate(new Date(), TZ, 'MMddHHmm');
-  const text = '🚨 ' + NAMES[k] + ': ' + place + (note ? '\n«' + note + '»' : '') + '\n' + URGENT[k] + '\nПозначку поставили на карті, її ніхто не перевіряв.\n' + link;
   try {
     const r = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendMessage', {method: 'post', payload: {chat_id: chat, text: text}, muteHttpExceptions: true});
     return r.getResponseCode() == 200;
