@@ -20,6 +20,14 @@ try:
             if k[1:] in t.replace(',','').split() and (ph in t if ph else 'черга' not in t): hit=True;break
         if not hit or (h.get('no') and h['no'] not in g.inner_text('#d')): miss.append(k)
     ok(not miss,f'пошук: {len(H)} будинків'+(f', не знайдено {miss}' if miss else ''))
+    # адреса з вулицею має відкривати будинок з першого натискання
+    ST=['Зелений бульвар','Приозерна','пров. Приозерний','Подільська'];far=[]
+    def first(q): g.click('#x') if g.is_visible('#x') else None;g.fill('#f input',q);g.click('#f button');g.wait_for_timeout(120);return g.inner_text('#t')
+    for k,h in H.items():
+        if h.get('no') and h.get('st',0)<4 and k[1:] not in first(f"{ST[h.get('st',0)]} {h['no']}").replace(',','').split(): far.append(k)
+    ok(not far,'пошук з вулицею'+(f', не з першого разу {far}' if far else ''))
+    q8=[q for q in ('приозерна 8','8 Приозерна','Приозёрная, 8','вул. Приозерна 8','приозерн 8') if '114' not in first(q)]
+    ok(not q8 and 'не знайдено' in first('Подільська 8'),'різне написання вулиці '+', '.join(q8))
     for _ in range(4): g.click('button[aria-label="Повернути карту"]');g.wait_for_timeout(700)
     g.click('#modes [data-m=plan]');g.wait_for_timeout(500);ok(g.locator('.lot').count()>250,'план малюється')
     m=new(390,800);m.fill('#f input','183');m.click('#f button');m.wait_for_timeout(400)

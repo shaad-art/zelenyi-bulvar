@@ -103,7 +103,7 @@ main{position:relative;flex:1;min-height:0}
 #three{position:fixed;inset:0;z-index:9;width:100%;height:100%;border:0;background:#d5ecdf}#three[hidden]{display:none}.wait #modes{z-index:10}
 </style>
 <header><h1><svg viewBox="0 0 40 34" width="40" height="34" aria-hidden="true"><circle cx="27" cy="11" r="7" fill="#e5a53c"/><path d="M11 3c5 6 7 11 7 15a7 7 0 0 1-14 0c0-4 2-9 7-15Z" fill="#2f6b4c"/><path d="M25 9c4 4 6 8 6 11a6 6 0 0 1-12 0c0-3 2-7 6-11Z" fill="#1f4d3b"/><path d="M11 14v16M25 17v13" stroke="#fffdf6" stroke-width="1.4"/><path d="M2 31c9-4 26-4 36 0" fill="none" stroke="#2f6b4c" stroke-width="2.4" stroke-linecap="round"/></svg><span>Зелений бульвар</span></h1>
-<form id="f"><input id="q" type="search" placeholder="Ділянка чи № дому" aria-label="Номер ділянки або будинку на вулиці Зелений бульвар" autocomplete="off"><button>Знайти</button></form></header>
+<form id="f"><input id="q" type="search" placeholder="Ділянка чи № дому" aria-label="Номер ділянки або адреса будинку" autocomplete="off"><button>Знайти</button></form></header>
 <main>
 <svg id="map" role="img" aria-label="План ділянок містечка"></svg>
 <div id="modes" role="group" aria-label="Вигляд карти"><button data-m="plan">План</button><button data-m="iso">Об’єм</button><button data-m="3d">3D</button></div>
@@ -731,11 +731,13 @@ function look3(){if(typeof ready3=='undefined'||!ready3)return;tell({zb:'look',s
 function hide(){sel=-1;mk=null;mark();putMarks();$('card').hidden=true}
 function go(i){const c=J(mid(lots[i].p));view={x:c[0],y:c[1]+(tall?14:6),k:Math.max(view?.k||0,3.2)};clamp();put();show(i)}
 let turn=0;
-$('f').onsubmit=e=>{e.preventDefault();const raw=$('q').value.trim().toUpperCase().replace(/A/g,'А'),q=(raw.match(/\d+/)||[''])[0];if(!q)return;const LT=(raw.replace(/B/g,'В').replace(/E/g,'Е').match(/\d\s*[-–]?\s*([АБВГДЕ])/)||[])[1],byA=!!LT,k=byA?q+LT:q;
-  // спершу будинки саме з такою адресою, потім (без літери) ділянки з таким номером, далі спільні ворота
-  const idx=f=>lots.map((l,i)=>f(l)?i:-1).filter(i=>i>=0),A=idx(l=>addr(l).includes(k)),m=[...new Set([...A.filter(i=>addr(lots[i]).length==1),...(byA?[]:idx(l=>l.n.split('·').includes(q))),...A])];
-  $('q').blur();if(m.length){const at=m.indexOf(sel);go(m[(at+1)%m.length]);if(m.length>1)$('d').textContent+=(byA?' На цих воротах кілька будинків: натисніть «Знайти» ще раз.':' Є ще збіги за номером '+q+': натисніть «Знайти» ще раз.')}
-  else{sel=-1;mark();offer(null);$('t').textContent=(byA?'Адресу ':'№ ')+k+' не знайдено';$('d').textContent=byA?'На карті поки є лише адреси, прочитані з табличок.':'На генпланах такого номера немає.';$('card').hidden=false;panel(false)}};
+$('f').onsubmit=e=>{e.preventDefault();const raw=$('q').value.trim().toUpperCase().replace(/A/g,'А').replace(/Ё/g,'Е'),q=(raw.match(/\d+/)||[''])[0];if(!q)return;const LT=(raw.replace(/B/g,'В').replace(/E/g,'Е').match(/\d\s*[-–]?\s*([АБВГДЕ])(?![А-ЯІЇЄҐ])/)||[])[1],k=LT?q+LT:q;
+  // вулиця в запиті: індекси STREETS; «приозерн» без закінчення підходить і вулиці, і провулку
+  const W=/ПРОВ|ПЕРЕУ|ПРИОЗЕРН(ИЙ|ЫЙ|ОМ)/.test(raw)?[2]:/ПРИОЗЕРН[АУІОЯ]/.test(raw)?[1]:/ПРИОЗ/.test(raw)?[1,2]:/ПОД[ІИО]Л/.test(raw)?[3]:/ЗЕЛЕН|БУЛЬВ/.test(raw)?[0]:null,byA=!!(LT||W),stOf=l=>{const h=hs(l);return h&&h.no?h.st||0:0};
+  // спершу будинки саме з такою адресою, потім (без літери й вулиці) ділянки з таким номером, далі спільні ворота
+  const idx=f=>lots.map((l,i)=>f(l)?i:-1).filter(i=>i>=0),A=idx(l=>addr(l).includes(k)&&(!W||W.includes(stOf(l)))),m=[...new Set([...A.filter(i=>addr(lots[i]).length==1),...(byA?[]:idx(l=>l.n.split('·').includes(q))),...A])];
+  $('q').blur();if(m.length){const at=m.indexOf(sel);go(m[(at+1)%m.length]);if(m.length>1)$('d').textContent+=(byA?' За цією адресою є ще ділянки: натисніть «Знайти» ще раз.':' Є ще збіги за номером '+q+': натисніть «Знайти» ще раз'+(A.length?' або допишіть вулицю.':'.'))}
+  else{sel=-1;mark();offer(null);$('t').textContent=(byA?'Адресу '+(W&&W.length==1?STREETS[W[0]]+', ':''):'№ ')+k+' не знайдено';$('d').textContent=byA?'На карті поки є лише адреси, прочитані з табличок.':'На генпланах такого номера немає.';$('card').hidden=false;panel(false)}};
 $('x').onclick=hide;$('in').onclick=()=>zoom(1.5);$('out').onclick=()=>zoom(1/1.5);$('all').onclick=fit;
 $('mode').onclick=()=>{
   // лишаємо в центрі те саме місце
