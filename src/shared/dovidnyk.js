@@ -40,24 +40,43 @@ const PROJS = [
 const STREETS = ['вул. Зелений бульвар', 'вул. Приозерна', 'пров. Приозерний', 'вул. Подільська', ''];
 // код ділянки: a36, b3, c12
 const keyOf = l => ({a: 'a', 5: 'b', 6: 'c'})[l.ph] + l.n.split('·')[0];
-// Пошук. Спершу будинки саме з такою адресою, потім (без літери) ділянки з таким номером, далі спільні ворота
-function findLots(text, lots, addrOf) {
-  const raw = text.trim().toUpperCase().replace(/A/g, 'А').replace(/B/g, 'В').replace(/E/g, 'Е'),
+// вулиця в запиті: індекси STREETS; «приозерн» без закінчення підходить і вулиці, і провулку
+const streetIn = s =>
+  /ПРОВ|ПЕРЕУ|ПРИОЗЕРН(ИЙ|ЫЙ|ОМ)/.test(s)
+    ? [2]
+    : /ПРИОЗЕРН[АУІОЯ]/.test(s)
+      ? [1]
+      : /ПРИОЗ/.test(s)
+        ? [1, 2]
+        : /ПОД[ІИО]Л/.test(s)
+          ? [3]
+          : /ЗЕЛЕН|БУЛЬВ/.test(s)
+            ? [0]
+            : null;
+// Пошук. Спершу будинки саме з такою адресою, потім (без літери й вулиці) ділянки з таким номером, далі спільні ворота
+function findLots(text, lots, addrOf, streetOf) {
+  const raw = text.trim().toUpperCase().replace(/A/g, 'А').replace(/Ё/g, 'Е'),
     no = (raw.match(/\d+/) || [''])[0];
   if (!no) return null;
-  const letter = (raw.match(/\d\s*[-–]?\s*([АБВГДЕ])/) || [])[1] || '',
+  const letter =
+      (raw
+        .replace(/B/g, 'В')
+        .replace(/E/g, 'Е')
+        .match(/\d\s*[-–]?\s*([АБВГДЕ])(?![А-ЯІЇЄҐ])/) || [])[1] || '',
+    street = streetIn(raw),
+    byAddr = !!(letter || street),
     k = no + letter,
     idx = f => lots.map((l, i) => (f(l) ? i : -1)).filter(i => i >= 0),
-    at = idx(l => addrOf(l).includes(k)),
-    plots = letter ? [] : idx(l => l.n.split('·').includes(no));
+    at = idx(l => addrOf(l).includes(k) && (!street || street.includes(streetOf(l)))),
+    plots = byAddr ? [] : idx(l => l.n.split('·').includes(no));
   return {
     hits: [...new Set([...at.filter(i => addrOf(lots[i]).length == 1), ...plots, ...at])],
-    more: letter
-      ? ' На цих воротах кілька будинків: натисніть «Знайти» ще раз.'
-      : ` Є ще збіги за номером ${no}: натисніть «Знайти» ще раз.`,
+    more: byAddr
+      ? ' За цією адресою є ще ділянки: натисніть «Знайти» ще раз.'
+      : ` Є ще збіги за номером ${no}: натисніть «Знайти» ще раз${at.length ? ' або допишіть вулицю.' : '.'}`,
     none: [
-      `${letter ? 'Адресу ' : '№ '}${k} не знайдено`,
-      letter ? 'На карті поки є лише адреси, прочитані з табличок.' : 'На генпланах такого номера немає.'
+      `${byAddr ? 'Адресу ' + (street && street.length == 1 ? STREETS[street[0]] + ', ' : '') : '№ '}${k} не знайдено`,
+      byAddr ? 'На карті поки є лише адреси, прочитані з табличок.' : 'На генпланах такого номера немає.'
     ]
   };
 }

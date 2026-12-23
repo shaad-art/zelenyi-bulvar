@@ -15,7 +15,7 @@ function go(i) {
 }
 $('f').onsubmit = e => {
   e.preventDefault();
-  const q = findLots($('q').value, lots, addr);
+  const q = findLots($('q').value, lots, addr, streetOf);
   if (!q) return;
   $('q').blur();
   if (q.hits.length) {

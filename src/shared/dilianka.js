@@ -42,6 +42,11 @@ const hs = l => (l && l.n && !l.t && HS[keyOf(l)]) || null,
     const h = hs(l);
     return h && h.no ? [String(h.no)] : (l.ph == 'a' && ADDR[l.n]) || [];
   };
+// вулиця з даних сусідів; решта відомих адрес прочитана з табличок на бульварі
+const streetOf = l => {
+  const h = hs(l);
+  return h && h.no ? h.st || 0 : 0;
+};
 fetch('houses.json', {cache: 'no-cache'})
   .then(r => (r.ok ? r.json() : {}))
   .then(d => {

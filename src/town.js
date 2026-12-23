@@ -1417,7 +1417,10 @@ fetch('houses.json', {cache: 'no-cache'})
       if (!h) continue;
       const no = h.no ? String(h.no) : '',
         pr = PROJS[h.pr];
-      if (no) l.a = [no];
+      if (no) {
+        l.a = [no];
+        l.st = h.st;
+      }
       l.d =
         (no ? 'Адреса: ' + (STREETS[h.st] ? STREETS[h.st] + ', ' : '') + no + '. ' : '') +
         (pr ? l.d.replace(/(Одноповерховий, с|С)хожий на проєкт «[^»]+»\. /, '') : l.d).replace(no ? /^Адреса: [^.]*\. / : /^$/, '') +
@@ -1480,7 +1483,12 @@ $('x').onclick = close;
 }
 $('f').onsubmit = e => {
   e.preventDefault();
-  const q = findLots($('q').value, lots, l => l.a);
+  const q = findLots(
+    $('q').value,
+    lots,
+    l => l.a,
+    l => l.st || 0
+  );
   if (!q) return;
   stop();
   $('q').blur();
