@@ -668,9 +668,9 @@ const DR={
 164:{q:[774,252.2,784.4,258.6],...T2,E:['ww','am'],P:'Амстердам',l:[[[784.4,255.6,785.8,258.5],1]],c:[[.45,.72]]},
 162:{q:[775.5,287,788.4,294.6],...T2,E:['two','mf']},
 206:{q:[967,379,980.5,386.6],...T2,E:['two','mf'],c:[[.62,.75]]},
-216:{q:[1049.5,175.6,1062.8,183],...T2,E:['two','win'],p:[1062.8,178.2,1064.2,183.1],ps:'wa',pe:1,P:'Варшава',b:[[[1050.5,183,1062.4,187],'u']],c:[[.55,.22],[.6,.76]]},
-217:{q:[1051.5,199.3,1064.3,206.4],...T2,E:['two','win'],p:[1064.3,201.9,1065.7,206.5],ps:'wa',pe:1,P:'Варшава',b:[[[1051,195.2,1060.5,199.3],'u']],c:[[.55,.22],[.6,.76]]},
-218:{q:[1050,215.3,1064.2,223],...T2,E:['two','win'],p:[1064.2,217.9,1065.6,223.1],ps:'wa',pe:1,P:'Варшава',b:[[[1053,223,1064,226.8],'u']],c:[[.55,.22],[.6,.76]]},
+216:{q:[1049.5,175.6,1062.8,183],...T2,E:['two','mf'],b:[[[1050.5,183,1062.4,187],'u']],c:[[.55,.22],[.6,.76]]},
+217:{q:[1051.5,199.3,1064.3,206.4],...T2,E:['two','mf'],b:[[[1051,195.2,1060.5,199.3],'u']],c:[[.55,.22],[.6,.76]]},
+218:{q:[1050,215.3,1064.2,223],...T2,E:['two','mf'],P:'Барселона',b:[[[1053,223,1064,226.8],'u']],c:[[.55,.22],[.6,.76]]},
 219:{q:[1051,235.7,1063.5,243.2],...T2,E:['two','win'],p:[1063.5,238.3,1064.9,243.3],ps:'wa',pe:1,P:'Варшава',c:[[.55,.22],[.6,.76]]},
 220:{q:[1052,259,1064,266.4],...T2,E:['two','win'],p:[1064,261.6,1065.4,266.5],ps:'wa',pe:1,P:'Варшава',c:[[.55,.22],[.6,.76]]},
 221:{q:[1053,281,1064.1,288.6],...T2,E:['two','win'],p:[1064.1,283.6,1065.5,288.7],ps:'wa',pe:1,P:'Варшава'},
@@ -1138,7 +1138,7 @@ async function pull(){if(!API||document.hidden||mv)return;let d;try{d=await(awai
   keep();putMarks();look3();if(sel>=0&&!$('card').hidden&&$('af').hidden&&$('shr').hidden)offer(lots[sel])}
 if(API){setTimeout(pull,1500);setInterval(pull,60000);document.addEventListener('visibilitychange',pull)}
 // номери проєктів зашиті в посилання з чату: нові лише дописуємо в кінець
-const PROJS=['Ф’южн','Люкс','Прага','Варшава','Мюнхен','Барселона','Женева','Кембридж','Мілан','Монако','Амстердам','Лісабон','Престиж','Тріумф','Елегант','Релакс','Брайт','Оскар','Індивідуальний проєкт','Мала Прага','Марсель','Сонячний','Форвард','Ніцца','Лакі','Грецький','Спарк','Котедж 90','Котедж 116','Котедж 120','Котедж 160','Котедж 200'];
+const PROJS=['Ф’южн','Люкс','Прага','Варшава','Мюнхен','Барселона','Женева','Кембридж','Мілан','Монако','Амстердам','Лісабон','Престиж','Тріумф','Елегант','Релакс','Брайт','Оскар','Індивідуальний проєкт','Мала Прага','Марсель','Сонячний','Форвард','Ніцца','Лакі','Грецький','Спарк','Котедж 90','Котедж 116','Котедж 120','Котедж 160','Котедж 200','Арго'];
 const prName=i=>i==18?'індивідуальний проєкт':`проєкт «${PROJS[i]}»`;
 const LET={А:'a',Б:'b',В:'v',Г:'h',Д:'d',Е:'e'},UN=Object.fromEntries(Object.entries(LET).map(e=>e.reverse()));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
@@ -1207,10 +1207,10 @@ const shareEv=l=>share('Поки це бачите лише ви. Надішлі
 $('evt').onclick=()=>{sel=-1;mk=null;mark();offer(null);$('t').textContent=EV[EVT].t;$('d').textContent=EV[EVT].how+' Щоб долучитися, натисніть на свій будинок на карті.';$('card').hidden=false;panel(false);if(homes().length)share('Скільки будинків зібралося на вашій карті, стільки побачать інші.',`${EV[EVT].t}: будинки, де чекають на дітей. ${LINK}${evCode()}`)};
 // номер і проєкт будинку
 {const op=i=>`<option value="${i}">${PROJS[i]}</option>`,gr=(t,L)=>`<optgroup label="${t}">${L.map(op).join('')}</optgroup>`;
- $('pr').innerHTML='<option value="">Проєкт будинку: не знаю</option>'+gr('Будують зараз',[19,2,10,7,6,3,5,9])+gr('6-та черга',[27,28,29,30,31])+gr('Раніші проєкти',[16,25,14,24,11,1,20,8,4,23,17,12,15,21,26,13,22,0])+op(18)}
+ $('pr').innerHTML='<option value="">Проєкт будинку: не знаю</option>'+gr('Будують зараз',[19,2,10,7,6,3,5,9])+gr('6-та черга',[27,28,29,30,31])+gr('Раніші проєкти',[16,25,14,24,11,1,20,8,4,23,32,17,12,15,21,26,13,22,0])+op(18)}
 function form(){const l=lots[sel],o=ownOf(l)||{};$('af').hidden=false;$('acts').replaceChildren();$('shr').hidden=true;$('no').value=o.no||'';$('st').selectedIndex=o.st||0;$('pr').value=o.pr??'';$('msg').textContent='Додайте свій проєкт, і ми поправимо вигляд будинку на карті. Можна заповнити щось одне.'+(API?'':' Скопіюйте повідомлення й надішліть у чат сусідів.');$('copy').textContent=API?'Надіслати':'Скопіювати для чату';$('no').focus()}
-$('af').onsubmit=async e=>{e.preventDefault();const l=lots[sel];if(!l)return;const no=$('no').value.trim().toUpperCase().replace(/[AА]/g,'А').replace(/\s/g,''),pr=$('pr').value===''?null:+$('pr').value,st=$('st').selectedIndex;
-  if(no&&!/^\d/.test(no)||!no&&pr==null){$('msg').textContent='Впишіть номер, наприклад 12 або 12А, чи оберіть проєкт.';$('no').focus();return}
+$('af').onsubmit=async e=>{e.preventDefault();const l=lots[sel];if(!l)return;const no=$('no').value.trim().toUpperCase().replace(/A/g,'А').replace(/B/g,'В').replace(/E/g,'Е').replace(/\s/g,'').replace(/^(\d+)[-–—.\/]+(?=[АБВГДЕ]$)/,'$1'),pr=$('pr').value===''?null:+$('pr').value,st=$('st').selectedIndex;
+  if(no&&!/^\d{1,3}[АБВГДЕ]?$/.test(no)||!no&&pr==null){$('msg').textContent='Впишіть номер, наприклад 12, 12А чи 73В, або оберіть проєкт.';$('no').focus();return}
   const o={};if(no){o.no=no;o.st=st;o.ad=`${$('st').value}, ${no}`}if(pr!=null)o.pr=pr;mine[l.ph+l.n]=o;keep();own(l);
   const s=`Карта, ${name(l).toLowerCase()}: ${[o.ad,pr!=null&&prName(pr)].filter(Boolean).join(', ')}. ${LINK}${homeCode(l,o)}`;
   const sent=await post({a:'home',key:keyOf(l),st,no:/^\d{1,3}[АБВГДЕ]?$/.test(no)?no:'',pr});
@@ -1274,7 +1274,7 @@ function look3(){if(typeof ready3=='undefined'||!ready3)return;tell({zb:'look',s
 function hide(){sel=-1;mk=null;mark();putMarks();$('card').hidden=true}
 function go(i){const c=J(mid(lots[i].p));view={x:c[0],y:c[1]+(tall?14:6),k:Math.max(view?.k||0,3.2)};clamp();put();show(i)}
 let turn=0;
-$('f').onsubmit=e=>{e.preventDefault();const raw=$('q').value.trim().toUpperCase().replace(/A/g,'А'),q=(raw.match(/\d+/)||[''])[0];if(!q)return;const byA=/\d\s*А/.test(raw),k=byA?q+'А':q;
+$('f').onsubmit=e=>{e.preventDefault();const raw=$('q').value.trim().toUpperCase().replace(/A/g,'А'),q=(raw.match(/\d+/)||[''])[0];if(!q)return;const LT=(raw.replace(/B/g,'В').replace(/E/g,'Е').match(/\d\s*[-–]?\s*([АБВГДЕ])/)||[])[1],byA=!!LT,k=byA?q+LT:q;
   // з літерою шукаємо адресу, без літери спершу ділянку, потім адресу
   const idx=f=>lots.map((l,i)=>f(l)?i:-1).filter(i=>i>=0),A=idx(l=>addr(l).includes(k)),m=byA?A:[...new Set([...idx(l=>l.n.split('·').includes(q)),...A])];
   $('q').blur();if(m.length){const at=m.indexOf(sel);go(m[(at+1)%m.length]);if(m.length>1)$('d').textContent+=(byA?' На цих воротах кілька будинків: натисніть «Знайти» ще раз.':' Є ще збіги за номером '+q+': натисніть «Знайти» ще раз.')}
