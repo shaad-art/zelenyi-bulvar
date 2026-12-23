@@ -20,8 +20,9 @@ const EVENTS = ['helovin', 'mykolai', 'rizdvo'];
 const STREETS = ['вул. Зелений бульвар', 'вул. Приозерна', 'пров. Приозерний', 'вул. Подільська', 'інша вулиця'];
 const PROJS = ['Ф’южн','Люкс','Прага','Варшава','Мюнхен','Барселона','Женева','Кембридж','Мілан','Монако','Амстердам','Лісабон','Престиж','Тріумф','Елегант','Релакс','Брайт','Оскар','Індивідуальний проєкт','Мала Прага','Марсель','Сонячний','Форвард','Ніцца','Лакі','Грецький','Спарк','Котедж 90','Котедж 116','Котедж 120','Котедж 160','Котедж 200','Арго'];
 const KEY = /^[abc]\d{1,3}$/;
+const TOKEN = /^[a-z0-9]{8,24}$/;
 const HEAD = {
-  'Позначки': ['Коли', 'Що', 'u', 'v', 'Стан', 'Де', 'Назва'],
+  'Позначки': ['Коли', 'Що', 'u', 'v', 'Стан', 'Де', 'Назва', 'Коментар', 'Ключ'],
   'Свята': ['Коли', 'Свято', 'Ділянка'],
   'Будинки': ['Коли', 'Ділянка', 'Де', 'Вулиця', 'Номер', 'Проєкт', 'st', 'pr']
 };
@@ -30,10 +31,20 @@ function sheet_(name) {
   const ss = SpreadsheetApp.getActive();
   let s = ss.getSheetByName(name);
   if (!s) { s = ss.insertSheet(name); s.appendRow(HEAD[name]); s.setFrozenRows(1); }
+  // таблиця зі старішої версії: дописуємо нові заголовки
+  for (let i = s.getLastColumn(); i < HEAD[name].length; i++) s.getRange(1, i + 1).setValue(HEAD[name][i]);
   return s;
 }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function num_(x, a, b) { return typeof x == 'number' && isFinite(x) && x >= a && x <= b; }
+// коментар: до 140 знаків, без посилань і службових символів
+function note_(x) {
+  if (typeof x != 'string') return '';
+  const c = x.replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+  return /https?:|www\.|t\.me|:\/\//i.test(c) ? '' : c;
+}
+// апостроф не дає таблиці прийняти текст за формулу
+function cell_(c) { return c ? "'" + c : ''; }
 function plot_(key, near) { return (near ? 'біля ділянки № ' : 'ділянка № ') + key.slice(1) + {a: '', b: ', 5-та черга', c: ', 6-та черга'}[key[0]]; }
 // не більше max дій за sec секунд на всіх разом: захист від спаму
 function limit_(name, max, sec) {
@@ -51,14 +62,16 @@ function list_() {
   for (let i = 1; i < M.length; i++) {
     const k = M[i][1], t = new Date(M[i][0]).getTime();
     if (M[i][4] || !DAYS[k] || !(now - t < DAYS[k] * 864e5)) continue;
-    p.push({k: k, u: Number(M[i][2]), v: Number(M[i][3]), at: t});
+    const o = {k: k, u: Number(M[i][2]), v: Number(M[i][3]), at: t}, c = note_(String(M[i][7] == null ? '' : M[i][7]));
+    if (c) o.c = c;
+    p.push(o);
   }
   const P = sheet_('Свята').getDataRange().getValues();
   for (let i = 1; i < P.length; i++) {
     const ev = P[i][1], key = String(P[i][2]);
     if (EVENTS.indexOf(ev) >= 0 && KEY.test(key)) (h[ev] = h[ev] || []).push(key);
   }
-  const o = {ok: 1, p: p.slice(-200), h: h};
+  const o = {ok: 1, ver: 2, p: p.slice(-200), h: h};
   c.put('list', JSON.stringify(o), 20);
   return o;
 }
@@ -76,10 +89,22 @@ function doPost(e) {
     if (d.a == 'mark' && DAYS[d.k] && num_(d.u, -100, 1300) && num_(d.v, -100, 600)) {
       const u = Math.round(d.u), v = Math.round(d.v), key = KEY.test(d.key) ? d.key : '';
       const place = key ? plot_(key, !d.in) : 'за межами ділянок';
-      sheet_('Позначки').appendRow([new Date(), d.k, u, v, '', place, NAMES[d.k]]);
+      sheet_('Позначки').appendRow([new Date(), d.k, u, v, '', place, NAMES[d.k], cell_(note_(d.c)), TOKEN.test(d.t) ? d.t : '']);
       cache.remove('list');
-      const tg = URGENT[d.k] && limit_('telegram', 6, 3600) ? tell_(d.k, u, v, place) : false;
+      const tg = URGENT[d.k] && limit_('telegram', 6, 3600) ? tell_(d.k, u, v, place, note_(d.c)) : false;
       return out_({ok: 1, tg: tg});
+    }
+    // коментар дописує лише той, хто поставив позначку: у нього є ключ
+    if (d.a == 'note' && DAYS[d.k] && TOKEN.test(d.t)) {
+      const s = sheet_('Позначки'), M = s.getDataRange().getValues(), c = note_(d.c);
+      if (!c) return out_({ok: 0});
+      for (let i = M.length - 1; i >= 1; i--) if (M[i][8] === d.t && M[i][1] == d.k && !M[i][4]) {
+        s.getRange(i + 1, 8).setValue(cell_(c));
+        cache.remove('list');
+        const tg = URGENT[d.k] && limit_('telegram', 6, 3600) ? tell_(d.k, Number(M[i][2]), Number(M[i][3]), M[i][5], c) : false;
+        return out_({ok: 1, tg: tg});
+      }
+      return out_({ok: 0});
     }
     if (d.a == 'solve' && DAYS[d.k] && num_(d.u, -100, 1300) && num_(d.v, -100, 600)) {
       const s = sheet_('Позначки'), M = s.getDataRange().getValues();
@@ -109,11 +134,11 @@ function doPost(e) {
   return out_({ok: 0});
 }
 
-function tell_(k, u, v, place) {
+function tell_(k, u, v, place, note) {
   const P = PropertiesService.getScriptProperties(), token = P.getProperty('TG_TOKEN'), chat = P.getProperty('TG_CHAT');
   if (!token || !chat) return false;
   const link = SITE + '#p-' + k + '-' + (u + 100) + '-' + (v + 100) + '-' + Utilities.formatDate(new Date(), TZ, 'MMddHHmm');
-  const text = '🚨 ' + NAMES[k] + ': ' + place + '\n' + URGENT[k] + '\nПозначку поставили на карті, її ніхто не перевіряв.\n' + link;
+  const text = '🚨 ' + NAMES[k] + ': ' + place + (note ? '\n«' + note + '»' : '') + '\n' + URGENT[k] + '\nПозначку поставили на карті, її ніхто не перевіряв.\n' + link;
   try {
     const r = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendMessage', {method: 'post', payload: {chat_id: chat, text: text}, muteHttpExceptions: true});
     return r.getResponseCode() == 200;
