@@ -12,8 +12,8 @@
 const SITE = 'https://shaad-art.github.io/zelenyi-bulvar/';
 const TZ = 'Europe/Kiev';
 const NAMES = {fire: 'Пожежа', gas: 'Запах газу', item: 'Підозрілий предмет', help: 'Потрібна допомога', flood: 'Затоплення', water: 'Немає води', power: 'Немає світла', wires: 'Обірваний дріт', sewer: 'Каналізація', net: 'Немає інтернету', lamp: 'Не світить ліхтар', road: 'Яма на дорозі', ice: 'Ожеледь, сніг', tree: 'Повалене дерево', gate: 'Ворота, шлагбаум', car: 'Заважає авто', trash: 'Сміття', work: 'Ремонтні роботи', dog: 'Собака без нагляду', lost: 'Загубилась тварина', found: 'Знахідка', other: 'Інше'};
-// скільки днів позначка живе на карті
-const DAYS = {fire: 1, gas: 1, item: 2, help: 1, flood: 5, water: 3, power: 3, wires: 3, sewer: 7, net: 3, lamp: 21, road: 30, ice: 4, tree: 7, gate: 7, car: 1, trash: 7, work: 14, dog: 2, lost: 14, found: 14, other: 7};
+// види позначок; позначка висить, доки хтось не натисне «Вже вирішено»
+const KINDS = {fire: 1, gas: 1, item: 1, help: 1, flood: 1, water: 1, power: 1, wires: 1, sewer: 1, net: 1, lamp: 1, road: 1, ice: 1, tree: 1, gate: 1, car: 1, trash: 1, work: 1, dog: 1, lost: 1, found: 1, other: 1};
 // про що пишемо в Телеграм і що радимо
 const URGENT = {fire: 'Телефонуйте 101 або 112.', gas: 'Вийдіть надвір, не вмикайте світло, телефонуйте 104 або 112.', wires: 'Не підходьте ближче ніж на 8 метрів, телефонуйте 112.', item: 'Не торкайтеся, відійдіть, телефонуйте 101, 102 або 112.', help: 'Якщо є загроза життю, телефонуйте 103 або 112.'};
 const EVENTS = ['helovin', 'mykolai', 'rizdvo'];
@@ -57,11 +57,11 @@ function limit_(name, max, sec) {
 function list_() {
   const c = CacheService.getScriptCache(), hit = c.get('list');
   if (hit) return JSON.parse(hit);
-  const now = Date.now(), p = [], h = {};
+  const p = [], h = {};
   const M = sheet_('Позначки').getDataRange().getValues();
   for (let i = 1; i < M.length; i++) {
     const k = M[i][1], t = new Date(M[i][0]).getTime();
-    if (M[i][4] || !DAYS[k] || !(now - t < DAYS[k] * 864e5)) continue;
+    if (M[i][4] || !KINDS[k] || !(t > 0)) continue;
     const o = {k: k, u: Number(M[i][2]), v: Number(M[i][3]), at: t}, c = note_(String(M[i][7] == null ? '' : M[i][7]));
     if (c) o.c = c;
     p.push(o);
@@ -71,7 +71,7 @@ function list_() {
     const ev = P[i][1], key = String(P[i][2]);
     if (EVENTS.indexOf(ev) >= 0 && KEY.test(key)) (h[ev] = h[ev] || []).push(key);
   }
-  const o = {ok: 1, ver: 2, p: p.slice(-200), h: h};
+  const o = {ok: 1, ver: 2, p: p.slice(-300), h: h};
   c.put('list', JSON.stringify(o), 20);
   return o;
 }
@@ -86,7 +86,7 @@ function doPost(e) {
   try { lock.waitLock(8000); } catch (x) { return out_({ok: 0}); }
   try {
     const cache = CacheService.getScriptCache();
-    if (d.a == 'mark' && DAYS[d.k] && num_(d.u, -100, 1300) && num_(d.v, -100, 600)) {
+    if (d.a == 'mark' && KINDS[d.k] && num_(d.u, -100, 1300) && num_(d.v, -100, 600)) {
       const u = Math.round(d.u), v = Math.round(d.v), key = KEY.test(d.key) ? d.key : '';
       const place = key ? plot_(key, !d.in) : 'за межами ділянок';
       sheet_('Позначки').appendRow([new Date(), d.k, u, v, '', place, NAMES[d.k], cell_(note_(d.c)), TOKEN.test(d.t) ? d.t : '']);
@@ -95,7 +95,7 @@ function doPost(e) {
       return out_({ok: 1, tg: tg});
     }
     // коментар дописує лише той, хто поставив позначку: у нього є ключ
-    if (d.a == 'note' && DAYS[d.k] && TOKEN.test(d.t)) {
+    if (d.a == 'note' && KINDS[d.k] && TOKEN.test(d.t)) {
       const s = sheet_('Позначки'), M = s.getDataRange().getValues(), c = note_(d.c);
       if (!c) return out_({ok: 0});
       for (let i = M.length - 1; i >= 1; i--) if (M[i][8] === d.t && M[i][1] == d.k && !M[i][4]) {
@@ -106,7 +106,7 @@ function doPost(e) {
       }
       return out_({ok: 0});
     }
-    if (d.a == 'solve' && DAYS[d.k] && num_(d.u, -100, 1300) && num_(d.v, -100, 600)) {
+    if (d.a == 'solve' && KINDS[d.k] && num_(d.u, -100, 1300) && num_(d.v, -100, 600)) {
       const s = sheet_('Позначки'), M = s.getDataRange().getValues();
       let n = 0;
       for (let i = 1; i < M.length; i++) {
