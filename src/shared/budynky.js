@@ -123,12 +123,12 @@ const fenced=lots.filter(l=>!l.t&&(l.ph!='6'||l.h)),built=lots.flatMap(l=>l.t?[]
 // спершу вулиця, потім межі
 const edges=fenced.flatMap(l=>l.p.map((a,i)=>{const b=l.p[(i+1)%l.p.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];let n=[(b[1]-a[1])/L,(a[0]-b[0])/L];if(inside([m[0]+n[0]*.3,m[1]+n[1]*.3],l.p))n=[-n[0],-n[1]];
   let st=0;for(let k=1;k<21;k++){const p=[m[0]+n[0]*k,m[1]+n[1]*k];if(roadAt(p)){st=k;break}if(lots.some(o=>o!=l&&!o.t&&inside(p,o.p)))break}return{l,a,b,L,n,st}})).filter(e=>e.L>.8);
-// заїзди з бічної вулиці на краю 5-ї черги: [місце по v, ширина]
-const SATV={'52':[[133.6,3.6]],'518':[[6.6,3.6]],144:[[138.3,4.2],[142.1,1.2]],81:[[172,4.2]],224:[[340.4,3.6],[348.4,1.2]],225:[[368.7,3.6],[361.6,1.2]],226:[[381,3.8],[385.8,1.2]]};
+// заїзди з бічної вулиці на краю 5-ї черги: [місце по v, ширина, довжина заїзду назовні, якщо не до дороги]
+const SATV={'52':[[133.6,3.6]],'518':[[6.6,3.6]],16:[[388,3.6,.5]],144:[[138.3,4.2],[142.1,1.2]],81:[[172,4.2]],224:[[340.4,3.6],[348.4,1.2]],225:[[368.7,3.6],[361.6,1.2]],226:[[381,3.8],[385.8,1.2]]};
 // заїзди й хвіртки на похилих вулицях, зі знімка: [u, v, ширина], стають на найближчу межу з вулицею
 const SATP={114:[[212.5,214,3.6],[229.3,195.4,1.2],[231.4,227.4,1.2]],120:[[116.8,304,3.6],[123.6,292.4,1.2]]};
 const svk=l=>l.ph=='a'?l.n:l.ph+l.n;
-for(const l of fenced)if(SATV[svk(l)]){const e=edges.filter(e=>e.l==l&&Math.abs(e.b[1]-e.a[1])>.9*e.L).sort((x,y)=>(!!y.st-!!x.st)||y.a[0]-x.a[0])[0];for(const[v,w]of SATV[svk(l)]){const at=q=>[e.a[0]+(e.b[0]-e.a[0])*(q-e.a[1])/(e.b[1]-e.a[1]),q],g=[at(v-w/2),at(v+w/2)];(e.gs=e.gs||[]).push(g);GATES.push({g,n:e.st?e.n:[1,0],st:e.st||8,s:w<2,l})}}
+for(const l of fenced)if(SATV[svk(l)]){const e=edges.filter(e=>e.l==l&&Math.abs(e.b[1]-e.a[1])>.9*e.L).sort((x,y)=>(!!y.st-!!x.st)||y.a[0]-x.a[0])[0];for(const[v,w,z]of SATV[svk(l)]){const at=q=>[e.a[0]+(e.b[0]-e.a[0])*(q-e.a[1])/(e.b[1]-e.a[1]),q],g=[at(v-w/2),at(v+w/2)];(e.gs=e.gs||[]).push(g);GATES.push({g,n:e.st?e.n:[1,0],st:z||e.st||8,s:w<2,l})}}
 for(const l of fenced)if(l.ph=='a'&&SATP[l.n])for(const[u,v,w]of SATP[l.n]){const e=edges.filter(e=>e.l==l&&e.st&&e.L>w+1).sort((x,y)=>dist([u,v],x.a,x.b)-dist([u,v],y.a,y.b))[0];if(!e)continue;const d=[(e.b[0]-e.a[0])/e.L,(e.b[1]-e.a[1])/e.L],k=Math.max(w/2+.4,Math.min(e.L-w/2-.4,(u-e.a[0])*d[0]+(v-e.a[1])*d[1])),at=x=>[e.a[0]+d[0]*x,e.a[1]+d[1]*x],g=[at(k-w/2),at(k+w/2)];(e.gs=e.gs||[]).push(g);GATES.push({g,n:e.n,st:e.st,s:w<2,l})}
 const onBul=e=>Math.abs((e.a[1]+e.b[1])/2-axis((e.a[0]+e.b[0])/2))<24&&Math.abs(e.b[0]-e.a[0])>.8*e.L;
 for(const l of fenced)if(l.ph=='a'&&SAT[l.n])for(let[u,w]of SAT[l.n]){const e=edges.find(e=>e.l==l&&onBul(e)&&u>=Math.min(e.a[0],e.b[0])&&u<=Math.max(e.a[0],e.b[0]));if(!e)continue;u=Math.max(Math.min(e.a[0],e.b[0])+w/2+.3,Math.min(Math.max(e.a[0],e.b[0])-w/2-.3,u));const at=x=>[x,e.a[1]+(e.b[1]-e.a[1])*(x-e.a[0])/(e.b[0]-e.a[0])],g=[at(u-w/2),at(u+w/2)];
